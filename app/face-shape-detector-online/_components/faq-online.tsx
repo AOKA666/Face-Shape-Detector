@@ -22,7 +22,7 @@ export function FAQOnline() {
     {
       question: "Is my photo stored?",
       answer:
-        "No, your photos are processed securely and are not stored on our servers. The analysis happens in real-time, and your photos are immediately discarded after processing. Your privacy is our priority.",
+        "No. Detection runs entirely in your browser with MediaPipe Face Landmarker. Your photo never leaves your device: it is not uploaded, not stored, and not sent to any server. It only exists in page memory and disappears when you close or refresh the page.",
     },
     {
       question: "How accurate is online detector?",
