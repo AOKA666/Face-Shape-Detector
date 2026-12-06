@@ -8,6 +8,7 @@ import { SpeedInsights } from "@vercel/speed-insights/next"
 import { Analytics } from "@vercel/analytics/react"
 import { BackToTopControl } from "@/components/back-to-top-control"
 import { ScrollProgressIndicator } from "@/components/scroll-progress-indicator"
+import { AnalyticsTags } from "@/components/analytics-tags"
 
 const inter = Inter({ subsets: ["latin"], display: "swap" })
 
@@ -57,6 +58,7 @@ export default function RootLayout({
   children: React.ReactNode
 }) {
   return (
+    <AnalyticsTags />
     <html lang="en" className={inter.className}>
       <head>
         <meta
