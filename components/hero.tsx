@@ -69,6 +69,7 @@ const summaryFeatureOrder = ["Eyes", "Eyebrows", "Lips", "Nose"] as const
 const probabilityKeyOrder = ["Square", "Round", "Diamond", "Heart", "Oblong", "Oval"]
 
 const MAX_UPLOAD_SIDE = 1024
+const MAX_UPLOAD_BYTES = 5 * 1024 * 1024
 
 const ANALYTICS_SITE = "yourface.online"
 const ANALYTICS_TOOL = "face_shape"
@@ -398,6 +399,10 @@ export function Hero() {
       if (!file) return
       setError(null)
       setPreviewImage(null)
+      if (file.size > MAX_UPLOAD_BYTES) {
+        setError("This photo is larger than 5MB. Please choose a smaller image.")
+        return
+      }
       try {
         // In-memory only: File -> resized data URL -> local MediaPipe engine.
         // Nothing is uploaded; the photo never leaves the browser.
