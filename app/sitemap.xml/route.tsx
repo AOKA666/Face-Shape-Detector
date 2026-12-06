@@ -1,5 +1,12 @@
 import { BLOG_POSTS } from "@/lib/blog-posts"
 
+/**
+ * Static export (next.config.mjs `output: "export"`) cannot prerender route
+ * handlers that read `request.url`, so the origin is a build-time constant
+ * matching the production domain.
+ */
+const SITE_ORIGIN = "https://yourface.online"
+
 const URLS = [
   { url: "/", priority: "1.0", changefreq: "weekly" },
   { url: "/about", priority: "0.7", changefreq: "monthly" },
@@ -16,8 +23,8 @@ const URLS = [
   })),
 ]
 
-export async function GET(request: Request) {
-  const { origin } = new URL(request.url)
+export async function GET() {
+  const origin = SITE_ORIGIN
   const lastmod = new Date().toISOString()
 
   const body = `<?xml version="1.0" encoding="UTF-8"?>
