@@ -11,7 +11,7 @@ export function FAQFromPhoto() {
   const faqs = [
     {
       question: "Are my photos saved?",
-      answer: "No, your photos are never saved or stored. They are processed temporarily for analysis and immediately deleted after results are generated. Your privacy is our top priority.",
+      answer: "No. Your photo is processed entirely inside your browser using MediaPipe Face Landmarker. It is never uploaded to any server, so no copy of it is stored anywhere, and it disappears from memory when you close or refresh the page.",
     },
     {
       question: "Can I upload group photos?",

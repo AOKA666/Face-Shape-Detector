@@ -6,22 +6,22 @@ export function PrivacySecurity() {
   const features = [
     {
       icon: <Shield className="h-6 w-6 text-lime-300" />,
-      title: "Photos Not Stored",
-      description: "Your uploaded photos are processed temporarily and immediately deleted after analysis. We never save, share, or sell your images.",
+      title: "Your Photo Never Leaves Your Browser",
+      description: "Your photo is analyzed entirely inside your browser using MediaPipe Face Landmarker. It is never uploaded, so there is no server copy of your image anywhere.",
       benefits: [
-        "Instant deletion after processing",
-        "No database storage",
-        "Complete privacy protection",
+        "No upload to any server",
+        "No database or cloud storage",
+        "Photo disappears from memory when you close or refresh the page",
       ],
     },
     {
       icon: <Lock className="h-6 w-6 text-lime-300" />,
-      title: "Secure Processing",
-      description: "Your photos are processed using enterprise-grade encryption and security protocols to ensure your data remains private.",
+      title: "Fully Local Processing",
+      description: "Face landmark detection and face shape analysis run on your own device. Once the page has loaded, the analysis keeps working even if your connection drops.",
       benefits: [
-        "End-to-end encryption",
-        "Secure data transmission",
-        "Enterprise security standards",
+        "On-device WASM / WebGL inference",
+        "No paid API calls",
+        "No GPU server required",
       ],
     },
   ]
@@ -32,7 +32,7 @@ export function PrivacySecurity() {
         <div className="text-center mb-12">
           <h2 className="text-3xl font-bold text-white sm:text-4xl">Privacy & Security</h2>
           <p className="mt-4 text-lg text-white/60">
-            Your privacy is our top priority - your photos are never stored
+            Your privacy is our top priority - your photo is processed locally and never uploaded
           </p>
         </div>
         <div className="grid gap-8 md:grid-cols-2">
