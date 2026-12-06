@@ -43,7 +43,6 @@ interface AnalysisPayload {
   brows?: SectionBlock
   lips?: SectionBlock
   nose?: SectionBlock
-  raw?: string
 }
 
 const detailTabConfig = [
@@ -325,7 +324,6 @@ export function Hero() {
   const [analysisStartAt, setAnalysisStartAt] = useState<number | null>(null)
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState<string | null>(null)
-  const [rawOutput, setRawOutput] = useState<string | null>(null)
   const [leadEmail, setLeadEmail] = useState("")
   const [leadSubmitting, setLeadSubmitting] = useState(false)
   const [leadError, setLeadError] = useState<string | null>(null)
@@ -364,7 +362,6 @@ export function Hero() {
         if (cached) {
           const cachedWithNewId: AnalysisPayload = { ...cached, analysisId: newAnalysisId }
           setAnalysis(cachedWithNewId)
-          setRawOutput(cached.raw ?? null)
           setError(null)
           return
         }
@@ -373,7 +370,6 @@ export function Hero() {
       }
 
       setAnalysis(null)
-      setRawOutput(null)
       setError(null)
       setLoading(true)
       try {
@@ -410,7 +406,6 @@ export function Hero() {
         setPreviewImage(prepared.dataUrl)
         setUploadedImage(prepared.dataUrl)
         setAnalysis(null)
-        setRawOutput(null)
         await analyzeImage(prepared.dataUrl)
       } catch (err) {
         const message = err instanceof Error ? err.message : "Could not process the image. Please try another photo."
@@ -463,7 +458,6 @@ export function Hero() {
     setAnalysisId(null)
     setAnalysisStartAt(null)
     setError(null)
-    setRawOutput(null)
     setPreviewImage(null)
     setLeadEmail("")
     setLeadError(null)
