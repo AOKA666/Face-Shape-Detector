@@ -1,4 +1,4 @@
-﻿"use client"
+"use client"
 
 import Image from "next/image"
 import { useRouter } from "next/navigation"
@@ -7,6 +7,7 @@ import { useState, useCallback, useRef, useEffect } from "react"
 import { Button } from "@/components/ui/button"
 import { Hourglass, Upload, X } from "lucide-react"
 import { track } from "@/lib/analytics"
+import { analyzeFaceImage, FACE_SHAPE_LABELS, type FaceShapeKey } from "@/lib/face-detect"
 import { useResultView } from "@/lib/analytics/useResultView"
 import { useSubmitViewInPage } from "@/lib/analytics/useSubmitViewInPage"
 
@@ -62,67 +63,10 @@ const summaryFeatureOrder = ["Eyes", "Eyebrows", "Lips", "Nose"] as const
 const probabilityKeyOrder = ["Square", "Round", "Diamond", "Heart", "Oblong", "Oval"]
 
 const MAX_UPLOAD_SIDE = 1024
-const MAX_UPLOAD_SIZE = 5 * 1024 * 1024 // 5 MB
 
 const ANALYTICS_SITE = "yourface.online"
 const ANALYTICS_TOOL = "face_shape"
 const ANALYTICS_VARIANT = process.env.NEXT_PUBLIC_EXPERIMENT_VARIANT
-
-function dataUrlToBlob(dataUrl: string): Blob {
-  const [meta, base64] = dataUrl.split(",")
-  if (!base64) throw new Error("Invalid data URL")
-  const mimeMatch = meta.match(/data:([^;]+);base64/)
-  const mime = mimeMatch?.[1] ?? "application/octet-stream"
-  const binary = atob(base64)
-  const len = binary.length
-  const bytes = new Uint8Array(len)
-  for (let i = 0; i < len; i += 1) {
-    bytes[i] = binary.charCodeAt(i)
-  }
-  return new Blob([bytes], { type: mime })
-}
-
-type UploadInfo = { uploadUrl: string; fileUrl: string; path: string }
-
-async function requestUploadInit(params: {
-  contentType: string
-  extension?: string
-  size: number
-  fingerprint: string
-  hash: string
-  width?: number
-  height?: number
-}): Promise<UploadInfo> {
-  const res = await fetch("/api/upload/init", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(params),
-  })
-  const payload = await res.json()
-  if (!res.ok) {
-    const message = typeof payload?.error === "string" ? payload.error : "Failed to init upload"
-    throw new Error(message)
-  }
-  return payload as UploadInfo
-}
-
-async function sha256Hex(blob: Blob): Promise<string> {
-  const buffer = await blob.arrayBuffer()
-  const digest = await crypto.subtle.digest("SHA-256", buffer)
-  return Array.from(new Uint8Array(digest))
-    .map((b) => b.toString(16).padStart(2, "0"))
-    .join("")
-}
-
-function getFingerprint(): string {
-  if (typeof window === "undefined") return "unknown"
-  const key = "fsd_fingerprint"
-  const existing = localStorage.getItem(key)
-  if (existing) return existing
-  const fp = crypto.randomUUID()
-  localStorage.setItem(key, fp)
-  return fp
-}
 
 function generateAnalysisId() {
   if (typeof crypto !== "undefined" && crypto.randomUUID) {
@@ -433,55 +377,81 @@ export function Hero() {
     }
   }, [analyticsVariant])
 
-  const processFile = useCallback(async (file: File | null) => {
-    if (!file) return
-    setError(null)
-    setUploadedUrl(null)
-    setPreviewImage(null)
-    try {
-      const prepared = await resizeImageFile(file, MAX_UPLOAD_SIDE)
-      setPreviewImage(prepared.dataUrl)
-      setUploadedImage(prepared.dataUrl)
-      setAnalysis(null)
-      setRawOutput(null)
+  const processFile = useCallback(
+    async (file: File | null) => {
+      if (!file) return
+      setError(null)
+      setPreviewImage(null)
+      try {
+        const prepared = await resizeImageFile(file, MAX_UPLOAD_SIDE)
+        setPreviewImage(prepared.dataUrl)
+        setUploadedImage(prepared.dataUrl)
+        setAnalysis(null)
+        setRawOutput(null)
 
-      setLoading(true)
-      const blob = dataUrlToBlob(prepared.dataUrl)
-      if (blob.size > MAX_UPLOAD_SIZE) {
-        throw new Error("File exceeds the 5 MB limit after compression.")
+        const newAnalysisId = generateAnalysisId()
+        setAnalysisId(newAnalysisId)
+        setAnalysisStartAt(Date.now())
+        setLoading(true)
+        track("upload_start", {
+          site: ANALYTICS_SITE,
+          analysis_id: newAnalysisId,
+          tool: ANALYTICS_TOOL,
+          variant: analyticsVariant,
+          startAt: Date.now(),
+          local: true,
+        })
+
+        // Local in-browser detection: the photo never leaves the page.
+        const result = await analyzeFaceImage(prepared.dataUrl)
+
+        const shapeLabel = FACE_SHAPE_LABELS[result.shape.faceShape]
+        const probabilities = Object.fromEntries(
+          (Object.keys(result.probabilities) as FaceShapeKey[]).map((key) => [
+            FACE_SHAPE_LABELS[key],
+            `${(result.probabilities[key] * 100).toFixed(1)}%`,
+          ])
+        ) as Record<string, string>
+        const facialMeasurements = {
+          "Face Length / Width": result.measurements.faceLengthRatio.toFixed(2),
+          "Forehead / Width": result.measurements.foreheadWidthRatio.toFixed(2),
+          "Cheekbone / Width": result.measurements.cheekboneWidthRatio.toFixed(2),
+          "Jaw / Width": result.measurements.jawWidthRatio.toFixed(2),
+        }
+        const recommendations = [
+          ...result.recommendations.haircuts,
+          ...result.recommendations.beards,
+          ...result.recommendations.glasses,
+        ]
+
+        const payload: AnalysisPayload = {
+          analysisId: newAnalysisId,
+          shape: {
+            shape: shapeLabel,
+            description: "Detected locally in your browser with MediaPipe face landmarks.",
+            probabilities,
+            facialMeasurements,
+            recommendations,
+          },
+        }
+
+        analysisCache.current.set(prepared.dataUrl, payload)
+        setRawOutput(JSON.stringify(result, null, 2))
+        setAnalysis(payload)
+        setError(null)
+      } catch (err) {
+        const message =
+          err instanceof Error
+            ? err.message
+            : "Local face detection failed. Please try another clear, front-facing photo."
+        setError(message)
+        setLoading(false)
+      } finally {
+        setLoading(false)
       }
-      const extension = file.name.split(".").pop()
-      const fingerprint = getFingerprint()
-      const hash = await sha256Hex(blob)
-
-      const { uploadUrl, fileUrl } = await requestUploadInit({
-        contentType: blob.type || "image/jpeg",
-        extension,
-        size: blob.size,
-        fingerprint,
-        hash,
-        width: prepared.width,
-        height: prepared.height,
-      })
-
-      const uploadRes = await fetch(uploadUrl, {
-        method: "PUT",
-        headers: { "Content-Type": blob.type || "application/octet-stream" },
-        body: blob,
-      })
-      if (!uploadRes.ok) {
-        throw new Error("Upload failed. Please try again.")
-      }
-
-      setUploadedUrl(fileUrl)
-      void analyzeImage(fileUrl)
-    } catch (err) {
-      console.error("Upload failed", err)
-      const message = err instanceof Error ? err.message : "Could not process the image. Please try another photo."
-      setError(message)
-      setLoading(false)
-    }
-  }, [analyzeImage])
+    },
+    [analyticsVariant]
+  )
 
   const handleDrop = useCallback(
     (event: React.DragEvent<HTMLDivElement>) => {
