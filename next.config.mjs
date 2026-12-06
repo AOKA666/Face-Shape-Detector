@@ -11,6 +11,10 @@
  */
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  // Static export so the preview/production pipeline can upload `out/` as a
+  // static site. Requires removing middleware and dynamic API routes.
+  output: "export",
+  trailingSlash: true,
   eslint: {
     ignoreDuringBuilds: true,
   },
