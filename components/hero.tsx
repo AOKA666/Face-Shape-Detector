@@ -1,4 +1,4 @@
-﻿"use client"
+"use client"
 
 import Image from "next/image"
 import { useRouter } from "next/navigation"
@@ -6,123 +6,20 @@ import type React from "react"
 import { useState, useCallback, useRef, useEffect } from "react"
 import { Button } from "@/components/ui/button"
 import { Hourglass, Upload, X } from "lucide-react"
+import { analyzeFaceImage, type FaceAnalysisResult } from "@/lib/face-detect"
 import { track } from "@/lib/analytics"
 import { useResultView } from "@/lib/analytics/useResultView"
 import { useSubmitViewInPage } from "@/lib/analytics/useSubmitViewInPage"
 
-type FeatureScores = Record<string, number | string>
+const probabilityKeyOrder = ["oval", "round", "square", "heart", "diamond", "oblong"] as const
 
-interface SectionBlock {
-  shape?: string
-  description?: string
-  summary?: string
-  overallComment?: string
-  measurements?: Record<string, string>
-  facialMeasurements?: Record<string, string>
-  scores?: FeatureScores
-  probabilities?: Record<string, number | string>
-  recommendations?: string[]
-}
-
-interface AnalysisPayload {
-  analysisId?: string
-  summary?: {
-    overallScore?: number
-    overallComment?: string
-    featureRatings?: FeatureScores
-  }
-  shape?: SectionBlock
-  eyes?: SectionBlock
-  brows?: SectionBlock
-  lips?: SectionBlock
-  nose?: SectionBlock
-  raw?: string
-}
-
-const detailTabConfig = [
-  { label: "Shape", key: "shape" },
-  { label: "Score", key: "score" },
-  { label: "Eyes", key: "eyes" },
-  { label: "Brows", key: "brows" },
-  { label: "Lips", key: "lips" },
-  { label: "Nose", key: "nose" },
-] as const
-
-type DetailTabKey = (typeof detailTabConfig)[number]["key"]
-
-const featureRatingKeyByTab: Partial<Record<DetailTabKey, string>> = {
-  eyes: "Eyes",
-  brows: "Eyebrows",
-  lips: "Lips",
-  nose: "Nose",
-}
-
-const summaryFeatureOrder = ["Eyes", "Eyebrows", "Lips", "Nose"] as const
-
-const probabilityKeyOrder = ["Square", "Round", "Diamond", "Heart", "Oblong", "Oval"]
+type ProbabilityKey = (typeof probabilityKeyOrder)[number]
 
 const MAX_UPLOAD_SIDE = 1024
-const MAX_UPLOAD_SIZE = 5 * 1024 * 1024 // 5 MB
 
 const ANALYTICS_SITE = "yourface.online"
 const ANALYTICS_TOOL = "face_shape"
 const ANALYTICS_VARIANT = process.env.NEXT_PUBLIC_EXPERIMENT_VARIANT
-
-function dataUrlToBlob(dataUrl: string): Blob {
-  const [meta, base64] = dataUrl.split(",")
-  if (!base64) throw new Error("Invalid data URL")
-  const mimeMatch = meta.match(/data:([^;]+);base64/)
-  const mime = mimeMatch?.[1] ?? "application/octet-stream"
-  const binary = atob(base64)
-  const len = binary.length
-  const bytes = new Uint8Array(len)
-  for (let i = 0; i < len; i += 1) {
-    bytes[i] = binary.charCodeAt(i)
-  }
-  return new Blob([bytes], { type: mime })
-}
-
-type UploadInfo = { uploadUrl: string; fileUrl: string; path: string }
-
-async function requestUploadInit(params: {
-  contentType: string
-  extension?: string
-  size: number
-  fingerprint: string
-  hash: string
-  width?: number
-  height?: number
-}): Promise<UploadInfo> {
-  const res = await fetch("/api/upload/init", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(params),
-  })
-  const payload = await res.json()
-  if (!res.ok) {
-    const message = typeof payload?.error === "string" ? payload.error : "Failed to init upload"
-    throw new Error(message)
-  }
-  return payload as UploadInfo
-}
-
-async function sha256Hex(blob: Blob): Promise<string> {
-  const buffer = await blob.arrayBuffer()
-  const digest = await crypto.subtle.digest("SHA-256", buffer)
-  return Array.from(new Uint8Array(digest))
-    .map((b) => b.toString(16).padStart(2, "0"))
-    .join("")
-}
-
-function getFingerprint(): string {
-  if (typeof window === "undefined") return "unknown"
-  const key = "fsd_fingerprint"
-  const existing = localStorage.getItem(key)
-  if (existing) return existing
-  const fp = crypto.randomUUID()
-  localStorage.setItem(key, fp)
-  return fp
-}
 
 function generateAnalysisId() {
   if (typeof crypto !== "undefined" && crypto.randomUUID) {
@@ -164,44 +61,25 @@ async function resizeImageFile(
   }
 }
 
-function parseNumber(value: number | string | undefined): number | undefined {
-  if (value === undefined || value === null) return undefined
-  if (typeof value === "number") return value
-  const parsed = parseFloat(String(value).replace("%", "").trim())
-  return Number.isFinite(parsed) ? parsed : undefined
-}
+type HeroAnalysis = FaceAnalysisResult & { analysisId: string }
 
-function getScoreColor(score?: number): string {
-  if (score === undefined) return "#84cc16"
-  if (score >= 8) return "#22c55e" // green
-  if (score >= 6) return "#a3e635" // lime
-  if (score >= 4) return "#f59e0b" // orange
-  return "#ef4444" // red
-}
-
-function ProbabilityBars({ data }: { data?: Record<string, number | string> }) {
-  if (!data) return null
-  const entries = probabilityKeyOrder
-    .map((key) => (key in data ? [key, data[key]] : undefined))
-    .filter(Boolean) as [string, number | string][]
-
-  if (!entries.length) return null
+function ProbabilityBars({ probabilities }: { probabilities?: Record<ProbabilityKey, number> }) {
+  if (!probabilities) return null
 
   return (
     <div className="space-y-3">
-      {entries.map(([label, rawValue]) => {
-        const numeric = parseNumber(rawValue) ?? 0
-        const displayValue = String(rawValue).replace("%", "")
+      {probabilityKeyOrder.map((key) => {
+        const numeric = Math.round((probabilities[key] ?? 0) * 1000) / 10
         return (
-          <div key={label} className="flex items-center gap-3 text-xs font-semibold uppercase tracking-wider text-white/60">
-            <span className="w-20 text-left text-[11px]">{label}</span>
+          <div key={key} className="flex items-center gap-3 text-xs font-semibold uppercase tracking-wider text-white/60">
+            <span className="w-20 text-left text-[11px]">{key}</span>
             <div className="flex-1 overflow-hidden rounded-full bg-white/10">
               <div
                 className="h-1 rounded-full bg-amber-400"
                 style={{ width: `${Math.min(Math.max(numeric, 0), 100)}%` }}
               />
             </div>
-            <span className="text-[11px] text-white">{`${displayValue}%`}</span>
+            <span className="text-[11px] text-white">{`${numeric}%`}</span>
           </div>
         )
       })}
@@ -209,49 +87,26 @@ function ProbabilityBars({ data }: { data?: Record<string, number | string> }) {
   )
 }
 
-function MeasurementGrid({ measurements }: Record<string, string> | undefined) {
+const MEASUREMENT_LABELS: { key: keyof FaceAnalysisResult["measurements"]; label: string }[] = [
+  { key: "faceLengthRatio", label: "Face length / width" },
+  { key: "foreheadWidthRatio", label: "Forehead / width" },
+  { key: "cheekboneWidthRatio", label: "Cheekbone / width" },
+  { key: "jawWidthRatio", label: "Jaw / width" },
+]
+
+function MeasurementGrid({ measurements }: { measurements?: FaceAnalysisResult["measurements"] }) {
   if (!measurements) return null
   return (
     <div className="grid gap-3 sm:grid-cols-2">
-      {Object.entries(measurements).map(([label, value]) => (
-        <div
-          key={label}
-          className="rounded-2xl border border-white/5 bg-white/5 px-4 py-3 text-xs text-white/60"
-        >
-          <p className="text-[11px] uppercase tracking-wide text-white/50">{label}</p>
-          <p className="mt-1 text-base font-semibold text-white">{value}</p>
-        </div>
-      ))}
-    </div>
-  )
-}
-
-function ScoreGrid({ scores }: FeatureScores | undefined) {
-  if (!scores) return null
-  return (
-    <div className="grid gap-3 sm:grid-cols-2">
-      {Object.entries(scores).map(([label, value]) => {
-        const numeric = parseNumber(value)
-        const percentage = numeric ? Math.min(numeric, 10) * 10 : 0
+      {MEASUREMENT_LABELS.map(({ key, label }) => {
+        const value = measurements[key]
         return (
           <div
-            key={label}
-            className="rounded-2xl border border-white/5 bg-white/5 px-4 py-3 text-xs uppercase tracking-wide text-white/60"
+            key={key}
+            className="rounded-2xl border border-white/5 bg-white/5 px-4 py-3 text-xs text-white/60"
           >
-            <p className="text-[11px] text-white/50">{label}</p>
-            <div className="mt-2 h-2 overflow-hidden rounded-full bg-white/10">
-              <div
-                className="h-full rounded-full transition-all duration-500"
-                style={{
-                  width: `${percentage}%`,
-                  background: getScoreColor(numeric),
-                  boxShadow: `0 0 8px ${getScoreColor(numeric)}40`,
-                }}
-              />
-            </div>
-            <p className="mt-1 text-lg font-semibold text-white">
-              {numeric !== undefined ? numeric.toFixed(1) : value}
-            </p>
+            <p className="text-[11px] uppercase tracking-wide text-white/50">{label}</p>
+            <p className="mt-1 text-base font-semibold text-white">{value.toFixed(2)}</p>
           </div>
         )
       })}
@@ -259,97 +114,37 @@ function ScoreGrid({ scores }: FeatureScores | undefined) {
   )
 }
 
-function DetailSection({
-  title,
-  data,
-  emphasize = false,
-}: {
-  title: string
-  data?: SectionBlock
-  emphasize?: boolean
-}) {
-  if (!data) return null
-
-  const hasMeasurements = data.measurements && Object.keys(data.measurements).length > 0
-
+function RecommendationList({ title, items }: { title: string; items?: string[] }) {
+  if (!items?.length) return null
   return (
-    <div className="space-y-3 rounded-3xl border border-white/5 bg-neutral-950/30 p-5">
-      <div className="flex items-center justify-between">
-        <p className="text-sm font-semibold text-white">{title}</p>
-        {data.shape && (
-          <span className={`rounded-full px-3 py-1 text-[11px] font-semibold ${emphasize ? "bg-lime-500/20 text-lime-300" : "bg-white/10 text-white/80"}`}>
-            {data.shape}
-          </span>
-        )}
-      </div>
-      {data.overallComment && <p className="text-sm text-white/80">{data.overallComment}</p>}
-      {data.summary && <p className="text-sm text-white/80">{data.summary}</p>}
-      {data.description && <p className="text-sm text-white/70">{data.description}</p>}
-
-      {hasMeasurements && (
-        <>
-          <p className="text-sm font-semibold uppercase tracking-[0.3em] text-white/70 mb-4">Features</p>
-          <MeasurementGrid measurements={data.measurements} />
-        </>
-      )}
-
-      {data.scores && (
-        <div className="mt-4 space-y-3">
-          {Object.entries(data.scores)
-            .filter(([label]) => label !== "Overall") // Exclude Overall score
-            .map(([label, value]) => {
-              const numeric = parseNumber(value)
-              const percentage = numeric ? Math.min(numeric, 10) * 10 : 0
-              return (
-                <div key={label} className="flex items-center gap-3">
-                  <p className="text-[11px] uppercase tracking-wide text-white/50">{label}</p>
-                  <div className="flex-1 h-2 overflow-hidden rounded-full bg-white/10">
-                    <div
-                      className="h-full rounded-full transition-all duration-500"
-                      style={{
-                        width: `${percentage}%`,
-                        background: getScoreColor(numeric),
-                        boxShadow: `0 0 8px ${getScoreColor(numeric)}40`,
-                      }}
-                    />
-                  </div>
-                  <p className="text-lg font-semibold text-white">{numeric !== undefined ? numeric.toFixed(1) : value}</p>
-                </div>
-              )
-            })}
-        </div>
-      )}
-
-      {data.recommendations && (
-        <ul className="list-disc space-y-1 pl-4 text-[13px] text-white/70">
-          {data.recommendations.map((item) => (
-            <li key={item}>{item}</li>
-          ))}
-        </ul>
-      )}
+    <div className="space-y-2 rounded-3xl border border-white/5 bg-neutral-950/30 p-5">
+      <p className="text-sm font-semibold text-white">{title}</p>
+      <ul className="list-disc space-y-1 pl-4 text-[13px] text-white/70">
+        {items.map((item) => (
+          <li key={item}>{item}</li>
+        ))}
+      </ul>
     </div>
   )
 }
 
 export function Hero() {
   const [uploadedImage, setUploadedImage] = useState<string | null>(null)
-  const [uploadedUrl, setUploadedUrl] = useState<string | null>(null)
   const [previewImage, setPreviewImage] = useState<string | null>(null)
   const [isDragging, setIsDragging] = useState(false)
-  const [analysis, setAnalysis] = useState<AnalysisPayload | null>(null)
+  const [analysis, setAnalysis] = useState<HeroAnalysis | null>(null)
   const [analysisId, setAnalysisId] = useState<string | null>(null)
   const [analysisStartAt, setAnalysisStartAt] = useState<number | null>(null)
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState<string | null>(null)
-  const [rawOutput, setRawOutput] = useState<string | null>(null)
   const [leadEmail, setLeadEmail] = useState("")
   const [leadSubmitting, setLeadSubmitting] = useState(false)
   const [leadError, setLeadError] = useState<string | null>(null)
   const [leadDialogOpen, setLeadDialogOpen] = useState(false)
   const fileInputRef = useRef<HTMLInputElement | null>(null)
   const fileInputId = "hero-upload-input"
-  const analysisCache = useRef<Map<string, AnalysisPayload>>(new Map())
-  const pendingController = useRef<AbortController | null>(null)
+  const analysisCache = useRef<Map<string, FaceAnalysisResult>>(new Map())
+  const analyzeSequence = useRef(0)
   const router = useRouter()
   const isAnalyzing = loading
   const ctaRef = useRef<HTMLDivElement | null>(null)
@@ -357,131 +152,82 @@ export function Hero() {
   const uploadViewTracked = useRef(false)
   const ctaSubmitTracked = useRef<Set<string>>(new Set())
 
-  const analyzeImage = useCallback(async (image: string, force = false) => {
-    if (!image) {
-      setError("Please upload an image before analyzing.")
-      return
-    }
-
-    const newAnalysisId = generateAnalysisId()
-    setAnalysisId(newAnalysisId)
-    setAnalysisStartAt(Date.now())
-    setAnalysis(null)
-    setRawOutput(null)
-    setError(null)
-    setLoading(true)
-    track("upload_start", {
-      site: ANALYTICS_SITE,
-      analysis_id: newAnalysisId,
-      tool: ANALYTICS_TOOL,
-      variant: analyticsVariant,
-      startAt: Date.now(),
-    })
-
-    if (!force) {
-      const cached = analysisCache.current.get(image)
-      if (cached) {
-        const cachedWithNewId: AnalysisPayload = { ...cached, analysisId: newAnalysisId }
-        setAnalysis(cachedWithNewId)
-        setRawOutput(cached.raw ?? null)
-        setError(null)
-        setLoading(false)
+  const analyzeImage = useCallback(
+    async (image: string, analysisIdForRun: string, force = false) => {
+      if (!image) {
+        setError("Please upload an image before analyzing.")
         return
       }
-    } else {
-      analysisCache.current.delete(image)
-    }
 
-    pendingController.current?.abort()
-    const controller = new AbortController()
-    pendingController.current = controller
-
-    setLoading(true)
-    setError(null)
-    try {
-      const response = await fetch("/api/face-analysis", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({ image }),
-        signal: controller.signal,
-      })
-      const payload = await response.json()
-      if (!response.ok) {
-        throw new Error(payload?.error || "Analysis failed, please try again.")
-      }
-      const parsed = payload?.parsed
-      const result: AnalysisPayload = parsed
-        ? { ...parsed, raw: parsed.raw ?? payload?.raw, analysisId: newAnalysisId }
-        : { raw: payload?.raw, analysisId: newAnalysisId }
-      if (result) {
-        analysisCache.current.set(image, result)
-      }
-      setRawOutput(payload?.raw ?? null)
-      setAnalysis(result)
-    } catch (err) {
-      if ((err as any)?.name === "AbortError") {
-        return
-      }
-      const message =
-        err instanceof Error ? err.message : "An unexpected error occurred while analyzing the image."
-      setError(message)
-    } finally {
-      setLoading(false)
-      pendingController.current = null
-    }
-  }, [analyticsVariant])
-
-  const processFile = useCallback(async (file: File | null) => {
-    if (!file) return
-    setError(null)
-    setUploadedUrl(null)
-    setPreviewImage(null)
-    try {
-      const prepared = await resizeImageFile(file, MAX_UPLOAD_SIDE)
-      setPreviewImage(prepared.dataUrl)
-      setUploadedImage(prepared.dataUrl)
       setAnalysis(null)
-      setRawOutput(null)
-
+      setError(null)
       setLoading(true)
-      const blob = dataUrlToBlob(prepared.dataUrl)
-      if (blob.size > MAX_UPLOAD_SIZE) {
-        throw new Error("File exceeds the 5 MB limit after compression.")
-      }
-      const extension = file.name.split(".").pop()
-      const fingerprint = getFingerprint()
-      const hash = await sha256Hex(blob)
-
-      const { uploadUrl, fileUrl } = await requestUploadInit({
-        contentType: blob.type || "image/jpeg",
-        extension,
-        size: blob.size,
-        fingerprint,
-        hash,
-        width: prepared.width,
-        height: prepared.height,
+      track("upload_start", {
+        site: ANALYTICS_SITE,
+        analysis_id: analysisIdForRun,
+        tool: ANALYTICS_TOOL,
+        variant: analyticsVariant,
+        startAt: Date.now(),
+        mode: "local",
       })
 
-      const uploadRes = await fetch(uploadUrl, {
-        method: "PUT",
-        headers: { "Content-Type": blob.type || "application/octet-stream" },
-        body: blob,
-      })
-      if (!uploadRes.ok) {
-        throw new Error("Upload failed. Please try again.")
+      if (!force) {
+        const cached = analysisCache.current.get(image)
+        if (cached) {
+          setAnalysis({ ...cached, analysisId: analysisIdForRun })
+          setError(null)
+          setLoading(false)
+          return
+        }
+      } else {
+        analysisCache.current.delete(image)
       }
 
-      setUploadedUrl(fileUrl)
-      void analyzeImage(fileUrl)
-    } catch (err) {
-      console.error("Upload failed", err)
-      const message = err instanceof Error ? err.message : "Could not process the image. Please try another photo."
-      setError(message)
-      setLoading(false)
-    }
-  }, [analyzeImage])
+      const runId = ++analyzeSequence.current
+      try {
+        // Entirely in-browser: photo bytes never leave the page.
+        const result = await analyzeFaceImage(image)
+        if (runId !== analyzeSequence.current) return
+        analysisCache.current.set(image, result)
+        setAnalysis({ ...result, analysisId: analysisIdForRun })
+      } catch (err) {
+        if (runId !== analyzeSequence.current) return
+        const message =
+          err instanceof Error ? err.message : "Could not analyze the image. Please try another photo."
+        setError(message)
+      } finally {
+        if (runId === analyzeSequence.current) {
+          setLoading(false)
+        }
+      }
+    },
+    [analyticsVariant]
+  )
+
+  const processFile = useCallback(
+    async (file: File | null) => {
+      if (!file) return
+      setError(null)
+      setPreviewImage(null)
+      try {
+        const prepared = await resizeImageFile(file, MAX_UPLOAD_SIDE)
+        setPreviewImage(prepared.dataUrl)
+        setUploadedImage(prepared.dataUrl)
+        setAnalysis(null)
+
+        const newAnalysisId = generateAnalysisId()
+        setAnalysisId(newAnalysisId)
+        setAnalysisStartAt(Date.now())
+        void analyzeImage(prepared.dataUrl, newAnalysisId)
+      } catch (err) {
+        console.error("Could not process the image", err)
+        const message = err instanceof Error ? err.message : "Could not process the image. Please try another photo."
+        setError(message)
+        setLoading(false)
+      }
+    },
+    [analyzeImage]
+  )
 
   const handleDrop = useCallback(
     (event: React.DragEvent<HTMLDivElement>) => {
@@ -520,17 +266,17 @@ export function Hero() {
   }, [])
 
   const clearImage = useCallback(() => {
+    analyzeSequence.current += 1
     setUploadedImage(null)
-    setUploadedUrl(null)
     setAnalysis(null)
     setAnalysisId(null)
     setAnalysisStartAt(null)
     setError(null)
-    setRawOutput(null)
     setPreviewImage(null)
     setLeadEmail("")
     setLeadError(null)
     setLeadDialogOpen(false)
+    setLoading(false)
     ctaSubmitTracked.current.clear()
     if (fileInputRef.current) {
       fileInputRef.current.value = ""
@@ -575,40 +321,6 @@ export function Hero() {
     }
   }, [leadEmail, analysisId, analyticsVariant])
 
-  const overallScore = analysis?.summary?.overallScore
-  const featureRatings = analysis?.summary?.featureRatings
-  const overallComment = analysis?.summary?.overallComment
-  const [activeDetailTab, setActiveDetailTab] = useState<DetailTabKey>("shape")
-
-  const getFeatureScore = useCallback(
-    (label: (typeof summaryFeatureOrder)[number]) => {
-      const summaryValue = featureRatings?.[label]
-      if (summaryValue !== undefined) {
-        const numeric = parseNumber(summaryValue)
-        return { display: numeric !== undefined ? numeric.toFixed(1) : String(summaryValue), numeric }
-      }
-
-      const sectionMap: Record<string, SectionBlock | undefined> = {
-        Eyes: analysis?.eyes,
-        Eyebrows: analysis?.brows,
-        Lips: analysis?.lips,
-        Nose: analysis?.nose,
-      }
-      const sectionScoreRaw =
-        sectionMap[label]?.scores?.Overall ??
-        sectionMap[label]?.scores?.overall ??
-        sectionMap[label]?.scores?.["overall"] ??
-        sectionMap[label]?.scores?.["Overall Score"]
-      if (sectionScoreRaw !== undefined) {
-        const numeric = parseNumber(sectionScoreRaw)
-        return { display: numeric !== undefined ? numeric.toFixed(1) : String(sectionScoreRaw), numeric }
-      }
-
-      return { display: undefined, numeric: undefined }
-    },
-    [analysis, featureRatings]
-  )
-
   const displayImageSrc = previewImage ?? uploadedImage
 
   useEffect(() => {
@@ -635,118 +347,33 @@ export function Hero() {
     tool: ANALYTICS_TOOL,
   })
 
-  const renderTabContent = () => {
+  const renderResult = () => {
     if (!analysis) {
       return <p className="text-sm text-white/60">Upload a photo to start the analysis.</p>
     }
 
-    if (activeDetailTab === "shape") {
-      return (
-        <div className="space-y-5">
-          <DetailSection
-            title="Face Shape"
-            data={{
-              ...analysis.shape,
-              shape: analysis.shape?.faceShape,
-              description: analysis.shape?.description,
-            }}
-            emphasize
-          />
-          <div className="space-y-5">
-            <div>
-              <p className="text-sm font-semibold text-white">Shape probabilities</p>
-              <ProbabilityBars data={analysis.shape?.probabilities} />
-            </div>
-            <MeasurementGrid measurements={analysis.shape?.facialMeasurements} />
-          </div>
-        </div>
-      )
-    }
-
-    if (activeDetailTab === "score") {
-      const scoreEntries: FeatureScores = {}
-      if (overallScore !== undefined) {
-        scoreEntries["Overall Score"] = overallScore
-      }
-      if (featureRatings) {
-        Object.entries(featureRatings).forEach(([key, value]) => {
-          scoreEntries[key] = value
-        })
-      }
-
-      if (!Object.keys(scoreEntries).length) {
-        return <p className="text-sm text-white/60">Score data is not available yet.</p>
-      }
-
-      return (
-        <div className="space-y-4">
-          <div className="rounded-3xl border border-white/5 bg-white/5 p-5">
-            <p className="text-sm font-semibold uppercase tracking-[0.3em] text-white/60">Score breakdown</p>
-            {overallComment && (
-              <p className="mt-2 text-sm text-white/70">{overallComment}</p>
-            )}
-            <ScoreGrid scores={scoreEntries} />
-          </div>
-        </div>
-      )
-    }
-
-    const chosenData =
-      activeDetailTab === "eyes"
-        ? analysis.eyes
-        : activeDetailTab === "brows"
-        ? analysis.brows
-        : activeDetailTab === "lips"
-        ? analysis.lips
-        : activeDetailTab === "nose"
-        ? analysis.nose
-        : undefined
-
-    if (!chosenData) {
-      return <p className="text-sm text-white/60">Detailed metrics are pending.</p>
-    }
-
     return (
-      <>
-        {/* Overall Score at top for Eyes/Brows/Lips/Nose tabs */}
-        {["eyes", "brows", "lips", "nose"].includes(activeDetailTab) && (
-          (() => {
-            const featureScoreKey = featureRatingKeyByTab[activeDetailTab]
-            const featureScore = featureScoreKey ? getFeatureScore(featureScoreKey as (typeof summaryFeatureOrder)[number]) : undefined
-            const tabScoreNumeric =
-              featureScore?.numeric ?? (overallScore !== undefined ? overallScore : undefined)
-            const featureComment = chosenData?.overallComment ?? overallComment
-            const tabScoreDisplay =
-              tabScoreNumeric !== undefined
-                ? tabScoreNumeric.toFixed(1)
-                : featureScore?.display !== undefined
-                ? featureScore.display
-                : undefined
-
-            if (tabScoreDisplay === undefined) return null
-
-            return (
-              <div className="rounded-3xl border border-white/10 bg-neutral-950/30 p-5 mb-6">
-                <div className="flex items-center justify-between">
-                  <div>
-                    <p className="text-2xl font-semibold text-white">Score</p>
-                  </div>
-                  <div className="text-right">
-                    <p className="text-xs text-white/50">{featureScoreKey ?? "Overall"}</p>
-                    <p className="text-3xl font-bold text-lime-300">{tabScoreDisplay}</p>
-                  </div>
-                </div>
-                {featureComment && <p className="text-sm text-white/70 mt-2">{featureComment}</p>}
-              </div>
-            )
-          })()
-        )}
-
-        <DetailSection
-          title={detailTabConfig.find((tab) => tab.key === activeDetailTab)?.label ?? "Details"}
-          data={chosenData}
-        />
-      </>
+      <div className="space-y-5">
+        <div className="space-y-3 rounded-3xl border border-white/5 bg-neutral-950/30 p-5">
+          <div className="flex items-center justify-between">
+            <p className="text-sm font-semibold text-white">Face Shape</p>
+            <span className="rounded-full bg-lime-500/20 px-3 py-1 text-[11px] font-semibold uppercase text-lime-300">
+              {analysis.shape.faceShape}
+            </span>
+          </div>
+          <div>
+            <p className="mb-3 text-sm font-semibold text-white">Shape probabilities</p>
+            <ProbabilityBars probabilities={analysis.probabilities} />
+          </div>
+          <div>
+            <p className="mb-3 text-sm font-semibold text-white">Measurements</p>
+            <MeasurementGrid measurements={analysis.measurements} />
+          </div>
+        </div>
+        <RecommendationList title="Haircuts" items={analysis.recommendations?.haircuts} />
+        <RecommendationList title="Beards" items={analysis.recommendations?.beards} />
+        <RecommendationList title="Glasses" items={analysis.recommendations?.glasses} />
+      </div>
     )
   }
 
@@ -770,7 +397,7 @@ export function Hero() {
         <Upload className="h-8 w-8 sm:h-10 sm:w-10 text-lime-300" />
         <span className="hidden sm:block">Drag or click to upload a photo</span>
         <span className="block sm:hidden">Tap to upload a photo</span>
-        <span className="text-[10px] sm:text-xs text-white/50">Supports JPG / PNG (max 5MB)</span>
+        <span className="text-[10px] sm:text-xs text-white/50">Supports JPG / PNG — analyzed locally in your browser</span>
       </label>
     </div>
   )
@@ -794,14 +421,14 @@ export function Hero() {
         <h3 className="mb-2 sm:mb-4 text-center text-xs sm:text-sm font-medium uppercase tracking-wider text-lime-300/80">
           Upload a photo to detect your face shape online
         </h3>
-      {uploadDropArea}
+        {uploadDropArea}
       </div>
     </div>
   )
 
   const analysisLayout = (
     <div className="mt-12 grid gap-6 lg:grid-cols-[1.1fr_1fr]">
-      {/* Left Column: Image + AI Face Summary */}
+      {/* Left Column: Image + Result Summary */}
       <div className="space-y-6 rounded-3xl border border-white/10 bg-neutral-900/80 p-6 shadow-2xl shadow-black/40">
         <div
           className="group relative aspect-[3/4] mx-auto max-h-[360px] max-w-[320px] overflow-hidden rounded-3xl border border-white/5"
@@ -816,6 +443,7 @@ export function Hero() {
               fill
               className="object-contain bg-black"
               priority
+              unoptimized
               sizes="(min-width: 1024px) 25vw, 80vw"
               style={{ objectFit: "contain" }}
             />
@@ -829,7 +457,7 @@ export function Hero() {
         </div>
 
         <div className="flex items-center justify-between">
-          <p className="text-sm text-white/80">Image uploaded — you can analyze or replace it</p>
+          <p className="text-sm text-white/80">Photo ready — analysis runs locally in your browser</p>
           <div className="flex gap-3">
             <Button
               size="sm"
@@ -853,64 +481,35 @@ export function Hero() {
 
         <Button
           className="w-full bg-lime-400 text-black hover:bg-lime-300"
-          disabled={!(uploadedUrl || uploadedImage) || loading}
+          disabled={!uploadedImage || loading}
           onClick={() => {
-            const target = uploadedUrl || uploadedImage
-            if (target) {
-              void analyzeImage(target, true)
+            if (uploadedImage && analysisId) {
+              void analyzeImage(uploadedImage, analysisId, true)
             }
           }}
         >
-          {loading ? "Analyzing..." : analysis ? "Re-run analysis" : "Re-run analysis"}
+          {loading ? "Analyzing..." : "Re-run analysis"}
         </Button>
         {error && <p className="text-sm text-red-400">{error}</p>}
 
-        {/* AI Face Summary - moved below image */}
         {!isAnalyzing && analysis && (
           <div className="mt-6 space-y-4">
             <div className="flex items-center justify-between">
               <div>
                 <p className="text-sm uppercase tracking-[0.3em] text-white/50">Analysis results</p>
-                <p className="text-2xl font-semibold text-white">AI Face Summary</p>
+                <p className="text-2xl font-semibold text-white">Face Summary</p>
               </div>
               <div className="text-right">
-                <p className="text-xs text-white/50">Overall</p>
-                <p className="text-3xl font-bold text-lime-300">{overallScore ? overallScore.toFixed(1) : "--"}</p>
+                <p className="text-xs text-white/50">Shape</p>
+                <p className="text-3xl font-bold capitalize text-lime-300">{analysis.shape.faceShape}</p>
               </div>
             </div>
-            {overallComment && <p className="text-sm text-white/70">{overallComment}</p>}
-            <div className="grid gap-3 sm:grid-cols-2">
-              {summaryFeatureOrder.map((label) => {
-                const { display, numeric } = getFeatureScore(label)
-                if (display === undefined) return null
-                const percentage = numeric ? Math.min(numeric, 10) * 10 : 0
-                return (
-                  <div
-                    key={label}
-                    className="rounded-2xl border border-white/5 bg-white/5 px-4 py-3 text-xs text-white/60"
-                  >
-                    <p className="text-[11px] uppercase tracking-wide">{label}</p>
-                    <div className="mt-2 h-2 overflow-hidden rounded-full bg-white/10">
-                      <div
-                        className="h-full rounded-full transition-all duration-500"
-                        style={{
-                          width: `${percentage}%`,
-                          background: getScoreColor(numeric),
-                          boxShadow: `0 0 8px ${getScoreColor(numeric)}40`,
-                        }}
-                      />
-                    </div>
-                    <p className="mt-1 text-xl font-semibold text-white">{display}</p>
-                  </div>
-                )
-              })}
-            </div>
+            <MeasurementGrid measurements={analysis.measurements} />
           </div>
         )}
-
       </div>
 
-      {/* Right Column: Detail Tabs + Content - moved to top */}
+      {/* Right Column: Probabilities + Recommendations */}
       <div className="space-y-6 rounded-3xl border border-white/10 bg-neutral-950/60 p-6 shadow-2xl shadow-black/40">
         {analysis && !isAnalyzing && (
           <div
@@ -973,32 +572,11 @@ export function Hero() {
         {isAnalyzing ? (
           <div className="flex h-full flex-col items-center justify-center gap-6 py-16 text-center">
             <p className="text-sm uppercase tracking-[0.4em] text-white/60">analyzing...</p>
-            <p className="text-sm text-white/50">Please wait for about 10s...</p>
+            <p className="text-sm text-white/50">Running local detection, please wait...</p>
             <Hourglass className="h-14 w-14 text-white/70 hourglass-spin" />
           </div>
         ) : (
-          <>
-            <div className="space-y-4">
-              <div className="flex flex-wrap gap-2">
-                {detailTabConfig.map((tab) => {
-                  const isActive = tab.key === activeDetailTab
-                  return (
-                    <button
-                      key={tab.key}
-                      type="button"
-                      className={`rounded-full border border-white/10 px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.4em] transition ${
-                        isActive ? "bg-amber-400 text-black border-amber-400" : "bg-white/5 text-white/70 hover:bg-white/10"
-                      }`}
-                      onClick={() => setActiveDetailTab(tab.key)}
-                    >
-                      {tab.label}
-                    </button>
-                  )
-                })}
-              </div>
-              {renderTabContent()}
-            </div>
-          </>
+          renderResult()
         )}
       </div>
     </div>
@@ -1119,4 +697,3 @@ export function Hero() {
     </>
   )
 }
-
