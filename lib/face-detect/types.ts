@@ -1,0 +1,46 @@
+/**
+ * Shared data contracts for the browser-side face shape engine.
+ *
+ * The result shape is intentionally compatible with the existing result panel
+ * and `lib/analytics/useResultView.ts` (which reads `result.shape.faceShape`).
+ */
+
+export const FACE_SHAPE_KEYS = ["oval", "round", "square", "heart", "diamond", "oblong"] as const
+
+export type FaceShapeKey = (typeof FACE_SHAPE_KEYS)[number]
+
+/** Display labels in the canonical key order used across the site. */
+export const FACE_SHAPE_LABELS: Record<FaceShapeKey, string> = {
+  oval: "Oval",
+  round: "Round",
+  square: "Square",
+  heart: "Heart",
+  diamond: "Diamond",
+  oblong: "Oblong",
+}
+
+export interface FaceMeasurements {
+  /** Face length / face width (width = widest of forehead, cheekbone, jaw). */
+  faceLengthRatio: number
+  /** Forehead (temple) width / face width. */
+  foreheadWidthRatio: number
+  /** Cheekbone width / face width. */
+  cheekboneWidthRatio: number
+  /** Jaw width / face width. */
+  jawWidthRatio: number
+}
+
+export interface FaceRecommendations {
+  haircuts: string[]
+  beards: string[]
+  glasses: string[]
+}
+
+export interface FaceAnalysisResult {
+  /** `shape.faceShape` matches the contract consumed by useResultView. */
+  shape: { faceShape: FaceShapeKey }
+  /** Probability distribution over the six face shapes; values sum to 1. */
+  probabilities: Record<FaceShapeKey, number>
+  measurements: FaceMeasurements
+  recommendations: FaceRecommendations
+}

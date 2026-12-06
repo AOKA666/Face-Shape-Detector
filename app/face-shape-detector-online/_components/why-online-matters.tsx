@@ -16,8 +16,8 @@ export function WhyOnlineMatters() {
     },
     {
       icon: <Zap className="h-6 w-6 text-lime-300" />,
-      title: "Instant results",
-      description: "Get your face shape analysis in seconds with our AI-powered tool",
+      title: "Instant, local results",
+      description: "Face shape analysis runs locally in your browser - results appear in seconds and your photo never leaves your device",
     },
   ]
 
