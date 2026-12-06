@@ -6,6 +6,7 @@ import Script from "next/script"
 import { Suspense } from "react"
 import { SpeedInsights } from "@vercel/speed-insights/next"
 import { Analytics } from "@vercel/analytics/react"
+import { AnalyticsTags } from "@/components/analytics-tags"
 import { BackToTopControl } from "@/components/back-to-top-control"
 import { ScrollProgressIndicator } from "@/components/scroll-progress-indicator"
 
@@ -156,6 +157,9 @@ export default function RootLayout({
           <ScrollProgressIndicator />
           <BackToTopControl />
         </Suspense>
+
+        {/* Owner analytics tags (production builds only) */}
+        <AnalyticsTags />
 
         {/* Vercel Speed Insights and Analytics components */}
         <SpeedInsights />
