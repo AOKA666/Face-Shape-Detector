@@ -1,4 +1,4 @@
-﻿"use client"
+"use client"
 
 import Image from "next/image"
 import { useRouter } from "next/navigation"
@@ -9,6 +9,12 @@ import { Hourglass, Upload, X } from "lucide-react"
 import { track } from "@/lib/analytics"
 import { useResultView } from "@/lib/analytics/useResultView"
 import { useSubmitViewInPage } from "@/lib/analytics/useSubmitViewInPage"
+import {
+  analyzeFaceImage,
+  FaceDetectError,
+  getFaceShapeLabel,
+  type FaceAnalysisResult,
+} from "@/lib/face-detect"
 
 type FeatureScores = Record<string, number | string>
 
@@ -68,60 +74,42 @@ const ANALYTICS_SITE = "yourface.online"
 const ANALYTICS_TOOL = "face_shape"
 const ANALYTICS_VARIANT = process.env.NEXT_PUBLIC_EXPERIMENT_VARIANT
 
-function dataUrlToBlob(dataUrl: string): Blob {
-  const [meta, base64] = dataUrl.split(",")
-  if (!base64) throw new Error("Invalid data URL")
-  const mimeMatch = meta.match(/data:([^;]+);base64/)
-  const mime = mimeMatch?.[1] ?? "application/octet-stream"
-  const binary = atob(base64)
-  const len = binary.length
-  const bytes = new Uint8Array(len)
-  for (let i = 0; i < len; i += 1) {
-    bytes[i] = binary.charCodeAt(i)
+const MEASUREMENT_LABELS: Record<string, string> = {
+  faceLengthRatio: "Face Length / Width",
+  foreheadWidthRatio: "Forehead / Face Width",
+  cheekboneWidthRatio: "Cheekbone / Face Width",
+  jawWidthRatio: "Jaw / Face Width",
+}
+
+/** Maps the local (browser-side) detection result into the payload shape the existing result panel renders. */
+function toAnalysisPayload(result: FaceAnalysisResult, analysisId: string): AnalysisPayload {
+  const shapeLabel = getFaceShapeLabel(result.shape.faceShape)
+
+  const probabilities: Record<string, string> = {}
+  for (const [key, value] of Object.entries(result.probabilities)) {
+    const label = key.charAt(0).toUpperCase() + key.slice(1)
+    probabilities[label] = `${Math.round(value * 100)}%`
   }
-  return new Blob([bytes], { type: mime })
-}
 
-type UploadInfo = { uploadUrl: string; fileUrl: string; path: string }
-
-async function requestUploadInit(params: {
-  contentType: string
-  extension?: string
-  size: number
-  fingerprint: string
-  hash: string
-  width?: number
-  height?: number
-}): Promise<UploadInfo> {
-  const res = await fetch("/api/upload/init", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(params),
-  })
-  const payload = await res.json()
-  if (!res.ok) {
-    const message = typeof payload?.error === "string" ? payload.error : "Failed to init upload"
-    throw new Error(message)
+  const facialMeasurements: Record<string, string> = {}
+  for (const [key, value] of Object.entries(result.measurements)) {
+    facialMeasurements[MEASUREMENT_LABELS[key] ?? key] = value.toFixed(2)
   }
-  return payload as UploadInfo
-}
 
-async function sha256Hex(blob: Blob): Promise<string> {
-  const buffer = await blob.arrayBuffer()
-  const digest = await crypto.subtle.digest("SHA-256", buffer)
-  return Array.from(new Uint8Array(digest))
-    .map((b) => b.toString(16).padStart(2, "0"))
-    .join("")
-}
-
-function getFingerprint(): string {
-  if (typeof window === "undefined") return "unknown"
-  const key = "fsd_fingerprint"
-  const existing = localStorage.getItem(key)
-  if (existing) return existing
-  const fp = crypto.randomUUID()
-  localStorage.setItem(key, fp)
-  return fp
+  return {
+    analysisId,
+    shape: {
+      faceShape: shapeLabel,
+      description: `Your proportions best match the ${shapeLabel} face shape. Detection ran entirely in your browser — your photo never left this device.`,
+      probabilities,
+      facialMeasurements,
+      recommendations: [
+        ...result.recommendations.haircuts.map((item) => `Haircut: ${item}`),
+        ...result.recommendations.beards.map((item) => `Beard: ${item}`),
+        ...result.recommendations.glasses.map((item) => `Glasses: ${item}`),
+      ],
+    },
+  }
 }
 
 function generateAnalysisId() {
@@ -333,7 +321,6 @@ function DetailSection({
 
 export function Hero() {
   const [uploadedImage, setUploadedImage] = useState<string | null>(null)
-  const [uploadedUrl, setUploadedUrl] = useState<string | null>(null)
   const [previewImage, setPreviewImage] = useState<string | null>(null)
   const [isDragging, setIsDragging] = useState(false)
   const [analysis, setAnalysis] = useState<AnalysisPayload | null>(null)
@@ -392,51 +379,35 @@ export function Hero() {
       analysisCache.current.delete(image)
     }
 
-    pendingController.current?.abort()
-    const controller = new AbortController()
-    pendingController.current = controller
-
-    setLoading(true)
-    setError(null)
     try {
-      const response = await fetch("/api/face-analysis", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({ image }),
-        signal: controller.signal,
-      })
-      const payload = await response.json()
-      if (!response.ok) {
-        throw new Error(payload?.error || "Analysis failed, please try again.")
-      }
-      const parsed = payload?.parsed
-      const result: AnalysisPayload = parsed
-        ? { ...parsed, raw: parsed.raw ?? payload?.raw, analysisId: newAnalysisId }
-        : { raw: payload?.raw, analysisId: newAnalysisId }
-      if (result) {
-        analysisCache.current.set(image, result)
-      }
-      setRawOutput(payload?.raw ?? null)
-      setAnalysis(result)
+      // Local browser-side detection: MediaPipe inference happens in this tab,
+      // no upload endpoint, no object storage, no server round trip.
+      const result = await analyzeFaceImage(image)
+      const payload = toAnalysisPayload(result, newAnalysisId)
+      analysisCache.current.set(image, payload)
+      setAnalysis(payload)
     } catch (err) {
-      if ((err as any)?.name === "AbortError") {
-        return
+      if (err instanceof FaceDetectError) {
+        if (err.code === "no-face-detected") {
+          setError("No face was found in the photo. Use a clear, front-facing photo of a single face.")
+        } else if (err.code === "asset-load-failed") {
+          setError("Could not load the local detection model. Check your network connection and try again.")
+        } else {
+          setError(err.message)
+        }
+      } else {
+        const message =
+          err instanceof Error ? err.message : "Could not analyze the image locally. Please try another photo."
+        setError(message)
       }
-      const message =
-        err instanceof Error ? err.message : "An unexpected error occurred while analyzing the image."
-      setError(message)
     } finally {
       setLoading(false)
-      pendingController.current = null
     }
   }, [analyticsVariant])
 
   const processFile = useCallback(async (file: File | null) => {
     if (!file) return
     setError(null)
-    setUploadedUrl(null)
     setPreviewImage(null)
     try {
       const prepared = await resizeImageFile(file, MAX_UPLOAD_SIDE)
@@ -445,36 +416,8 @@ export function Hero() {
       setAnalysis(null)
       setRawOutput(null)
 
-      setLoading(true)
-      const blob = dataUrlToBlob(prepared.dataUrl)
-      if (blob.size > MAX_UPLOAD_SIZE) {
-        throw new Error("File exceeds the 5 MB limit after compression.")
-      }
-      const extension = file.name.split(".").pop()
-      const fingerprint = getFingerprint()
-      const hash = await sha256Hex(blob)
-
-      const { uploadUrl, fileUrl } = await requestUploadInit({
-        contentType: blob.type || "image/jpeg",
-        extension,
-        size: blob.size,
-        fingerprint,
-        hash,
-        width: prepared.width,
-        height: prepared.height,
-      })
-
-      const uploadRes = await fetch(uploadUrl, {
-        method: "PUT",
-        headers: { "Content-Type": blob.type || "application/octet-stream" },
-        body: blob,
-      })
-      if (!uploadRes.ok) {
-        throw new Error("Upload failed. Please try again.")
-      }
-
-      setUploadedUrl(fileUrl)
-      void analyzeImage(fileUrl)
+      // Fully local: run the browser-side MediaPipe detection on the in-memory data URL.
+      await analyzeImage(prepared.dataUrl)
     } catch (err) {
       console.error("Upload failed", err)
       const message = err instanceof Error ? err.message : "Could not process the image. Please try another photo."
@@ -521,7 +464,6 @@ export function Hero() {
 
   const clearImage = useCallback(() => {
     setUploadedImage(null)
-    setUploadedUrl(null)
     setAnalysis(null)
     setAnalysisId(null)
     setAnalysisStartAt(null)
@@ -853,9 +795,9 @@ export function Hero() {
 
         <Button
           className="w-full bg-lime-400 text-black hover:bg-lime-300"
-          disabled={!(uploadedUrl || uploadedImage) || loading}
+          disabled={!uploadedImage || loading}
           onClick={() => {
-            const target = uploadedUrl || uploadedImage
+            const target = uploadedImage
             if (target) {
               void analyzeImage(target, true)
             }
