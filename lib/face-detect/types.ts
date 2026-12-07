@@ -28,6 +28,12 @@ export interface FaceMeasurements {
   cheekboneWidthRatio: number
   /** Jaw width / face width. */
   jawWidthRatio: number
+  /** 0 = a smooth jaw curve, 1 = a sharp jaw corner. */
+  jawAngularScore: number
+  /** Width of the lower-chin band relative to the jaw-corner width. */
+  chinTaperRatio: number
+  /** 0 = a rounded chin, 1 = a sharp chin point. */
+  chinAngularScore: number
 }
 
 export interface FaceRecommendations {

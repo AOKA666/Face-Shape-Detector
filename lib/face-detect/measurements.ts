@@ -35,6 +35,22 @@ export const LANDMARK_INDICES = {
   jawLeft: 172,
   /** Right jaw angle. */
   jawRight: 397,
+  /** Contour points immediately above the jaw angles. */
+  jawUpperLeft: 58,
+  jawUpperRight: 288,
+  /** Contour points immediately below the jaw angles. */
+  jawLowerLeft: 136,
+  jawLowerRight: 365,
+  /** Three symmetric bands between the jaw angles and the chin. */
+  lowerFaceLeftA: 150,
+  lowerFaceRightA: 379,
+  lowerFaceLeftB: 149,
+  lowerFaceRightB: 378,
+  lowerFaceLeftC: 176,
+  lowerFaceRightC: 400,
+  /** Contour points immediately beside the bottom-center chin point. */
+  chinLeft: 148,
+  chinRight: 377,
 } as const
 
 const MIN_LANDMARKS = 468
@@ -45,6 +61,31 @@ function distance2D(a: LandmarkPoint, b: LandmarkPoint, image: ImageDimensions):
   // short and landscape photos look artificially long. Convert both axes back
   // to the same pixel coordinate system before measuring facial proportions.
   return Math.hypot((a.x - b.x) * image.width, (a.y - b.y) * image.height)
+}
+
+function jawCornerSharpness(
+  upper: LandmarkPoint,
+  corner: LandmarkPoint,
+  lower: LandmarkPoint,
+  image: ImageDimensions,
+): number {
+  const upperX = (upper.x - corner.x) * image.width
+  const upperY = (upper.y - corner.y) * image.height
+  const lowerX = (lower.x - corner.x) * image.width
+  const lowerY = (lower.y - corner.y) * image.height
+  const denominator = Math.hypot(upperX, upperY) * Math.hypot(lowerX, lowerY)
+  if (!(denominator > 0)) return 0
+
+  const cosine = Math.max(-1, Math.min(1, (upperX * lowerX + upperY * lowerY) / denominator))
+  const angle = Math.acos(cosine)
+
+  // A perfectly straight contour is 0; a 90-degree corner is 1.
+  return Math.max(0, Math.min(1, (Math.PI - angle) / (Math.PI / 2)))
+}
+
+function median(values: number[]): number {
+  const sorted = [...values].sort((a, b) => a - b)
+  return sorted[Math.floor(sorted.length / 2)]
 }
 
 /**
@@ -106,10 +147,39 @@ export function computeFaceMeasurements(
     )
   }
 
+  const jawAngularScore =
+    (jawCornerSharpness(
+      at(LANDMARK_INDICES.jawUpperLeft),
+      at(LANDMARK_INDICES.jawLeft),
+      at(LANDMARK_INDICES.jawLowerLeft),
+      image,
+    ) +
+      jawCornerSharpness(
+        at(LANDMARK_INDICES.jawUpperRight),
+        at(LANDMARK_INDICES.jawRight),
+        at(LANDMARK_INDICES.jawLowerRight),
+        image,
+      )) /
+    2
+
+  const lowerFaceWidth = median([
+    distance2D(at(LANDMARK_INDICES.lowerFaceLeftA), at(LANDMARK_INDICES.lowerFaceRightA), image),
+    distance2D(at(LANDMARK_INDICES.lowerFaceLeftB), at(LANDMARK_INDICES.lowerFaceRightB), image),
+    distance2D(at(LANDMARK_INDICES.lowerFaceLeftC), at(LANDMARK_INDICES.lowerFaceRightC), image),
+  ])
+
   return {
     faceLengthRatio: faceLength / faceWidth,
     foreheadWidthRatio: foreheadWidth / faceWidth,
     cheekboneWidthRatio: cheekboneWidth / faceWidth,
     jawWidthRatio: jawWidth / faceWidth,
+    jawAngularScore,
+    chinTaperRatio: lowerFaceWidth / jawWidth,
+    chinAngularScore: jawCornerSharpness(
+      at(LANDMARK_INDICES.chinLeft),
+      at(LANDMARK_INDICES.chinBottom),
+      at(LANDMARK_INDICES.chinRight),
+      image,
+    ),
   }
 }
