@@ -128,6 +128,21 @@ export default function Page() {
           />
         </section>
         <LearnMore />
+        <section className="mx-auto max-w-4xl px-4 pb-8">
+          <div className="flex flex-col items-center gap-3 text-center">
+            <p className="text-sm text-neutral-300">
+              Not sure how to classify your proportions? Read{" "}
+              <Link href="/what-is-my-face-shape" className="text-lime-300 underline underline-offset-4 hover:text-lime-200">
+                what is my face shape
+              </Link>{" "}
+              for a step-by-step self-check, or browse the full{" "}
+              <Link href="/face-shape-guide" className="text-lime-300 underline underline-offset-4 hover:text-lime-200">
+                face shape guide
+              </Link>
+              .
+            </p>
+          </div>
+        </section>
         <StylingByUseCase />
         <FAQSection />
         <AppverseFooter />
