@@ -3,7 +3,7 @@ import { BLOG_POSTS } from "@/lib/blog-posts"
 // Static export: the file is prerendered at build time.
 export const dynamic = "force-static"
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000"
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://www.yourface.online"
 
 const URLS = [
   { url: "/", priority: "1.0", changefreq: "weekly" },
