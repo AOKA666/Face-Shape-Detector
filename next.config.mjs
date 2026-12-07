@@ -8,9 +8,13 @@
  *   https://cdn.jsdelivr.net; worker-src blob:; connect-src
  *   https://cdn.jsdelivr.net https://storage.googleapis.com; img-src blob: data:
  * - No Supabase/COS environment variables are required to build or run.
+ * - Static export: the preview deploy uploads the produced `out/` directory,
+ *   so the build must emit static output. Route handlers are force-static and
+ *   middleware.ts was removed (unsupported in static export).
  */
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  output: "export",
   eslint: {
     ignoreDuringBuilds: true,
   },
