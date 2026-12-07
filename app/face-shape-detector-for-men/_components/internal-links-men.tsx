@@ -6,6 +6,18 @@ import { ArrowRight, BookOpen, Scissors, Glasses, ShieldCheck } from "lucide-rea
 export function InternalLinksMen() {
   const links = [
     {
+      title: "What Is My Face Shape?",
+      description: "Learn how to find your face shape with mirror and photo measurements before picking a cut.",
+      icon: <BookOpen className="h-6 w-6 text-white/60 group-hover:text-lime-300 transition-colors" />,
+      href: "/what-is-my-face-shape",
+    },
+    {
+      title: "Face Shape Guide",
+      description: "See every face shape's traits plus haircut and glasses recommendations for men and women.",
+      icon: <BookOpen className="h-6 w-6 text-white/60 group-hover:text-lime-300 transition-colors" />,
+      href: "/face-shape-guide",
+    },
+    {
       title: "Men's Hairstyles by Face Shape",
       description: "Start with the main male haircut hub before picking a crop, fade, quiff, or side part.",
       icon: <Scissors className="h-6 w-6 text-white/60 group-hover:text-lime-300 transition-colors" />,

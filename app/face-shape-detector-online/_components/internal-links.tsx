@@ -6,6 +6,18 @@ import { ArrowRight, BookOpen, Scissors, Glasses } from "lucide-react"
 export function InternalLinks() {
   const links = [
     {
+      title: "What Is My Face Shape?",
+      description: "A step-by-step self-check guide with measurement comparisons to answer what is my face shape.",
+      icon: <BookOpen className="h-6 w-6 text-white/60 group-hover:text-lime-300 transition-colors" />,
+      href: "/what-is-my-face-shape",
+    },
+    {
+      title: "Face Shape Guide",
+      description: "Overview of all face shapes with hairstyle and glasses suggestions for each type.",
+      icon: <BookOpen className="h-6 w-6 text-white/60 group-hover:text-lime-300 transition-colors" />,
+      href: "/face-shape-guide",
+    },
+    {
       title: "Face Shape Detector for Men",
       description: "Use your result to choose better men's haircuts, beard styles, and glasses faster.",
       icon: <BookOpen className="h-6 w-6 text-white/60 group-hover:text-lime-300 transition-colors" />,
