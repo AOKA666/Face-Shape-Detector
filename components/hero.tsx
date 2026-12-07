@@ -48,7 +48,7 @@ export function Hero() {
           }
         >
           {isIdle && (
-            <div className="relative min-h-[280px] overflow-hidden sm:min-h-[420px]">
+            <div className="relative hidden min-h-[420px] overflow-hidden lg:block">
               <Image
                 src="/display.png"
                 alt="Face shape detector preview"
