@@ -11,6 +11,9 @@
  */
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  // Static export: the deploy pipeline uploads the `out/` directory as a
+  // static asset version. Requires no middleware / dynamic API routes.
+  output: "export",
   eslint: {
     ignoreDuringBuilds: true,
   },

@@ -1,5 +1,7 @@
 import { BLOG_POSTS } from "@/lib/blog-posts"
 
+export const dynamic = "force-static"
+
 const URLS = [
   { url: "/", priority: "1.0", changefreq: "weekly" },
   { url: "/about", priority: "0.7", changefreq: "monthly" },
@@ -16,8 +18,8 @@ const URLS = [
   })),
 ]
 
-export async function GET(request: Request) {
-  const { origin } = new URL(request.url)
+export function GET() {
+  const origin = process.env.NEXT_PUBLIC_SITE_URL || ""
   const lastmod = new Date().toISOString()
 
   const body = `<?xml version="1.0" encoding="UTF-8"?>
