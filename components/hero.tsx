@@ -1,5 +1,7 @@
 "use client"
 
+import Image from "next/image"
+
 import { FaceDetector } from "@/components/face-detector-cta"
 
 export function Hero() {
@@ -21,7 +23,27 @@ export function Hero() {
           </p>
         </div>
 
-        <FaceDetector embedded />
+        <div className="mx-auto mt-4 grid max-w-5xl items-stretch justify-center gap-4 sm:mt-12 sm:gap-6 lg:grid-cols-2 lg:gap-4">
+          <div className="relative h-full min-h-[280px] overflow-hidden sm:min-h-[420px]">
+            <Image
+              src="/display.png"
+              alt="Face shape detector preview"
+              fill
+              className="object-contain"
+              sizes="(min-width: 1024px) 50vw, 100vw"
+            />
+          </div>
+
+          <div
+            id="upload-box"
+            className="relative flex h-full min-h-[280px] scroll-mt-24 flex-col items-center justify-center gap-5 rounded-[32px] border border-white/10 bg-neutral-900/80 p-4 backdrop-blur-sm sm:min-h-[420px] sm:scroll-mt-28 sm:p-6"
+          >
+            <h3 className="mb-2 text-center text-xs font-medium uppercase tracking-wider text-lime-300/80 sm:mb-4 sm:text-sm">
+              Upload a photo to detect your face shape online
+            </h3>
+            <FaceDetector embedded />
+          </div>
+        </div>
       </div>
     </section>
   )

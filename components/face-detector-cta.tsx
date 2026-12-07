@@ -145,10 +145,9 @@ export function FaceDetector({ embedded = false }: FaceDetectorProps) {
 
   return (
     <Root
-      id={embedded ? "upload-box" : "detector"}
+      id={embedded ? undefined : "detector"}
       className={cn(
-        "mx-auto max-w-4xl",
-        embedded ? "mt-8 scroll-mt-24 sm:mt-12" : "px-4 py-16 sm:py-20",
+        embedded ? "w-full" : "mx-auto max-w-4xl px-4 py-16 sm:py-20",
       )}
     >
       {!embedded && (
@@ -164,7 +163,13 @@ export function FaceDetector({ embedded = false }: FaceDetectorProps) {
         </>
       )}
 
-      <div className="rounded-3xl border border-lime-300/20 bg-gradient-to-br from-lime-400/10 via-emerald-400/5 to-transparent p-4 sm:p-8">
+      <div
+        className={cn(
+          "w-full",
+          !embedded &&
+            "rounded-3xl border border-lime-300/20 bg-gradient-to-br from-lime-400/10 via-emerald-400/5 to-transparent p-4 sm:p-8",
+        )}
+      >
         {status === "analyzing" ? (
           <div role="status" className="rounded-2xl border border-white/25 bg-black/30 p-8 text-center sm:p-12">
             <Loader2 className="mx-auto mb-4 h-10 w-10 animate-spin text-lime-300" />
