@@ -1,5 +1,4 @@
-﻿export async function GET(request: Request) {
-  const { origin } = new URL(request.url)
+
 
   const lines = [
     "# robots.txt",
