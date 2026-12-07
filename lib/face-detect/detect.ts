@@ -46,7 +46,10 @@ export async function analyzeFaceImage(input: FaceImageInput): Promise<FaceAnaly
     const engine = getSharedFaceEngine()
     const landmarks = await engine.detectLandmarks(image)
 
-    const measurements = computeFaceMeasurements(landmarks)
+    const measurements = computeFaceMeasurements(landmarks, {
+      width: image.naturalWidth,
+      height: image.naturalHeight,
+    })
     const { faceShape, probabilities } = classifyFaceShape(measurements)
 
     return {

@@ -16,7 +16,7 @@ Everything runs inside the user's browser tab:
 | --- | --- |
 | `types.ts` | Public data contracts (`FaceShapeKey`, `FaceAnalysisResult`, ...). |
 | `errors.ts` | `FaceDetectError` with stable machine-readable codes. |
-| `measurements.ts` | Landmark indices and ratio measurements from the 478 landmarks. |
+| `measurements.ts` | Aspect-ratio-corrected landmark measurements from the 478 landmarks. |
 | `classifier.ts` | Pure six-shape classifier producing probabilities (sum = 1). |
 | `recommendations.ts` | Haircut / beard / glasses suggestions per shape. |
 | `engine.ts` | FaceLandmarker wrapper: asset loading, delegate fallback, shared singleton. |
