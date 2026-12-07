@@ -162,3 +162,5 @@ If your face shape sits between oval and oblong, confirm that first. A wrong cla
 - Read [Best Hairstyles for Oblong Face Shape](/blog/best-hairstyles-for-oblong-face-shape) for a broader guide.
 - Compare with [Worst Haircuts for Long Face Men](/blog/worst-haircuts-for-long-face-men).
 - Use [face shape detector online](/face-shape-detector-online) if you want a quick baseline first.
+- Read [what is my face shape](/what-is-my-face-shape) for a step-by-step self-check before picking a cut.
+- Browse the full [face shape guide](/face-shape-guide) to compare all six face shapes and styling advice.
