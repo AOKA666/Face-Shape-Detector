@@ -33,7 +33,8 @@ Sitemap: https://www.yourface.online/sitemap.xml
 
 | 项目 | 状态 |
 | --- | --- |
-| `next build`（output: 'export'）通过 | 待运行时确认 |
+| 已删除 `app/robots.txt/route.ts` 动态路由，保留静态 `public/robots.txt` | 已完成（本次改动） |
+| `next build`（output: 'export'）通过 | 待运行时确认（需 next.config.mjs 设置 output: 'export'，见 notes） |
 | 日志中无 robots.txt 预渲染错误 | 待运行时确认 |
 | 产物含静态 robots.txt（Allow: / 与 Sitemap 指向 sitemap.xml） | 待运行时确认 |
 | `https://www.yourface.online/robots.txt` 内容一致 | 待运行时确认 |
