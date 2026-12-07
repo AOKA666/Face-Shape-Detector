@@ -24,9 +24,9 @@ export function Hero() {
       id="hero"
       className="relative isolate overflow-hidden bg-gradient-to-b from-neutral-900 via-neutral-950 to-black scroll-mt-20"
     >
-      <div className="container mx-auto px-4 py-8 sm:py-16">
+      <div className="container mx-auto flex flex-col px-4 py-8 sm:block sm:py-16">
         {isIdle && (
-          <div className="text-center">
+          <div className="order-2 mt-8 text-center sm:mt-0">
             <p className="text-xs font-semibold uppercase tracking-[0.3em] text-lime-300 sm:text-sm">
               Male-first face shape detector
             </p>
@@ -43,8 +43,8 @@ export function Hero() {
           ref={detectorContainerRef}
           className={
             isIdle
-              ? "mx-auto mt-4 grid max-w-5xl items-start justify-center gap-4 scroll-mt-24 sm:mt-12 sm:gap-6 sm:scroll-mt-28 lg:grid-cols-2 lg:gap-4"
-              : "mx-auto w-full max-w-5xl scroll-mt-24 sm:scroll-mt-28"
+              ? "order-1 mx-auto grid max-w-5xl items-start justify-center gap-4 scroll-mt-24 sm:order-2 sm:mt-12 sm:gap-6 sm:scroll-mt-28 lg:grid-cols-2 lg:gap-4"
+              : "order-1 mx-auto w-full max-w-5xl scroll-mt-24 sm:order-2 sm:scroll-mt-28"
           }
         >
           {isIdle && (
