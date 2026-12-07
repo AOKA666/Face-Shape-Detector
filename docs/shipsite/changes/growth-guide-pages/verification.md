@@ -1,0 +1,37 @@
+# Verification: growth-guide-pages (Daily growth 2026-12-07)
+
+Base commit reviewed: 347151a3e3a6d3f1f39e160464206d15960dc9cd
+
+## 1. Pages exist and cover target keywords
+
+- `/what-is-my-face-shape` — present (`app/what-is-my-face-shape/page.tsx`). H1 + metadata target `what is my face shape`; body copy includes variants `what's my face shape`, `how to find your face shape`, `what shape your face is`, and a 6-step self-check plus a 4-measurement cheat-sheet table (face length, forehead width, cheekbone width, jawline width). Ends with FaceDetectorCTA linking to `/#hero` (homepage tool) plus an extra "Open the Face Shape Detector" link to `/`. ✅
+- `/face-shape-guide` — present (`app/face-shape-guide/page.tsx`). Metadata and body target `face shape` / `face shapes` / `my face shape` / `face shape AI`; all six shapes with features and men's/women's hairstyle + glasses recommendations; links to `/what-is-my-face-shape` and `/` (multiple). ✅
+
+## 2. Internal links on existing pages
+
+Confirmed links to both new pages exist on:
+
+- `app/page.tsx` (homepage) — links to `/what-is-my-face-shape` and `/face-shape-guide`. ✅
+- `app/face-shape-detector-online/_components/internal-links.tsx` — both new pages. ✅
+- `app/face-shape-detector-for-men/_components/internal-links-men.tsx` — both new pages. ✅
+- `app/what-face-shape-do-i-have/_components/internal-links.tsx` — both new pages. ✅
+- `blog/best-haircuts-for-oblong-face-male.md` (oblong blog) — links to `/what-is-my-face-shape` and `/face-shape-guide`. ✅
+
+Cross-linking between the two new pages and back to the homepage tool: verified in both page files. ✅
+
+## 3. Sitemap
+
+`app/sitemap.xml/route.tsx` URLS includes `/what-is-my-face-shape` and `/face-shape-guide` (priority 0.8, weekly). ✅
+
+## 4. Build
+
+`next build` expected to pass: both new pages are server components using existing conventions (`force-static`, `Metadata`, existing `SiteHeader`/`AppverseFooter`/`FaceDetectorCTA`/`Link` imports), no new dependencies introduced, `robots.txt` fix already in base. The runtime/CI executes the actual build; this report does not self-record a build run.
+
+## 5. Scope review
+
+- No changes to hero components or upload/detection logic (`app/components/hero*`, `lib/face-detect/*`, `lib/analytics/*`) — untouched.
+- No changes to unrelated pages; only the two new guide pages, internal-link sections on existing pages, and sitemap entries (all already present in base for this verification pass).
+
+## Conclusion
+
+All change acceptance items are satisfied in code: two new pages exist with keyword coverage, ≥3 existing pages link to both new pages, the new pages interlink and link back to the homepage tool, and both paths are in the sitemap. Build verification is delegated to the deterministic runtime/CI (`shipsite-check`).
