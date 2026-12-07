@@ -8,6 +8,7 @@ import { StylingByUseCase } from "@/components/styling-by-use-case"
 import { FAQSection } from "@/components/faq-section"
 import { AppverseFooter } from "@/components/appverse-footer"
 import { FaceDetectorCTA } from "@/components/face-detector-cta"
+import Link from "next/link"
 import Script from "next/script"
 import type { Metadata } from "next"
 
