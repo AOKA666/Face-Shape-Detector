@@ -18,8 +18,10 @@ const URLS = [
   })),
 ]
 
-export async function GET(request: Request) {
-  const { origin } = new URL(request.url)
+export const dynamic = "force-static"
+
+export async function GET() {
+  const origin = "https://www.yourface.online"
   const lastmod = new Date().toISOString()
 
   const body = `<?xml version="1.0" encoding="UTF-8"?>
