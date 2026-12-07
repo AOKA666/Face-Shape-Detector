@@ -1,6 +1,8 @@
 # hero-local-detect 集成检查与构建确认
 
-基准提交：f7c1d8d1182ea5bccbe4a2016b589c3519e45819（集成分支 shipsite/change-chg-8609e5cfb76944a1a62a-v14，集成提交 e6c593a65d69）
+基准提交：407c14c319ee2e29558b96893d93d24a1cbfef0a（集成分支 shipsite/change-chg-8609e5cfb76944a1a62a-v16）
+
+更新说明：实现提交 e4fe067dd084 与评审提交 41f6c60caae5 已先后集成到 v16；本文件在最新基线上复核 CI 配置，并等待运行时执行 `shipsite-ci` 后回填结论。
 
 ## 配置审查（本地快照核对）
 
@@ -10,4 +12,8 @@
 
 ## 结论
 
-未发现可导致 `shipsite-check` 或 `next build` 失败的配置或依赖问题。本任务不做代码改动；实际 CI 运行与构建由 ShipSite 运行时触发并记录结论，若失败将依据其输出的具体错误另行报告。
+未发现可导致 `shipsite-check` 或 `next build` 失败的配置或依赖问题。基线更新（v16：本地检测实现 + 评审文档）仅涉及 components/hero.tsx 与 docs 文档，无新增依赖、无构建配置变化。本任务不做代码改动；`shipsite-ci` 的实际运行由 ShipSite 运行时触发并记录结论（本文件不自行报告通过），若失败将依据其输出的具体错误另行报告。
+
+## shipsite-ci 运行记录（由运行时回填）
+
+- 状态：待运行时执行并回填（含 next build 静态导出检查）。
