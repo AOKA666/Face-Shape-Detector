@@ -193,7 +193,7 @@ function ProbabilityBars({ data }: { data?: Record<string, number | string> }) {
   )
 }
 
-function MeasurementGrid({ measurements }: Record<string, string> | undefined) {
+function MeasurementGrid({ measurements }: { measurements?: Record<string, string> }) {
   if (!measurements) return null
   return (
     <div className="grid gap-3 sm:grid-cols-2">
