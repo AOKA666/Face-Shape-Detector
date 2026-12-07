@@ -1,5 +1,7 @@
-﻿export async function GET(request: Request) {
-  const { origin } = new URL(request.url)
+export const dynamic = "force-static"
+
+export function GET() {
+  const origin = process.env.NEXT_PUBLIC_SITE_URL || ""
 
   const lines = [
     "# robots.txt",
