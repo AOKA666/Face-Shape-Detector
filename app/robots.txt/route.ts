@@ -1,5 +1,7 @@
 // Static export: the file is prerendered at build time.
 export const dynamic = "force-static"
+export const dynamicParams = false
+export const revalidate = false
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000"
 
