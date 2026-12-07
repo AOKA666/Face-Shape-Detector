@@ -56,13 +56,14 @@ const MAX_FILE_BYTES = 10 * 1024 * 1024
 const WARMUP_PIXEL =
   "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
 
-type DetectorStatus = "idle" | "analyzing" | "done" | "error"
+export type DetectorStatus = "idle" | "analyzing" | "done" | "error"
 
 type FaceDetectorProps = {
   embedded?: boolean
+  onStatusChange?: (status: DetectorStatus) => void
 }
 
-export function FaceDetector({ embedded = false }: FaceDetectorProps) {
+export function FaceDetector({ embedded = false, onStatusChange }: FaceDetectorProps) {
   const [imageDataUrl, setImageDataUrl] = useState<string | null>(null)
   const [result, setResult] = useState<FaceAnalysisResult | null>(null)
   const [status, setStatus] = useState<DetectorStatus>("idle")
@@ -90,6 +91,10 @@ export function FaceDetector({ embedded = false }: FaceDetectorProps) {
       // Ignored on purpose; the first real analysis retries loading if needed.
     })
   }, [])
+
+  useEffect(() => {
+    onStatusChange?.(status)
+  }, [onStatusChange, status])
 
   const reset = useCallback(() => {
     setImageDataUrl(null)
