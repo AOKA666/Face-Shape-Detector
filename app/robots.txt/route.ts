@@ -1,6 +1,9 @@
-﻿export async function GET(request: Request) {
-  const { origin } = new URL(request.url)
+// Static export: the file is prerendered at build time.
+export const dynamic = "force-static"
 
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000"
+
+export function GET() {
   const lines = [
     "# robots.txt",
     "User-agent: *",
@@ -9,7 +12,7 @@
     "Disallow: /admin/",
     "Disallow: /private/",
     "",
-    `Sitemap: ${origin}/sitemap.xml`,
+    `Sitemap: ${SITE_URL}/sitemap.xml`,
   ].join("\n")
 
   return new Response(lines, {
