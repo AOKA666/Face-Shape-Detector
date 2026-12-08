@@ -10,6 +10,7 @@
 - 删除过期的 `pnpm-lock.yaml`，避免正式站继续使用 pnpm 冻结安装路径。
 - 保留 `package-lock.json`，未手工补写或伪造任何依赖解析版本与 integrity 哈希；后续由 npm 按 `package.json` 重写完整解析树。
 - 未修改 `package.json` 中的依赖声明。
+- 本次改动分支的提交范围仅包含新增根目录 `vercel.json`、删除过期 `pnpm-lock.yaml` 和更新本验证记录；`package.json` 与 `package-lock.json` 均未进入提交。
 
 ## 预期安装方式
 
