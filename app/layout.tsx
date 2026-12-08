@@ -31,6 +31,10 @@ export const metadata: Metadata = {
     index: true,
     follow: true,
   },
+  icons: {
+    icon: "/favicon.ico",
+    apple: "/apple-touch-icon.png",
+  },
   alternates: {
     canonical: "/",
   },
@@ -41,12 +45,21 @@ export const metadata: Metadata = {
     title: "Face Shape Detector | Free AI Face Shape Analysis Online",
     description:
       "Upload your photo to instantly detect your face shape using AI. Get personalized hairstyle, makeup, and styling recommendations based on your unique face shape.",
+    images: [
+      {
+        url: "/logo.png",
+        width: 512,
+        height: 512,
+        alt: "YourFace Online logo",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: "Face Shape Detector | Free AI Face Shape Analysis Online",
     description:
       "Upload your photo to instantly detect your face shape using AI. Get personalized hairstyle, makeup, and styling recommendations based on your unique face shape.",
+    images: ["/logo.png"],
   },
   generator: "v0.app",
 }
@@ -64,6 +77,8 @@ export default function RootLayout({
           content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"
         />
         <link rel="icon" href="/favicon.ico" />
+        <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+        <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
 
         {/* Font Preload */}
         <link
