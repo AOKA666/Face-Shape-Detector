@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react"
+import { useEffect, useRef, type RefObject } from "react"
 import { track } from "../analytics"
 
 type ResultLike = {
@@ -16,10 +16,12 @@ type Params = {
   variant?: string
   site?: string
   tool?: string
+  targetRef?: RefObject<Element | null>
 }
 
 /**
  * Fires `result_view` once per analysisId after result is present & rendered.
+ * When targetRef is supplied, the event waits until the result panel is visible.
  */
 export function useResultView({
   analysisId,
@@ -28,6 +30,7 @@ export function useResultView({
   variant,
   site = "yourface.online",
   tool = "face_shape",
+  targetRef,
 }: Params) {
   const firedIdsRef = useRef<Set<string>>(new Set())
 
@@ -42,21 +45,48 @@ export function useResultView({
       undefined
     if (!resultType) return
 
-    const payload: Record<string, any> = {
-      site,
-      tool,
-      result_type: resultType,
-      analysis_id: analysisId,
+    const sendResultView = () => {
+      if (firedIdsRef.current.has(analysisId)) return
+
+      const payload: Record<string, any> = {
+        site,
+        tool,
+        result_type: resultType,
+        analysis_id: analysisId,
+      }
+
+      if (typeof startAt === "number") {
+        payload.latency_ms = Math.max(0, Date.now() - startAt)
+      }
+      if (variant) {
+        payload.variant = variant
+      }
+
+      track("result_view", payload)
+      firedIdsRef.current.add(analysisId)
     }
 
-    if (typeof startAt === "number") {
-      payload.latency_ms = Math.max(0, Date.now() - startAt)
-    }
-    if (variant) {
-      payload.variant = variant
+    if (!targetRef) {
+      sendResultView()
+      return
     }
 
-    track("result_view", payload)
-    firedIdsRef.current.add(analysisId)
-  }, [analysisId, result, startAt, variant, site, tool])
+    const element = targetRef.current
+    if (!element) return
+
+    if (typeof IntersectionObserver === "undefined") {
+      sendResultView()
+      return
+    }
+
+    const observer = new IntersectionObserver((entries) => {
+      if (entries.some((entry) => entry.isIntersecting)) {
+        sendResultView()
+        observer.disconnect()
+      }
+    })
+    observer.observe(element)
+
+    return () => observer.disconnect()
+  }, [analysisId, result, startAt, variant, site, tool, targetRef])
 }

@@ -5,6 +5,8 @@ import { useEffect, useRef, useState } from "react"
 
 import { analyzeFaceImage } from "@/lib/face-detect"
 import { FaceDetectError } from "@/lib/face-detect"
+import { track } from "@/lib/analytics"
+import { useResultView } from "@/lib/analytics/useResultView"
 import {
   FACE_SHAPE_KEYS,
   FACE_SHAPE_LABELS,
@@ -38,7 +40,18 @@ export function Hero() {
   const [previewUrl, setPreviewUrl] = useState<string | null>(null)
   const [result, setResult] = useState<FaceAnalysisResult | null>(null)
   const [error, setError] = useState<string | null>(null)
+  const [analysisId, setAnalysisId] = useState<string | null>(null)
+  const [analysisStartedAt, setAnalysisStartedAt] = useState<number | null>(null)
   const resultAnchorRef = useRef<HTMLDivElement>(null)
+  const resultPanelRef = useRef<HTMLDivElement>(null)
+  const trackedActionsRef = useRef<Set<string>>(new Set())
+
+  useResultView({
+    analysisId,
+    result,
+    startAt: analysisStartedAt,
+    targetRef: resultPanelRef,
+  })
 
   useEffect(() => {
     if (phase === "done") {
@@ -61,9 +74,24 @@ export function Hero() {
     event.target.value = ""
     if (!file) return
 
+    const nextAnalysisId = crypto.randomUUID()
+    const startedAt = Date.now()
+    const useEventKey = `use:${nextAnalysisId}`
+
     setError(null)
     setResult(null)
+    setAnalysisId(nextAnalysisId)
+    setAnalysisStartedAt(startedAt)
     setPhase("analyzing")
+
+    if (!trackedActionsRef.current.has(useEventKey)) {
+      track("fun:use", {
+        site: "yourface.online",
+        tool: "face_shape",
+        analysis_id: nextAnalysisId,
+      })
+      trackedActionsRef.current.add(useEventKey)
+    }
 
     const nextUrl = URL.createObjectURL(file)
     setPreviewUrl((previous) => {
@@ -75,6 +103,19 @@ export function Hero() {
       // Fully local: analyzeFaceImage lazily loads the shared MediaPipe engine
       // and never sends the photo anywhere.
       const analysis = await analyzeFaceImage(file)
+      const resultEventKey = `result:${nextAnalysisId}`
+
+      if (!trackedActionsRef.current.has(resultEventKey)) {
+        track("fun:result", {
+          site: "yourface.online",
+          tool: "face_shape",
+          analysis_id: nextAnalysisId,
+          result_type: analysis.shape.faceShape,
+          latency_ms: Math.max(0, Date.now() - startedAt),
+        })
+        trackedActionsRef.current.add(resultEventKey)
+      }
+
       setResult(analysis)
       setPhase("done")
     } catch (caught) {
@@ -94,6 +135,8 @@ export function Hero() {
     })
     setResult(null)
     setError(null)
+    setAnalysisId(null)
+    setAnalysisStartedAt(null)
     setPhase("idle")
   }
 
@@ -203,7 +246,7 @@ export function Hero() {
                 )}
 
                 {result && (
-                  <div className="flex flex-col gap-6">
+                  <div ref={resultPanelRef} className="flex flex-col gap-6">
                     <div className="text-center">
                       <p className="text-xs uppercase tracking-wider text-white/50">Detected face shape</p>
                       <p className="mt-1 text-3xl font-extrabold text-lime-300">
