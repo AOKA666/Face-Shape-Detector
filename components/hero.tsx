@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from "react"
 
 import { analyzeFaceImage } from "@/lib/face-detect"
 import { FaceDetectError } from "@/lib/face-detect"
+import { track } from "@/lib/analytics"
 import { useResultView } from "@/lib/analytics/useResultView"
 import {
   FACE_SHAPE_KEYS,
