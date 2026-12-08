@@ -33,3 +33,12 @@ npm install --no-audit --no-fund
 - `https://www.yourface.online/apple-touch-icon.png`
 
 在取得真实的正式站构建与 HTTP 响应证据前，本记录不预填成功结论。
+
+## 只读审查结论
+
+基于相对基准提交的完整差异进行只读审查，结论如下：
+
+- 根目录 `vercel.json` 的 `installCommand` 为 `npm install --no-audit --no-fund`，可明确绕过基于 `pnpm-lock.yaml` 的 pnpm 冻结安装，并按 `package.json` 执行 npm 安装。
+- 变更范围中仅删除了过期的 `pnpm-lock.yaml`；`package-lock.json` 未被编辑，也未加入手工构造的依赖解析版本或 integrity 哈希。
+- `package.json` 未被修改，依赖声明保持不变。
+- 本次审查未运行任何包管理器或构建命令，也未执行正式站部署或 HTTP 请求验证；因此本文仍不声称本地构建、生产部署或图片资源请求已经成功，正式站结果需在合并后以实际构建和响应证据为准。
