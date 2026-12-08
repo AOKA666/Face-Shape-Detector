@@ -19,6 +19,7 @@ export function SiteHeader() {
   ]
 
   const guideItems = [
+    { href: "/face-shape-guide", label: "Face Shape Guide" },
     { href: "/mens-hairstyles-by-face-shape", label: "Men's Haircuts" },
     { href: "/beard-styles-by-face-shape", label: "Beard Styles" },
     { href: "/blog#featured", label: "Featured Guides" },
