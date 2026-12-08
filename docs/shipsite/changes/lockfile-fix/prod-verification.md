@@ -2,7 +2,7 @@
 
 ## 根因判断
 
-仓库原先同时存在 `pnpm-lock.yaml` 与 `package-lock.json`，但两者和 `package.json` 的依赖声明不一致：过期的 `pnpm-lock.yaml` 记录了 React 19 和 `vue-router`，而 `package.json` 使用 React/React DOM 18.3.1 且未声明 `vue-router`；同时，不完整的 `package-lock.json` 只有根条目、缺少完整解析树。Vercel 采用冻结锁文件安装时因此直接失败。
+仓库原先同时存在 `pnpm-lock.yaml` 与 `package-lock.json`，但两者和 `package.json` 的依赖声明不一致：过期的 `pnpm-lock.yaml` 记录了 React 19 和 `vue-router`，而 `package.json` 使用 React/React DOM 18.3.1 且未声明 `vue-router`；同时，不完整的 `package-lock.json` 只有根条目、缺少完整解析树。由于 Vercel 的冻结锁文件安装路径无法从这些不一致的锁文件得到可用依赖，正式站构建在安装阶段直接失败；这就是本次锁文件安装失败的根因。
 
 ## 改动清单
 
