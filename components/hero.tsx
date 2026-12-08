@@ -3,21 +3,99 @@
 import Image from "next/image"
 import { useEffect, useRef, useState } from "react"
 
+import { analyzeFaceImage } from "@/lib/face-detect"
+import { FaceDetectError } from "@/lib/face-detect"
 import {
-  FaceDetector,
-  type DetectorStatus,
-} from "@/components/face-detector-cta"
+  FACE_SHAPE_KEYS,
+  FACE_SHAPE_LABELS,
+  type FaceAnalysisResult,
+  type FaceMeasurements,
+  type FaceShapeKey,
+} from "@/lib/face-detect"
+
+type Phase = "idle" | "analyzing" | "done"
+
+const MEASUREMENT_ROWS: { key: keyof FaceMeasurements; label: string; format: (value: number) => string }[] = [
+  { key: "faceLengthRatio", label: "Face length / width", format: formatRatio },
+  { key: "foreheadWidthRatio", label: "Forehead / face width", format: formatRatio },
+  { key: "cheekboneWidthRatio", label: "Cheekbone / face width", format: formatRatio },
+  { key: "jawWidthRatio", label: "Jaw / face width", format: formatRatio },
+  { key: "jawAngularScore", label: "Jaw angularity", format: formatScore },
+  { key: "chinTaperRatio", label: "Chin taper", format: formatRatio },
+  { key: "chinAngularScore", label: "Chin angularity", format: formatScore },
+]
+
+function formatRatio(value: number): string {
+  return `${(value * 100).toFixed(0)}%`
+}
+
+function formatScore(value: number): string {
+  return value.toFixed(2)
+}
 
 export function Hero() {
-  const [detectorStatus, setDetectorStatus] = useState<DetectorStatus>("idle")
-  const detectorContainerRef = useRef<HTMLDivElement>(null)
-  const isIdle = detectorStatus === "idle"
+  const [phase, setPhase] = useState<Phase>("idle")
+  const [previewUrl, setPreviewUrl] = useState<string | null>(null)
+  const [result, setResult] = useState<FaceAnalysisResult | null>(null)
+  const [error, setError] = useState<string | null>(null)
+  const resultAnchorRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
-    if (detectorStatus === "done") {
-      detectorContainerRef.current?.scrollIntoView({ behavior: "smooth", block: "start" })
+    if (phase === "done") {
+      resultAnchorRef.current?.scrollIntoView({ behavior: "smooth", block: "start" })
     }
-  }, [detectorStatus])
+  }, [phase])
+
+  useEffect(() => {
+    return () => {
+      if (previewUrl) {
+        URL.revokeObjectURL(previewUrl)
+      }
+    }
+  }, [previewUrl])
+
+  const isIdle = phase === "idle"
+
+  async function handleFileChange(event: React.ChangeEvent<HTMLInputElement>) {
+    const file = event.target.files?.[0]
+    event.target.value = ""
+    if (!file) return
+
+    setError(null)
+    setResult(null)
+    setPhase("analyzing")
+
+    const nextUrl = URL.createObjectURL(file)
+    setPreviewUrl((previous) => {
+      if (previous) URL.revokeObjectURL(previous)
+      return nextUrl
+    })
+
+    try {
+      // Fully local: analyzeFaceImage lazily loads the shared MediaPipe engine
+      // and never sends the photo anywhere.
+      const analysis = await analyzeFaceImage(file)
+      setResult(analysis)
+      setPhase("done")
+    } catch (caught) {
+      const message =
+        caught instanceof FaceDetectError
+          ? caught.message
+          : "Detection failed. Please try a clear, front-facing photo in good light."
+      setError(message)
+      setPhase("done")
+    }
+  }
+
+  function handleReset() {
+    setPreviewUrl((previous) => {
+      if (previous) URL.revokeObjectURL(previous)
+      return null
+    })
+    setResult(null)
+    setError(null)
+    setPhase("idle")
+  }
 
   return (
     <section
@@ -40,7 +118,7 @@ export function Hero() {
         )}
 
         <div
-          ref={detectorContainerRef}
+          ref={resultAnchorRef}
           className={
             isIdle
               ? "order-1 mx-auto grid max-w-5xl items-start justify-center gap-4 scroll-mt-24 sm:order-2 sm:mt-12 sm:gap-6 sm:scroll-mt-28 lg:grid-cols-2 lg:gap-4"
@@ -72,7 +150,143 @@ export function Hero() {
                 Upload a photo to detect your face shape online
               </h3>
             )}
-            <FaceDetector embedded onStatusChange={setDetectorStatus} />
+
+            {isIdle && (
+              <div className="flex flex-col items-center gap-4">
+                <label
+                  htmlFor="hero-photo-input"
+                  className="cursor-pointer rounded-full bg-lime-400 px-6 py-3 text-sm font-semibold text-neutral-950 transition hover:bg-lime-300"
+                >
+                  Choose a photo
+                </label>
+                <input
+                  id="hero-photo-input"
+                  type="file"
+                  accept="image/*"
+                  onChange={handleFileChange}
+                  className="hidden"
+                />
+                <p className="max-w-xs text-center text-xs text-white/50">
+                  Analysis runs entirely in your browser. Your photo never leaves your device.
+                </p>
+              </div>
+            )}
+
+            {!isIdle && (
+              <div className="flex flex-col gap-6">
+                {previewUrl && (
+                  <div className="relative mx-auto h-48 w-48 overflow-hidden rounded-2xl border border-white/10 sm:h-64 sm:w-64">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src={previewUrl} alt="Uploaded photo preview" className="h-full w-full object-cover" />
+                  </div>
+                )}
+
+                {phase === "analyzing" && (
+                  <p className="text-center text-sm text-white/70">
+                    Detecting your face shape locally… loading the model on first use.
+                  </p>
+                )}
+
+                {error && (
+                  <div className="flex flex-col items-center gap-4">
+                    <p className="text-center text-sm text-red-300" role="alert">
+                      {error}
+                    </p>
+                    <button
+                      type="button"
+                      onClick={handleReset}
+                      className="rounded-full bg-lime-400 px-6 py-2 text-sm font-semibold text-neutral-950 transition hover:bg-lime-300"
+                    >
+                      Try another photo
+                    </button>
+                  </div>
+                )}
+
+                {result && (
+                  <div className="flex flex-col gap-6">
+                    <div className="text-center">
+                      <p className="text-xs uppercase tracking-wider text-white/50">Detected face shape</p>
+                      <p className="mt-1 text-3xl font-extrabold text-lime-300">
+                        {FACE_SHAPE_LABELS[result.shape.faceShape]}
+                      </p>
+                    </div>
+
+                    <div>
+                      <h4 className="text-xs font-semibold uppercase tracking-wider text-white/50">
+                        Shape probabilities
+                      </h4>
+                      <ul className="mt-3 flex flex-col gap-2">
+                        {FACE_SHAPE_KEYS.map((key: FaceShapeKey) => (
+                          <li key={key} className="flex items-center gap-3">
+                            <span className="w-20 text-sm text-white/70">{FACE_SHAPE_LABELS[key]}</span>
+                            <span className="h-2 flex-1 overflow-hidden rounded-full bg-white/10">
+                              <span
+                                className="block h-full rounded-full bg-lime-400"
+                                style={{ width: `${Math.round(result.probabilities[key] * 100)}%` }}
+                              />
+                            </span>
+                            <span className="w-12 text-right text-sm tabular-nums text-white/70">
+                              {(result.probabilities[key] * 100).toFixed(0)}%
+                            </span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+
+                    <div>
+                      <h4 className="text-xs font-semibold uppercase tracking-wider text-white/50">
+                        Face measurements
+                      </h4>
+                      <dl className="mt-3 grid grid-cols-1 gap-x-6 gap-y-2 sm:grid-cols-2">
+                        {MEASUREMENT_ROWS.map((row) => (
+                          <div key={row.key} className="flex items-center justify-between gap-4">
+                            <dt className="text-sm text-white/70">{row.label}</dt>
+                            <dd className="text-sm tabular-nums text-white">
+                              {row.format(result.measurements[row.key])}
+                            </dd>
+                          </div>
+                        ))}
+                      </dl>
+                    </div>
+
+                    <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+                      <div>
+                        <h4 className="text-xs font-semibold uppercase tracking-wider text-white/50">Haircuts</h4>
+                        <ul className="mt-2 flex flex-col gap-1">
+                          {result.recommendations.haircuts.map((item) => (
+                            <li key={item} className="text-sm text-white/80">{item}</li>
+                          ))}
+                        </ul>
+                      </div>
+                      <div>
+                        <h4 className="text-xs font-semibold uppercase tracking-wider text-white/50">Beards</h4>
+                        <ul className="mt-2 flex flex-col gap-1">
+                          {result.recommendations.beards.map((item) => (
+                            <li key={item} className="text-sm text-white/80">{item}</li>
+                          ))}
+                        </ul>
+                      </div>
+                      <div>
+                        <h4 className="text-xs font-semibold uppercase tracking-wider text-white/50">Glasses</h4>
+                        <ul className="mt-2 flex flex-col gap-1">
+                          {result.recommendations.glasses.map((item) => (
+                            <li key={item} className="text-sm text-white/80">{item}</li>
+                          ))}
+                        </ul>
+                      </div>
+                    </div>
+
+                    <button
+                      type="button"
+                      onClick={handleReset}
+                      className="mx-auto rounded-full border border-white/20 px-6 py-2 text-sm font-semibold text-white transition hover:border-lime-300 hover:text-lime-300"
+                    >
+                      Analyze another photo
+                    </button>
+                  </div>
+                )}
+              </div>
+            )}
           </div>
         </div>
       </div>
