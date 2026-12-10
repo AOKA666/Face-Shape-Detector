@@ -19,6 +19,7 @@ export function SiteHeader() {
   ]
 
   const guideItems = [
+    { href: "/face-shape-guide", label: "Face Shape Guide" },
     { href: "/mens-hairstyles-by-face-shape", label: "Men's Haircuts" },
     { href: "/beard-styles-by-face-shape", label: "Beard Styles" },
     { href: "/blog#featured", label: "Featured Guides" },
@@ -36,8 +37,15 @@ export function SiteHeader() {
       <div className="container mx-auto max-w-4xl">
         <div className="flex h-14 items-center justify-between px-6 liquid-glass-header rounded-full">
           {/* Brand Logo */}
-          <Link href="/" className="flex items-center gap-1.5">
-            <Scan className="h-5 w-5 text-lime-400" />
+          <Link href="/" className="flex items-center gap-2">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/logo.png"
+              alt="YourFace Online logo"
+              width={28}
+              height={28}
+              className="h-7 w-7 rounded-md ring-1 ring-white/20"
+            />
             <span className="font-semibold tracking-wide text-white">FaceDetector</span>
           </Link>
 
@@ -117,8 +125,15 @@ export function SiteHeader() {
               </SheetTrigger>
               <SheetContent side="right" className="liquid-glass border-gray-800 p-0 w-64 flex flex-col">
                 {/* Brand Header */}
-                <div className="flex items-center gap-1.5 px-4 py-4 border-b border-gray-800">
-                  <Scan className="h-6 w-6 text-lime-400" />
+                <div className="flex items-center gap-2 px-4 py-4 border-b border-gray-800">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src="/logo.png"
+                    alt="YourFace Online logo"
+                    width={28}
+                    height={28}
+                    className="h-7 w-7 rounded-md ring-1 ring-white/20"
+                  />
                   <span className="font-semibold tracking-wide text-white text-lg">FaceDetector</span>
                 </div>
 

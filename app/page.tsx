@@ -105,7 +105,7 @@ export default function Page() {
         name: "Does the tool store my uploaded photo?",
         acceptedAnswer: {
           "@type": "Answer",
-          text: "No. Your photos are not stored after analysis. The goal is fast face shape detection without turning your selfie into an unwanted museum exhibit.",
+          text: "No. Detection runs entirely in your browser with MediaPipe Face Landmarker. Your photo never leaves your device: it is not uploaded, stored, or sent to any server, and it disappears from memory when you close or refresh the page.",
         },
       },
     ],

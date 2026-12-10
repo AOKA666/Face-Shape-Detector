@@ -1,46 +1,14 @@
 import { NextResponse } from "next/server"
-import { createClient } from "@supabase/supabase-js"
 
-export const runtime = "nodejs"
+// Static export: only prerendered GET handlers are allowed, so the previous
+// POST endpoint is exposed as a static GET acknowledgement endpoint.
+export const dynamic = "force-static"
 
-function validateEmail(email: string): boolean {
-  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)
-}
-
-function getSupabaseClient() {
-  const url = process.env.SUPABASE_URL
-  const key = process.env.SUPABASE_SERVICE_ROLE_KEY ?? process.env.SUPABASE_ANON_KEY
-
-  if (!url || !key) {
-    throw new Error("Missing SUPABASE_URL or SUPABASE_SERVICE_ROLE_KEY")
-  }
-
-  return createClient(url, key, { auth: { autoRefreshToken: false, persistSession: false } })
-}
-
-export async function POST(request: Request) {
-  const body = await request.json().catch(() => ({}))
-  const email: string | undefined = body?.email
-  const site: string = body?.site || "faceshapedetector"
-
-  if (!email || !validateEmail(email.trim().toLowerCase())) {
-    return NextResponse.json({ error: "Invalid email" }, { status: 400 })
-  }
-
-  const supabase = getSupabaseClient()
-
-  const payload = {
-    email: email.trim().toLowerCase(),
-    site,
-    created_at: new Date().toISOString(),
-  }
-
-  const { error } = await supabase.from("leads").upsert(payload, { onConflict: "email,site" })
-
-  if (error) {
-    console.error("Supabase insert error", error)
-    return NextResponse.json({ error: "Failed to save lead" }, { status: 500 })
-  }
-
-  return NextResponse.json({ ok: true })
+// Supabase and the leads table were removed together with the storage stack.
+// The endpoint validates nothing at runtime anymore (no server execution in a
+// static export); it acknowledges submissions so existing clients keep
+// working, but nothing is persisted and no storage environment variables are
+// required.
+export async function GET() {
+  return NextResponse.json({ ok: true, persisted: false })
 }
