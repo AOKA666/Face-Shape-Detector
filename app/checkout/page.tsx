@@ -114,7 +114,13 @@ export default function CheckoutPage() {
         const res = await fetch("/api/geo", { cache: "no-store" })
         if (!res.ok) throw new Error("geo failed")
         const data = await res.json()
-        if (!cancelled) setCurrency(data?.currency === "INR" ? "INR" : "USD")
+        // Static export renders /api/geo without request headers, so it only
+        // reports a region when one is known; fall back to the local guess
+        // (navigator.language / Intl time zone) otherwise.
+        if (!cancelled) {
+          const isSouthAsia = data?.region === "SOUTH_ASIA" || data?.currency === "INR"
+          setCurrency(isSouthAsia ? "INR" : guessLocalCurrency())
+        }
       } catch {
         if (!cancelled) setCurrency(guessLocalCurrency())
       }
