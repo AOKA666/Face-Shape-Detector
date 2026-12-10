@@ -18,6 +18,12 @@ export function InternalLinks() {
       href: "/blog/what-face-shape-do-i-have-a-simple-step-by-step-guide",
     },
     {
+      title: "What Is My Face Shape?",
+      description: "Use the what is my face shape guide to measure forehead, cheekbones, jaw, and face length step by step.",
+      icon: <BookOpen className="h-6 w-6 text-white/60 group-hover:text-lime-300 transition-colors" />,
+      href: "/what-is-my-face-shape",
+    },
+    {
       title: "Face Shape Types Explained",
       description: "Quick-reference breakdown of oval, round, square, heart, diamond, and oblong traits.",
       icon: <BookOpen className="h-6 w-6 text-white/60 group-hover:text-lime-300 transition-colors" />,
