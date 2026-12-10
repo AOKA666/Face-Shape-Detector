@@ -18,6 +18,12 @@ export function InternalLinks() {
       href: "/face-shape-detector-for-men",
     },
     {
+      title: "Face Shape Guide: All Types at a Glance",
+      description: "Work through every face shape, the styling that suits it, and what face shape AI can tell you before you decide.",
+      icon: <BookOpen className="h-6 w-6 text-white/60 group-hover:text-lime-300 transition-colors" />,
+      href: "/face-shape-guide",
+    },
+    {
       title: "Face Shape Types Explained",
       description: "Review all six face shape categories and key differences in one place.",
       icon: <BookOpen className="h-6 w-6 text-white/60 group-hover:text-lime-300 transition-colors" />,

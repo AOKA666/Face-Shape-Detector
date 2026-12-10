@@ -1,6 +1,6 @@
 "use client"
 
-import { useState, useEffect } from "react"
+import { Suspense, useState, useEffect } from "react"
 import { useRouter, useSearchParams } from "next/navigation"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
@@ -28,6 +28,22 @@ interface OrderState {
   } | null
 }
 
+interface StepOption {
+  id: string
+  title: string
+  emoji: string
+  action: () => void
+  price?: string
+  subtitle?: string
+}
+
+interface StepContent {
+  title: string
+  subtitle: string
+  options?: StepOption[]
+  isSummary?: boolean
+}
+
 const PRICE_VALUES = {
   startup: { inr: 25000, usd: 299 },
   pro: { inr: 55000, usd: 699 },
@@ -50,6 +66,22 @@ function guessLocalCurrency(): Currency {
 }
 
 export default function CheckoutPage() {
+  // `useSearchParams()` needs a Suspense boundary so this route can prerender
+  // during the static export; the inner component keeps all existing logic.
+  return (
+    <Suspense
+      fallback={
+        <div className="min-h-screen bg-[#0a0a0a] flex items-center justify-center">
+          <div className="w-6 h-6 border-2 border-[#C6FF3A] border-t-transparent rounded-full animate-spin"></div>
+        </div>
+      }
+    >
+      <CheckoutPageContent />
+    </Suspense>
+  )
+}
+
+function CheckoutPageContent() {
   const router = useRouter()
   const searchParams = useSearchParams()
   const [currentStep, setCurrentStep] = useState(1)
@@ -254,7 +286,7 @@ export default function CheckoutPage() {
     return (currentStep / totalSteps) * 100
   }
 
-  const getStepContent = () => {
+  const getStepContent = (): StepContent => {
     // Step 1: 3D Model Question (only for Pro plan)
     if (currentStep === 1 && !order.package?.includes3DModeling) {
       return {
