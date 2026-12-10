@@ -56,9 +56,14 @@ const MAX_FILE_BYTES = 10 * 1024 * 1024
 const WARMUP_PIXEL =
   "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
 
-type DetectorStatus = "idle" | "analyzing" | "done" | "error"
+export type DetectorStatus = "idle" | "analyzing" | "done" | "error"
 
-export function FaceDetector() {
+type FaceDetectorProps = {
+  embedded?: boolean
+  onStatusChange?: (status: DetectorStatus) => void
+}
+
+export function FaceDetector({ embedded = false, onStatusChange }: FaceDetectorProps) {
   const [imageDataUrl, setImageDataUrl] = useState<string | null>(null)
   const [result, setResult] = useState<FaceAnalysisResult | null>(null)
   const [status, setStatus] = useState<DetectorStatus>("idle")
@@ -86,6 +91,10 @@ export function FaceDetector() {
       // Ignored on purpose; the first real analysis retries loading if needed.
     })
   }, [])
+
+  useEffect(() => {
+    onStatusChange?.(status)
+  }, [onStatusChange, status])
 
   const reset = useCallback(() => {
     setImageDataUrl(null)
@@ -137,18 +146,35 @@ export function FaceDetector() {
     ? Math.max(...FACE_SHAPE_KEYS.map((key) => result.probabilities[key]))
     : 0
 
-  return (
-    <section id="detector" className="mx-auto max-w-4xl px-4 py-16 sm:py-20">
-      <h2 className="mb-3 text-center text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
-        Detect Your Face Shape Right Here
-      </h2>
-      <p className="mx-auto mb-10 max-w-2xl text-center text-sm leading-relaxed text-neutral-300 sm:text-base">
-        Upload a photo and MediaPipe Face Landmarker analyzes it entirely inside your browser:
-        478 3D face landmarks, face shape, probabilities, measurements, and styling advice.
-        Your photo never leaves this page.
-      </p>
+  const Root = embedded ? "div" : "section"
 
-      <div className="rounded-3xl border border-lime-300/20 bg-gradient-to-br from-lime-400/10 via-emerald-400/5 to-transparent p-4 sm:p-8">
+  return (
+    <Root
+      id={embedded ? undefined : "detector"}
+      className={cn(
+        embedded ? "w-full" : "mx-auto max-w-4xl px-4 py-16 sm:py-20",
+      )}
+    >
+      {!embedded && (
+        <>
+          <h2 className="mb-3 text-center text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
+            Detect Your Face Shape Right Here
+          </h2>
+          <p className="mx-auto mb-10 max-w-2xl text-center text-sm leading-relaxed text-neutral-300 sm:text-base">
+            Upload a photo and MediaPipe Face Landmarker analyzes it entirely inside your browser:
+            478 3D face landmarks, face shape, probabilities, measurements, and styling advice.
+            Your photo never leaves this page.
+          </p>
+        </>
+      )}
+
+      <div
+        className={cn(
+          "w-full",
+          !embedded &&
+            "rounded-3xl border border-lime-300/20 bg-gradient-to-br from-lime-400/10 via-emerald-400/5 to-transparent p-4 sm:p-8",
+        )}
+      >
         {status === "analyzing" ? (
           <div role="status" className="rounded-2xl border border-white/25 bg-black/30 p-8 text-center sm:p-12">
             <Loader2 className="mx-auto mb-4 h-10 w-10 animate-spin text-lime-300" />
@@ -340,7 +366,7 @@ export function FaceDetector() {
           </div>
         )}
       </div>
-    </section>
+    </Root>
   )
 }
 

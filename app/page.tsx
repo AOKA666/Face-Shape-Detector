@@ -7,7 +7,7 @@ import { FaceShapesExplained } from "@/components/face-shapes-explained"
 import { StylingByUseCase } from "@/components/styling-by-use-case"
 import { FAQSection } from "@/components/faq-section"
 import { AppverseFooter } from "@/components/appverse-footer"
-import { FaceDetector, FaceDetectorCTA } from "@/components/face-detector-cta"
+import { FaceDetectorCTA } from "@/components/face-detector-cta"
 import Script from "next/script"
 import type { Metadata } from "next"
 
@@ -116,7 +116,6 @@ export default function Page() {
       <main className="min-h-[100dvh] text-white">
         <SiteHeader />
         <Hero />
-        <FaceDetector />
         <HowToUse />
         <WhyChooseUs />
         <FaceShapesExplained />
