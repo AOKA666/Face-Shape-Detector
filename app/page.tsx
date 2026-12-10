@@ -1,3 +1,4 @@
+import Link from "next/link"
 import { SiteHeader } from "@/components/site-header"
 import { Hero } from "@/components/hero"
 import { WhyChooseUs } from "@/components/why-choose-us"
@@ -126,6 +127,38 @@ export default function Page() {
             ctaText="Open Face Shape Detector for Men"
             href="/face-shape-detector-for-men"
           />
+        </section>
+        <section className="mx-auto max-w-6xl px-4 py-12 sm:py-16">
+          <h2 className="text-center text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
+            Not Sure What Your Face Shape Is?
+          </h2>
+          <p className="mx-auto mt-4 max-w-2xl text-center text-base text-neutral-300">
+            Work through the guided self-check first, then confirm the result with the AI detector above.
+          </p>
+          <div className="mt-8 grid gap-6 md:grid-cols-2">
+            <Link
+              href="/what-is-my-face-shape"
+              className="liquid-glass rounded-2xl border border-white/20 p-6 transition-all duration-300 hover:border-lime-300/50 hover:shadow-[0_0_20px_rgba(163,230,53,0.1)]"
+            >
+              <p className="text-xs uppercase tracking-wider text-lime-300">Step-by-step guide</p>
+              <p className="mt-2 text-xl font-semibold text-white">What Is My Face Shape?</p>
+              <p className="mt-2 text-sm leading-6 text-neutral-300">
+                Compare face length, cheekbone width, forehead width, and jawline against six face shape profiles.
+              </p>
+              <span className="mt-4 inline-block text-sm font-medium text-lime-300">Read the guide &rarr;</span>
+            </Link>
+            <Link
+              href="/face-shape-guide"
+              className="liquid-glass rounded-2xl border border-white/20 p-6 transition-all duration-300 hover:border-lime-300/50 hover:shadow-[0_0_20px_rgba(163,230,53,0.1)]"
+            >
+              <p className="text-xs uppercase tracking-wider text-lime-300">Face shape hub</p>
+              <p className="mt-2 text-xl font-semibold text-white">Face Shape Guide</p>
+              <p className="mt-2 text-sm leading-6 text-neutral-300">
+                See the traits of every face shape plus men&apos;s and women&apos;s haircut and glasses direction.
+              </p>
+              <span className="mt-4 inline-block text-sm font-medium text-lime-300">Browse face shapes &rarr;</span>
+            </Link>
+          </div>
         </section>
         <LearnMore />
         <StylingByUseCase />
