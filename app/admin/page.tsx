@@ -342,14 +342,17 @@ export default function AdminDashboard() {
     router.push("/admin/login")
   }
 
-  const handleContentChange = (section: keyof ContentData, field: string, value: string | string[]) => {
-    setContent((prev) => ({
-      ...prev,
-      [section]: {
-        ...prev[section],
+  // Sections hold mixed shapes (strings, string arrays, nested option objects and
+  // step arrays), so the value is intentionally untyped at this boundary and the
+  // per-section shape is preserved by spreading the previous section.
+  const handleContentChange = (section: keyof ContentData, field: string, value: unknown) => {
+    setContent((prev) => {
+      const nextSection = {
+        ...(prev[section] as unknown as Record<string, unknown>),
         [field]: value,
-      },
-    }))
+      }
+      return { ...prev, [section]: nextSection } as unknown as ContentData
+    })
   }
 
   const handlePricingChange = (tier: "startup" | "pro" | "premium", field: string, value: string | string[]) => {
