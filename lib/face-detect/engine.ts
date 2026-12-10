@@ -182,6 +182,11 @@ export class FaceShapeEngine {
     return face
   }
 
+  /** Releases the active MediaPipe instance and all GPU resources. */
+  async release(): Promise<void> {
+    this.dispose()
+  }
+
   private async createLandmarker(): Promise<FaceLandmarkerLike> {
     const failures: string[] = []
 
