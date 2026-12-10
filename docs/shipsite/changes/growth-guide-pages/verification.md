@@ -37,6 +37,19 @@ previous section before writing it back to the same `ContentData` state. Every e
 site (plain strings, string arrays, option objects, step arrays) keeps its previous runtime
 behaviour; no other `app/admin/page.tsx` logic, and no page or hero/upload code, was changed.
 
+## Build repair: app/checkout/page.tsx
+
+The static export was then blocked by the checkout route: `getStepContent()` returned a
+union of object literals, so `stepContent.options` was a union of array types and
+`option.title` / `option.price` did not type-check inside the question view.
+
+`getStepContent()` now declares an explicit `StepContent` / `StepOption` return type
+(option `price` and `subtitle` optional, `isSummary` optional), so every branch and both
+`.map()` call sites type-check without changing any rendered output. The page body was
+also moved into an inner `CheckoutPageContent` rendered under a `Suspense` fallback so the
+route can prerender with `useSearchParams()` in the static export. Order flow, prices,
+steps, and the WhatsApp handoff are unchanged, as are the new guide pages and links.
+
 ## Required checks
 
 The runtime/repository CI runs the site's build and type check on this branch; the recorded
