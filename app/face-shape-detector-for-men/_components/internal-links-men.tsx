@@ -30,6 +30,12 @@ export function InternalLinksMen() {
       href: "/what-is-my-face-shape",
     },
     {
+      title: "Face Shape Guide for Men",
+      description: "See every face shape, the haircut and glasses direction that fits it, and how face shape AI compares with a manual check.",
+      icon: <BookOpen className="h-6 w-6 text-white/60 group-hover:text-lime-300 transition-colors" />,
+      href: "/face-shape-guide",
+    },
+    {
       title: "Face Shape Types Explained",
       description: "Use category traits to avoid mixing square, oval, and oblong patterns.",
       icon: <BookOpen className="h-6 w-6 text-white/60 group-hover:text-lime-300 transition-colors" />,
