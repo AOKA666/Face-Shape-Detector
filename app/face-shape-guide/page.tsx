@@ -1,6 +1,5 @@
 import Link from "next/link"
 import type { Metadata } from "next"
-import { Scissors, Scan, ArrowRight, Ruler, Glasses } from "lucide-react"
 import { SiteHeader } from "@/components/site-header"
 import { AppverseFooter } from "@/components/appverse-footer"
 
@@ -97,6 +96,21 @@ const shapes = [
   },
 ]
 
+const howToSteps = [
+  {
+    title: "1. Compare the four features",
+    copy: "Face length, forehead width, cheekbone width, and jawline shape decide which of the face shapes you land in.",
+  },
+  {
+    title: "2. Confirm with a face shape AI check",
+    copy: "A face shape AI scan on a clear, front-facing photo removes most of the guesswork between lookalike shapes such as oval vs oblong.",
+  },
+  {
+    title: "3. Apply it to hair, beard, glasses",
+    copy: "Each section below lists the hairstyle, beard, and glasses direction that keeps that shape balanced.",
+  },
+]
+
 function SectionCTA({ shapeName }: { shapeName: string }) {
   return (
     <div className="mt-8 rounded-2xl border border-lime-300/20 bg-gradient-to-br from-lime-400/10 via-emerald-400/5 to-transparent p-6">
@@ -111,7 +125,7 @@ function SectionCTA({ shapeName }: { shapeName: string }) {
           className="inline-flex items-center gap-2 rounded-full bg-lime-400 px-5 py-2 text-sm font-semibold text-black transition hover:bg-lime-300"
         >
           Detect My Face Shape
-          <ArrowRight className="h-4 w-4" />
+          <span aria-hidden="true">&rarr;</span>
         </Link>
         <Link
           href="/what-is-my-face-shape"
@@ -152,41 +166,17 @@ export default function FaceShapeGuidePage() {
         </div>
       </section>
 
-      {/* How to read this guide */}
+      {/* How to use */}
       <section className="relative isolate overflow-hidden bg-neutral-900 py-16">
         <div className="mx-auto max-w-4xl px-4">
           <h2 className="text-2xl font-bold text-white sm:text-3xl">How to use this face shape guide</h2>
           <div className="mt-6 grid gap-4 md:grid-cols-3">
-            <div className="rounded-2xl border border-white/10 bg-white/5 p-5">
-              <div className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-lime-400/20">
-                <Ruler className="h-5 w-5 text-lime-300" />
+            {howToSteps.map((step) => (
+              <div key={step.title} className="rounded-2xl border border-white/10 bg-white/5 p-5">
+                <h3 className="text-base font-semibold text-white">{step.title}</h3>
+                <p className="mt-2 text-sm text-neutral-300">{step.copy}</p>
               </div>
-              <h3 className="mt-3 text-base font-semibold text-white">1. Compare the four features</h3>
-              <p className="mt-2 text-sm text-neutral-300">
-                Face length, forehead width, cheekbone width, and jawline shape decide which of the
-                face shapes you land in.
-              </p>
-            </div>
-            <div className="rounded-2xl border border-white/10 bg-white/5 p-5">
-              <div className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-lime-400/20">
-                <Scan className="h-5 w-5 text-lime-300" />
-              </div>
-              <h3 className="mt-3 text-base font-semibold text-white">2. Confirm with a face shape AI check</h3>
-              <p className="mt-2 text-sm text-neutral-300">
-                A face shape AI scan on a clear, front-facing photo removes most of the guesswork
-                between lookalike shapes such as oval vs oblong.
-              </p>
-            </div>
-            <div className="rounded-2xl border border-white/10 bg-white/5 p-5">
-              <div className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-lime-400/20">
-                <Glasses className="h-5 w-5 text-lime-300" />
-              </div>
-              <h3 className="mt-3 text-base font-semibold text-white">3. Apply it to hair, beard, glasses</h3>
-              <p className="mt-2 text-sm text-neutral-300">
-                Each section below lists the hairstyle, beard, and glasses direction that keeps that
-                shape balanced.
-              </p>
-            </div>
+            ))}
           </div>
         </div>
       </section>
@@ -214,12 +204,7 @@ export default function FaceShapeGuidePage() {
             </div>
 
             <div className="mt-8 rounded-2xl border border-white/10 bg-white/5 p-6">
-              <div className="flex items-center gap-3">
-                <div className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-lime-400/20">
-                  <Ruler className="h-5 w-5 text-lime-300" />
-                </div>
-                <h3 className="text-xl font-semibold text-white">How to identify it</h3>
-              </div>
+              <h3 className="text-xl font-semibold text-white">How to identify it</h3>
               <ul className="mt-4 space-y-2">
                 {shape.identify.map((item) => (
                   <li key={item} className="flex items-start gap-3 text-sm text-white/80">
@@ -232,12 +217,7 @@ export default function FaceShapeGuidePage() {
 
             <div className="mt-4 grid gap-4 md:grid-cols-3">
               <div className="rounded-2xl border border-white/10 bg-white/5 p-6">
-                <div className="flex items-center gap-3">
-                  <div className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-lime-400/20">
-                    <Scissors className="h-5 w-5 text-lime-300" />
-                  </div>
-                  <h3 className="text-lg font-semibold text-white">Hairstyle direction</h3>
-                </div>
+                <h3 className="text-lg font-semibold text-white">Hairstyle direction</h3>
                 <p className="mt-4 text-sm leading-7 text-neutral-300">{shape.hair}</p>
                 <Link
                   href="/mens-hairstyles-by-face-shape"
@@ -247,12 +227,7 @@ export default function FaceShapeGuidePage() {
                 </Link>
               </div>
               <div className="rounded-2xl border border-white/10 bg-white/5 p-6">
-                <div className="flex items-center gap-3">
-                  <div className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-lime-400/20">
-                    <Scan className="h-5 w-5 text-lime-300" />
-                  </div>
-                  <h3 className="text-lg font-semibold text-white">Beard direction</h3>
-                </div>
+                <h3 className="text-lg font-semibold text-white">Beard direction</h3>
                 <p className="mt-4 text-sm leading-7 text-neutral-300">{shape.beard}</p>
                 <Link
                   href="/beard-styles-by-face-shape"
@@ -262,12 +237,7 @@ export default function FaceShapeGuidePage() {
                 </Link>
               </div>
               <div className="rounded-2xl border border-white/10 bg-white/5 p-6">
-                <div className="flex items-center gap-3">
-                  <div className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-lime-400/20">
-                    <Glasses className="h-5 w-5 text-lime-300" />
-                  </div>
-                  <h3 className="text-lg font-semibold text-white">Glasses direction</h3>
-                </div>
+                <h3 className="text-lg font-semibold text-white">Glasses direction</h3>
                 <p className="mt-4 text-sm leading-7 text-neutral-300">{shape.glasses}</p>
                 <Link
                   href="/blog/best-glasses-for-your-face-shape"
@@ -325,8 +295,8 @@ export default function FaceShapeGuidePage() {
                 href="/"
                 className="inline-flex items-center gap-2 rounded-full bg-lime-400 px-6 py-2.5 text-sm font-semibold text-black transition hover:bg-lime-300"
               >
-                <Scan className="h-4 w-4" />
                 Detect My Face Shape Now
+                <span aria-hidden="true">&rarr;</span>
               </Link>
               <Link
                 href="/what-is-my-face-shape"
