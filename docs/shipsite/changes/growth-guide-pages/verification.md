@@ -50,6 +50,20 @@ also moved into an inner `CheckoutPageContent` rendered under a `Suspense` fallb
 route can prerender with `useSearchParams()` in the static export. Order flow, prices,
 steps, and the WhatsApp handoff are unchanged, as are the new guide pages and links.
 
+## Build repair: tailwind.config.ts
+
+The static export was then named against `tailwind.config.ts`. That file was a leftover
+Tailwind v3 config annotated with `import type { Config } from "tailwindcss"` and it also
+directly imported the plugin packages. The installed Tailwind v4 no longer exports the v3
+`Config` type and `tailwindcss-animate` ships no type declarations, so the file failed type
+checking and `next build` produced no `out/`.
+
+`tailwind.config.ts` now declares the same tokens, content globs, `darkMode` setting and both
+plugins as a plain untyped object, with the plugin packages loaded at runtime via `require`.
+No theme token, content glob, keyframe or animation was changed. Tailwind itself runs in
+CSS-first mode here (`@tailwindcss/postcss` in `postcss.config.mjs`), so runtime styling is
+unaffected by the typing change.
+
 ## Required checks
 
 The runtime/repository CI runs the site's build and type check on this branch; the recorded
