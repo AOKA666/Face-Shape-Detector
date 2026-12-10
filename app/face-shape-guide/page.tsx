@@ -1,4 +1,3 @@
-import Image from "next/image"
 import Link from "next/link"
 import type { Metadata } from "next"
 import { Scissors, Scan, ArrowRight, Ruler, Glasses } from "lucide-react"
@@ -201,12 +200,14 @@ export default function FaceShapeGuidePage() {
           <div className="mx-auto max-w-4xl px-4">
             <div className="flex items-center gap-5">
               <div className="relative h-20 w-20 shrink-0 overflow-hidden rounded-2xl bg-white/5">
-                <Image
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
                   src={`/images/faces-shape/${shape.image}`}
                   alt={`${shape.name} face shape illustration`}
-                  fill
-                  className="object-contain"
-                  sizes="80px"
+                  width={80}
+                  height={80}
+                  loading="lazy"
+                  className="h-full w-full object-contain"
                 />
               </div>
               <h2 className="text-3xl font-bold text-white sm:text-4xl">{shape.name} Face Shape</h2>
