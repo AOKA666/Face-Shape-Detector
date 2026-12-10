@@ -35,3 +35,12 @@ Cross-linking between the two new pages and back to the homepage tool: verified 
 ## Conclusion
 
 All change acceptance items are satisfied in code: two new pages exist with keyword coverage, ≥3 existing pages link to both new pages, the new pages interlink and link back to the homepage tool, and both paths are in the sitemap. Build verification is delegated to the deterministic runtime/CI (`shipsite-check`).
+
+## 6. Build repair (app/admin/page.tsx)
+
+The preview build failed with a TypeScript type error in `app/admin/page.tsx` line 1133: the
+`handleContentChange` helper was declared as `value: string | string[]`, but the order form
+editor passes object payloads (`modelingOptions`, `renderOptions`, `formSteps`). The helper now
+accepts `unknown` and narrows the per-section value to `Record<string, unknown>` before writing,
+so every existing call site type-checks and runtime behaviour is unchanged. This repair does not
+touch the two guide pages, the internal links, the sitemap, or hero/upload logic.

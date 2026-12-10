@@ -342,14 +342,17 @@ export default function AdminDashboard() {
     router.push("/admin/login")
   }
 
-  const handleContentChange = (section: keyof ContentData, field: string, value: string | string[]) => {
-    setContent((prev) => ({
-      ...prev,
-      [section]: {
-        ...prev[section],
-        [field]: value,
-      },
-    }))
+  const handleContentChange = (section: keyof ContentData, field: string, value: unknown) => {
+    setContent((prev) => {
+      const sectionValue = prev[section] as unknown as Record<string, unknown>
+      return {
+        ...prev,
+        [section]: {
+          ...sectionValue,
+          [field]: value,
+        },
+      } as unknown as ContentData
+    })
   }
 
   const handlePricingChange = (tier: "startup" | "pro" | "premium", field: string, value: string | string[]) => {
