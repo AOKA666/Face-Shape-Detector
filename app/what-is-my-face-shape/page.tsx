@@ -14,7 +14,7 @@ const PAGE_URL = "https://www.yourface.online/what-is-my-face-shape"
 export const metadata: Metadata = {
   title: "What Is My Face Shape? | Guided Self-Test to Find Out",
   description:
-    "Wondering what is my face shape? Follow a guided three-step self-test — mirror observation, photo tracing, and a four-feature comparison of forehead width, cheekbones, jaw, and face length — then confirm with our free in-browser face shape detector.",
+    "Wondering what is my face shape, what shape is my face, or whats my face shape? This guide shows how to find your face shape (and how to find my face shape) with a guided three-step self-test — mirror observation, photo tracing, and a four-feature comparison of forehead width, cheekbones, jaw, and face length — then confirm with our free in-browser face shape detector.",
   alternates: {
     canonical: PAGE_URL,
   },
@@ -91,9 +91,14 @@ const faqs = [
       "Judge three things in order: (1) length versus width — clearly longer points to oval, oblong, heart, or diamond; roughly equal points to round or square; (2) the widest band — forehead (heart), cheekbones (diamond, oval, round), or an even forehead-to-jaw line (square); (3) the jaw and chin — soft and curved reads round or oval, sharp corners read square, a pointed chin with a narrow jaw reads heart or diamond. If two shapes fit, pick the one whose widest band matches your photo, then confirm with the detector.",
   },
   {
-    question: "How do I find your face shape?",
+    question: "How to find your face shape (and how to find my face shape)?",
     answer:
-      "Pull your hair back, face a mirror straight on in even light, and take a front-facing photo at eye level. Compare forehead width, cheekbone width, jaw width, and total face length against the six-shape table in this guide. For a measurement you can trust without second-guessing the mirror, run the free detector on the homepage — it reads 478 facial landmarks in your browser and returns the same four numbers.",
+      "To find your face shape, pull your hair back, face a mirror straight on in even light, and take a front-facing photo at eye level. Compare forehead width, cheekbone width, jaw width, and total face length against the six-shape table in this guide — that is how to find my face shape without guessing. For a measurement you can trust without second-guessing the mirror, run the free detector on the homepage — it reads 478 facial landmarks in your browser and returns the same four numbers.",
+  },
+  {
+    question: "Whats my face shape if I only have a rough idea?",
+    answer:
+      "If \"whats my face shape\" is still unclear after the mirror and tracing steps, treat your first read as a hypothesis and test it against the decision rules above: length first, then widest band, then jaw and chin. Many people land between two shapes; the detector reports probabilities so you can see which of the six fits best instead of forcing a single answer. For a wider comparison of all six shapes with styling notes, read the face shape guide linked below.",
   },
   {
     question: "Can my face shape change?",
@@ -159,6 +164,22 @@ export default function WhatIsMyFaceShapePage() {
                 Most people cannot objectively see their own face proportions — mirrors, angles,
                 and hair get in the way. This guided self-test takes under five minutes, and you
                 can confirm the result for free with our in-browser detector.
+              </p>
+              <p className="mx-auto mt-3 max-w-2xl text-base text-white/60">
+                Whether you searched <strong className="text-white">what is my face shape</strong>,{" "}
+                <strong className="text-white">whats my face shape</strong>,{" "}
+                <strong className="text-white">what shape is my face</strong>,{" "}
+                <strong className="text-white">how to find your face shape</strong>, or{" "}
+                <strong className="text-white">how to find my face shape</strong>, the method
+                below walks you through it step by step without any upload.
+              </p>
+              <p className="mx-auto mt-3 max-w-2xl text-sm text-white/50">
+                Want the broader overview of all six face shapes with hairstyle and glasses
+                suggestions? Read the{" "}
+                <Link href="/face-shape-guide" className="text-lime-300 underline hover:text-lime-200">
+                  complete face shape guide
+                </Link>
+                .
               </p>
               <p className="mt-4 text-sm text-white/50">
                 Want to skip straight to a measurement?{" "}
@@ -558,6 +579,13 @@ export default function WhatIsMyFaceShapePage() {
                     description: "Quick selfie-based method to validate your first face shape guess.",
                     icon: <Scan className="h-6 w-6 text-white/60" />,
                     href: "/blog/how-to-tell-your-face-shape-from-a-selfie",
+                  },
+                  {
+                    title: "Face Shape Guide: All Six Shapes Explained",
+                    description:
+                      "Compare every face shape with men's and women's hairstyle and glasses suggestions, then come back here to confirm your own proportions.",
+                    icon: <BookOpen className="h-6 w-6 text-white/60" />,
+                    href: "/face-shape-guide",
                   },
                 ].map((link, i) => (
                   <Link
