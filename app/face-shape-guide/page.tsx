@@ -1,6 +1,5 @@
 import type { Metadata } from "next"
 import Link from "next/link"
-import Script from "next/script"
 import { SiteHeader } from "@/components/site-header"
 import { AppverseFooter } from "@/components/appverse-footer"
 import { FaceDetectorCTA } from "@/components/face-detector-cta"
@@ -74,16 +73,6 @@ const shapeGuides = [
 ]
 
 export default function FaceShapeGuidePage() {
-  const structuredData = {
-    "@context": "https://schema.org",
-    "@type": "CollectionPage",
-    "@id": "https://www.yourface.online/face-shape-guide#collection",
-    url: "https://www.yourface.online/face-shape-guide",
-    name: "Face Shape Guide: Types, Features & Best Styles",
-    description:
-      "A complete face shape guide comparing oval, round, square, oblong, heart, and diamond face shapes with hairstyle and glasses recommendations for men and women.",
-  }
-
   return (
     <>
       <main className="min-h-[100dvh] text-white">
@@ -145,12 +134,6 @@ export default function FaceShapeGuidePage() {
         </section>
         <AppverseFooter />
       </main>
-      <Script
-        id="face-shape-guide-structured-data"
-        type="application/ld+json"
-        strategy="beforeInteractive"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
-      />
     </>
   )
 }
