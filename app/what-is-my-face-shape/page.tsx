@@ -1,6 +1,5 @@
 import Link from "next/link"
 import type { Metadata } from "next"
-import { Scan, Sparkles, Scissors, BookOpen, ArrowRight, ShieldCheck, Ruler, Camera, Eye } from "lucide-react"
 import { SiteHeader } from "@/components/site-header"
 import { AppverseFooter } from "@/components/appverse-footer"
 
@@ -125,10 +124,9 @@ function SectionCTA({ heading, copy }: { heading: string; copy: string }) {
         className="mt-4 inline-flex items-center gap-2 rounded-full bg-lime-400 px-5 py-2 text-sm font-semibold text-black transition hover:bg-lime-300"
       >
         Check My Face Shape in the Browser — Free
-        <ArrowRight className="h-4 w-4" />
+        <span aria-hidden="true">&rarr;</span>
       </Link>
-      <p className="mt-3 flex items-center gap-1.5 text-xs text-neutral-400">
-        <ShieldCheck className="h-3.5 w-3.5 shrink-0 text-lime-300" />
+      <p className="mt-3 text-xs text-neutral-400">
         Free, no account, no paywall — the photo is analyzed on your device and never uploaded.
       </p>
     </div>
@@ -155,9 +153,7 @@ export default function WhatIsMyFaceShapePage() {
         <section className="relative isolate overflow-hidden bg-neutral-950 py-20">
           <div className="mx-auto max-w-4xl px-4">
             <div className="text-center">
-              <h1 className="text-3xl font-bold text-white sm:text-4xl">
-                What Is My Face Shape?
-              </h1>
+              <h1 className="text-3xl font-bold text-white sm:text-4xl">What Is My Face Shape?</h1>
               <p className="mx-auto mt-4 max-w-2xl text-lg text-white/60">
                 Most people cannot objectively see their own face proportions — mirrors, angles,
                 and hair get in the way. This guided self-test takes under five minutes, and you
@@ -168,8 +164,8 @@ export default function WhatIsMyFaceShapePage() {
                 <strong className="text-white">whats my face shape</strong>,{" "}
                 <strong className="text-white">what shape is my face</strong>,{" "}
                 <strong className="text-white">how to find your face shape</strong>, or{" "}
-                <strong className="text-white">how to find my face shape</strong>, the method
-                below walks you through it step by step without any upload.
+                <strong className="text-white">how to find my face shape</strong>, the method below
+                walks you through it step by step without any upload.
               </p>
               <p className="mx-auto mt-3 max-w-2xl text-sm text-white/50">
                 Want the broader overview of all six face shapes with hairstyle and glasses
@@ -230,14 +226,12 @@ export default function WhatIsMyFaceShapePage() {
           </div>
         </section>
 
-        {/* Step 1: Mirror observation */}
+        {/* Step 1 */}
         <section className="relative isolate overflow-hidden bg-neutral-900 py-20">
           <div className="mx-auto max-w-4xl px-4">
-            <div className="mb-4 inline-flex h-12 w-12 items-center justify-center rounded-xl bg-lime-400/20">
-              <Eye className="h-6 w-6 text-lime-300" />
-            </div>
-            <h2 className="text-3xl font-bold text-white sm:text-4xl">
-              Step 1: Observe Your Face in a Mirror
+            <p className="text-xs font-semibold uppercase tracking-[0.3em] text-lime-300">Step 1</p>
+            <h2 className="mt-3 text-3xl font-bold text-white sm:text-4xl">
+              Observe Your Face in a Mirror
             </h2>
             <ul className="mt-6 space-y-3">
               {[
@@ -266,14 +260,12 @@ export default function WhatIsMyFaceShapePage() {
           </div>
         </section>
 
-        {/* Step 2: Photo tracing */}
+        {/* Step 2 */}
         <section className="relative isolate overflow-hidden bg-neutral-950 py-20">
           <div className="mx-auto max-w-4xl px-4">
-            <div className="mb-4 inline-flex h-12 w-12 items-center justify-center rounded-xl bg-lime-400/20">
-              <Camera className="h-6 w-6 text-lime-300" />
-            </div>
-            <h2 className="text-3xl font-bold text-white sm:text-4xl">
-              Step 2: Trace Your Face From a Photo
+            <p className="text-xs font-semibold uppercase tracking-[0.3em] text-lime-300">Step 2</p>
+            <h2 className="mt-3 text-3xl font-bold text-white sm:text-4xl">
+              Trace Your Face From a Photo
             </h2>
             <ul className="mt-6 space-y-3">
               {[
@@ -298,14 +290,12 @@ export default function WhatIsMyFaceShapePage() {
           </div>
         </section>
 
-        {/* Step 3: Four-feature comparison */}
+        {/* Step 3 */}
         <section className="relative isolate overflow-hidden bg-neutral-900 py-20">
           <div className="mx-auto max-w-4xl px-4">
-            <div className="mb-4 inline-flex h-12 w-12 items-center justify-center rounded-xl bg-lime-400/20">
-              <Ruler className="h-6 w-6 text-lime-300" />
-            </div>
-            <h2 className="text-3xl font-bold text-white sm:text-4xl">
-              Step 3: Compare Your Four Key Features
+            <p className="text-xs font-semibold uppercase tracking-[0.3em] text-lime-300">Step 3</p>
+            <h2 className="mt-3 text-3xl font-bold text-white sm:text-4xl">
+              Compare Your Four Key Features
             </h2>
             <p className="mt-4 text-white/60">
               Face shape is judged from four measurements. Take them off your traced photo so the
@@ -313,30 +303,30 @@ export default function WhatIsMyFaceShapePage() {
             </p>
             <ol className="mt-6 space-y-3">
               {[
-                [
-                  "Forehead width",
-                  "Straight distance across the widest part of the forehead, above the brow bones.",
-                ],
-                [
-                  "Cheekbone width",
-                  "Across the most prominent cheekbone points — usually the widest band of the face.",
-                ],
-                [
-                  "Jaw width",
-                  "Across the mandibular angles below both ears; also note whether the jawline is soft/curved or sharp/angular.",
-                ],
-                [
-                  "Face length",
-                  "Vertical distance from mid-hairline to chin tip, compared against the maximum face width as a ratio.",
-                ],
-              ].map(([title, desc], i) => (
+                {
+                  title: "Forehead width",
+                  desc: "Straight distance across the widest part of the forehead, above the brow bones.",
+                },
+                {
+                  title: "Cheekbone width",
+                  desc: "Across the most prominent cheekbone points — usually the widest band of the face.",
+                },
+                {
+                  title: "Jaw width",
+                  desc: "Across the mandibular angles below both ears; also note whether the jawline is soft/curved or sharp/angular.",
+                },
+                {
+                  title: "Face length",
+                  desc: "Vertical distance from mid-hairline to chin tip, compared against the maximum face width as a ratio.",
+                },
+              ].map((item, i) => (
                 <li
-                  key={i}
+                  key={item.title}
                   className="flex items-start gap-3 rounded-xl border border-white/5 bg-white/5 px-4 py-3 text-sm text-white/80"
                 >
                   <span className="mt-0.5 font-bold text-lime-300">{i + 1}.</span>
                   <span>
-                    <strong className="text-white">{title}:</strong> {desc}
+                    <strong className="text-white">{item.title}:</strong> {item.desc}
                   </span>
                 </li>
               ))}
@@ -365,7 +355,7 @@ export default function WhatIsMyFaceShapePage() {
           </div>
         </section>
 
-        {/* Six-shape quick-reference table + rules */}
+        {/* Six-shape reference table */}
         <section className="relative isolate overflow-hidden bg-neutral-950 py-20">
           <div className="mx-auto max-w-5xl px-4">
             <div className="mb-12 text-center">
@@ -380,25 +370,25 @@ export default function WhatIsMyFaceShapePage() {
               <table className="w-full border-collapse text-sm">
                 <thead>
                   <tr className="border-b border-white/15">
-                    {["Shape", "", "Forehead width", "Cheekbones", "Jawline", "Length vs. width", "Chin"].map(
-                      (h, i) =>
-                        i === 1 ? null : (
-                          <th
-                            key={i}
-                            className="whitespace-nowrap px-3 py-3 text-left font-semibold text-lime-300"
-                          >
-                            {h}
-                          </th>
-                        ),
-                    )}
+                    <th className="whitespace-nowrap px-3 py-3 text-left font-semibold text-lime-300">Shape</th>
+                    <th className="whitespace-nowrap px-3 py-3 text-left font-semibold text-lime-300">
+                      <span className="sr-only">Illustration</span>
+                    </th>
+                    <th className="whitespace-nowrap px-3 py-3 text-left font-semibold text-lime-300">
+                      Forehead width
+                    </th>
+                    <th className="whitespace-nowrap px-3 py-3 text-left font-semibold text-lime-300">Cheekbones</th>
+                    <th className="whitespace-nowrap px-3 py-3 text-left font-semibold text-lime-300">Jawline</th>
+                    <th className="whitespace-nowrap px-3 py-3 text-left font-semibold text-lime-300">
+                      Length vs. width
+                    </th>
+                    <th className="whitespace-nowrap px-3 py-3 text-left font-semibold text-lime-300">Chin</th>
                   </tr>
                 </thead>
                 <tbody>
                   {shapes.map((shape) => (
                     <tr key={shape.name} className="border-b border-white/10 hover:bg-white/5">
-                      <td className="whitespace-nowrap px-3 py-3 font-semibold text-lime-300">
-                        {shape.name}
-                      </td>
+                      <td className="whitespace-nowrap px-3 py-3 font-semibold text-lime-300">{shape.name}</td>
                       <td className="px-3 py-3">
                         <div className="relative h-16 w-16 overflow-hidden rounded-lg bg-white/5">
                           {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -448,32 +438,32 @@ export default function WhatIsMyFaceShapePage() {
             <h2 className="text-3xl font-bold text-white sm:text-4xl">Common Misjudgments</h2>
             <ul className="mt-6 space-y-3">
               {[
-                [
-                  "Hair covering the outline",
-                  "Bangs or side hair hide forehead width and jaw shape — always pull hair back first.",
-                ],
-                [
-                  "Camera angle distortion",
-                  "Selfies taken above or below eye level stretch or compress the jaw and forehead; shoot at eye level.",
-                ],
-                [
-                  "Confusing round with oval",
-                  "Round means length ≈ width with soft curves; oval is visibly longer than wide.",
-                ],
-                [
-                  "Judging from the chin alone",
-                  "A pointed chin can appear on heart, diamond, and even oval faces — judge the full outline.",
-                ],
-                [
-                  "Weight and facial hair effects",
-                  "Softness from weight change or a beard changes the visible outline but not the underlying bone structure; judge from the clean-shaven, hair-back baseline when possible.",
-                ],
-              ].map(([title, desc], i) => (
+                {
+                  title: "Hair covering the outline",
+                  desc: "Bangs or side hair hide forehead width and jaw shape — always pull hair back first.",
+                },
+                {
+                  title: "Camera angle distortion",
+                  desc: "Selfies taken above or below eye level stretch or compress the jaw and forehead; shoot at eye level.",
+                },
+                {
+                  title: "Confusing round with oval",
+                  desc: "Round means length ≈ width with soft curves; oval is visibly longer than wide.",
+                },
+                {
+                  title: "Judging from the chin alone",
+                  desc: "A pointed chin can appear on heart, diamond, and even oval faces — judge the full outline.",
+                },
+                {
+                  title: "Weight and facial hair effects",
+                  desc: "Softness from weight change or a beard changes the visible outline but not the underlying bone structure; judge from the clean-shaven, hair-back baseline when possible.",
+                },
+              ].map((item) => (
                 <li
-                  key={i}
+                  key={item.title}
                   className="rounded-xl border border-white/5 bg-white/5 px-4 py-3 text-sm text-white/80"
                 >
-                  <strong className="text-white">{title}.</strong> {desc}
+                  <strong className="text-white">{item.title}.</strong> {item.desc}
                 </li>
               ))}
             </ul>
@@ -504,9 +494,9 @@ export default function WhatIsMyFaceShapePage() {
               </p>
             </div>
             <div className="space-y-4">
-              {faqs.map((faq, i) => (
+              {faqs.map((faq) => (
                 <details
-                  key={i}
+                  key={faq.question}
                   className="rounded-2xl border border-white/10 bg-neutral-900/50 px-6 py-4"
                 >
                   <summary className="cursor-pointer text-lg font-semibold text-white marker:text-lime-300 hover:text-lime-300">
@@ -519,13 +509,10 @@ export default function WhatIsMyFaceShapePage() {
           </div>
         </section>
 
-        {/* Final conversion */}
+        {/* Final conversion + related guides */}
         <section className="relative isolate overflow-hidden bg-neutral-900 py-20">
           <div className="mx-auto max-w-4xl px-4">
             <div className="rounded-3xl border border-lime-300/20 bg-gradient-to-br from-lime-400/10 via-emerald-400/5 to-transparent p-8">
-              <div className="mb-4 inline-flex h-12 w-12 items-center justify-center rounded-xl bg-lime-400/20">
-                <Scan className="h-6 w-6 text-lime-300" />
-              </div>
               <h2 className="text-2xl font-bold text-white sm:text-3xl">
                 Confirm what your face shape is — free, in your browser
               </h2>
@@ -540,62 +527,52 @@ export default function WhatIsMyFaceShapePage() {
                 href="/"
                 className="mt-6 inline-flex items-center gap-2 rounded-full bg-lime-400 px-6 py-2.5 text-sm font-semibold text-black transition hover:bg-lime-300"
               >
-                <Scan className="h-4 w-4" />
                 Detect My Face Shape Now
+                <span aria-hidden="true">&rarr;</span>
               </Link>
-              <p className="mt-3 flex items-center gap-1.5 text-xs text-neutral-400">
-                <ShieldCheck className="h-3.5 w-3.5 shrink-0 text-lime-300" />
+              <p className="mt-3 text-xs text-neutral-400">
                 No upload, no account, no paywall on this guide.
               </p>
             </div>
 
-            {/* Related guides */}
             <div className="mt-16">
               <h2 className="text-2xl font-bold text-white">Related Guides</h2>
               <div className="mt-6 grid gap-6 md:grid-cols-2">
                 {[
                   {
+                    title: "Face Shape Guide: All Six Shapes Explained",
+                    description:
+                      "Compare every face shape with men's and women's hairstyle and glasses suggestions, then come back here to confirm your own proportions.",
+                    href: "/face-shape-guide",
+                  },
+                  {
                     title: "Face Shape Detector Online",
                     description:
                       "Open the in-browser detector page and go straight to a photo-based reading.",
-                    icon: <Sparkles className="h-6 w-6 text-white/60" />,
                     href: "/face-shape-detector-online",
                   },
                   {
                     title: "Face Shape Detector for Men",
                     description:
                       "Male-first path for haircut, beard, and glasses decisions once your shape is confirmed.",
-                    icon: <Scissors className="h-6 w-6 text-white/60" />,
                     href: "/face-shape-detector-for-men",
                   },
                   {
                     title: "Face Shape Types Explained",
                     description: "Review all six face shape categories and key differences in one place.",
-                    icon: <BookOpen className="h-6 w-6 text-white/60" />,
                     href: "/blog/face-shape-types-explained",
                   },
                   {
                     title: "How to Tell Your Face Shape From a Selfie",
                     description: "Quick selfie-based method to validate your first face shape guess.",
-                    icon: <Scan className="h-6 w-6 text-white/60" />,
                     href: "/blog/how-to-tell-your-face-shape-from-a-selfie",
                   },
-                  {
-                    title: "Face Shape Guide: All Six Shapes Explained",
-                    description:
-                      "Compare every face shape with men's and women's hairstyle and glasses suggestions, then come back here to confirm your own proportions.",
-                    icon: <BookOpen className="h-6 w-6 text-white/60" />,
-                    href: "/face-shape-guide",
-                  },
-                ].map((link, i) => (
+                ].map((link) => (
                   <Link
-                    key={i}
+                    key={link.href}
                     href={link.href}
                     className="group rounded-2xl border border-white/10 bg-neutral-900/50 p-8 transition-all hover:border-lime-400/50 hover:bg-lime-400/5"
                   >
-                    <div className="mb-4 inline-flex h-12 w-12 items-center justify-center rounded-xl bg-white/10">
-                      {link.icon}
-                    </div>
                     <h3 className="mb-2 text-xl font-semibold text-white transition-colors group-hover:text-lime-300">
                       {link.title}
                     </h3>
