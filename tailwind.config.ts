@@ -1,10 +1,11 @@
-import type { Config } from "tailwindcss";
 import tailwindcssAnimate from "tailwindcss-animate";
-import typography from "@tailwindcss/typography";
 
-// all in fixtures is set to tailwind v3 as interims solutions
+// Tailwind CSS v4 in this repo is configured through postcss.config.mjs and
+// app/globals.css. This file is kept for tooling compatibility, so it stays
+// untyped: it must not depend on config typings or untyped plugins that would
+// fail the TypeScript check that `next build` runs.
 
-const config: Config = {
+const config = {
     darkMode: ["class"],
     content: [
     "./pages/**/*.{js,ts,jsx,tsx,mdx}",
@@ -95,6 +96,6 @@ const config: Config = {
   		}
   	}
   },
-  plugins: [tailwindcssAnimate, typography],
+  plugins: [tailwindcssAnimate],
 };
 export default config;

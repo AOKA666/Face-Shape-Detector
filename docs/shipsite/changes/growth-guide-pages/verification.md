@@ -54,3 +54,15 @@ The helper now declares explicit `StepContent` / `StepOption` types with those f
 and the unreachable `currency === null` comparison in the init effect was removed. Rendering and
 order-flow behaviour are unchanged; the guide pages, internal links, sitemap, and hero/upload
 logic are untouched.
+
+## 8. Build repair (tailwind.config.ts)
+
+`next build` then stopped on a TypeScript error in `tailwind.config.ts`: the config
+imported `@tailwindcss/typography`, a package that ships no TypeScript
+declarations, so the file itself failed to type-check and no static output was
+produced. Tailwind CSS v4 in this repo is configured through
+`postcss.config.mjs` and `app/globals.css`, so the v3-style `Config` import and
+that plugin import are not needed to build. The file now exports a plain config
+object with the same content globs, colors, radii, keyframes, and animations,
+and keeps the `tailwindcss-animate` plugin it used before. The two guide pages,
+their internal links, the sitemap entries, and hero/upload logic are untouched.
