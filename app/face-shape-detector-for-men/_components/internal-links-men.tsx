@@ -24,6 +24,12 @@ export function InternalLinksMen() {
       href: "/blog/worst-haircuts-for-oval-faces-male",
     },
     {
+      title: "What Is My Face Shape? Guide",
+      description: "Follow the mirror check, photo outline, and four-feature comparison to name your face shape yourself.",
+      icon: <BookOpen className="h-6 w-6 text-white/60 group-hover:text-lime-300 transition-colors" />,
+      href: "/what-is-my-face-shape",
+    },
+    {
       title: "Face Shape Types Explained",
       description: "Use category traits to avoid mixing square, oval, and oblong patterns.",
       icon: <BookOpen className="h-6 w-6 text-white/60 group-hover:text-lime-300 transition-colors" />,
