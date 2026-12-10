@@ -24,6 +24,12 @@ export function InternalLinks() {
       href: "/what-is-my-face-shape",
     },
     {
+      title: "Face Shape Guide: Types, Haircuts, and Glasses",
+      description: "Compare all face shapes in one place, see what face shape AI can and cannot do, and get haircut and glasses guidance for each type.",
+      icon: <BookOpen className="h-6 w-6 text-white/60 group-hover:text-lime-300 transition-colors" />,
+      href: "/face-shape-guide",
+    },
+    {
       title: "Face Shape Types Explained",
       description: "Quick-reference breakdown of oval, round, square, heart, diamond, and oblong traits.",
       icon: <BookOpen className="h-6 w-6 text-white/60 group-hover:text-lime-300 transition-colors" />,
