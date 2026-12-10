@@ -42,6 +42,22 @@ const PRICES = {
 
 type Currency = "INR" | "USD"
 
+interface StepOption {
+  id: string
+  title: string
+  emoji: string
+  price?: string
+  subtitle?: string
+  action: () => void
+}
+
+interface StepContent {
+  title: string
+  subtitle: string
+  options?: StepOption[]
+  isSummary?: boolean
+}
+
 function guessLocalCurrency(): Currency {
   const lang = typeof navigator !== "undefined" ? navigator.language : ""
   const tz = typeof Intl !== "undefined" ? Intl.DateTimeFormat().resolvedOptions().timeZone : ""
@@ -111,7 +127,7 @@ export default function CheckoutPage() {
 
   // Initialize order from URL params only once
   useEffect(() => {
-    if (isInitialized || currency === null) return
+    if (isInitialized) return
 
     const plan = searchParams.get("plan")
     if (plan && ["startup", "pro", "premium"].includes(plan.toLowerCase())) {
@@ -254,7 +270,7 @@ export default function CheckoutPage() {
     return (currentStep / totalSteps) * 100
   }
 
-  const getStepContent = () => {
+  const getStepContent = (): StepContent => {
     // Step 1: 3D Model Question (only for Pro plan)
     if (currentStep === 1 && !order.package?.includes3DModeling) {
       return {

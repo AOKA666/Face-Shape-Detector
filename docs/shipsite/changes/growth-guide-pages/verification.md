@@ -44,3 +44,13 @@ editor passes object payloads (`modelingOptions`, `renderOptions`, `formSteps`).
 accepts `unknown` and narrows the per-section value to `Record<string, unknown>` before writing,
 so every existing call site type-checks and runtime behaviour is unchanged. This repair does not
 touch the two guide pages, the internal links, the sitemap, or hero/upload logic.
+
+## 7. Build repair (app/checkout/page.tsx)
+
+The preview build then failed on `app/checkout/page.tsx`: `getStepContent()` returned an
+unannotated union of object literals, so fields that only some branches carry (`option.price`,
+`option.subtitle`, `isSummary`) did not exist on every union member and failed type checking.
+The helper now declares explicit `StepContent` / `StepOption` types with those fields optional,
+and the unreachable `currency === null` comparison in the init effect was removed. Rendering and
+order-flow behaviour are unchanged; the guide pages, internal links, sitemap, and hero/upload
+logic are untouched.
