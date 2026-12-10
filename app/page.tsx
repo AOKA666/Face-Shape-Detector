@@ -8,8 +8,6 @@ import { FaceShapesExplained } from "@/components/face-shapes-explained"
 import { StylingByUseCase } from "@/components/styling-by-use-case"
 import { FAQSection } from "@/components/faq-section"
 import { AppverseFooter } from "@/components/appverse-footer"
-import { FaceDetectorCTA } from "@/components/face-detector-cta"
-import Script from "next/script"
 import type { Metadata } from "next"
 
 // Force static generation for low TTFB
@@ -120,13 +118,21 @@ export default function Page() {
         <HowToUse />
         <WhyChooseUs />
         <FaceShapesExplained />
-        <section className="mx-auto max-w-6xl px-4">
-          <FaceDetectorCTA
-            title="Start with the male-first face shape path"
-            description="If your goal is choosing better men's haircuts, beard styles, and glasses, go straight to the dedicated men's detector and styling hubs."
-            ctaText="Open Face Shape Detector for Men"
-            href="/face-shape-detector-for-men"
-          />
+        <section className="mx-auto max-w-6xl px-4 py-12 sm:py-16">
+          <div className="rounded-3xl border border-lime-300/20 bg-gradient-to-br from-lime-400/10 via-emerald-400/5 to-transparent p-8 text-center">
+            <h2 className="text-2xl font-bold text-white sm:text-3xl">Start with the male-first face shape path</h2>
+            <p className="mx-auto mt-3 max-w-2xl text-sm text-neutral-300 sm:text-base">
+              If your goal is choosing better men&apos;s haircuts, beard styles, and glasses, go
+              straight to the dedicated men&apos;s detector and styling hubs.
+            </p>
+            <Link
+              href="/face-shape-detector-for-men"
+              className="mt-6 inline-flex items-center gap-2 rounded-full bg-lime-400 px-6 py-2.5 text-sm font-semibold text-black transition hover:bg-lime-300"
+            >
+              Open Face Shape Detector for Men
+              <span aria-hidden="true">&rarr;</span>
+            </Link>
+          </div>
         </section>
         <section className="mx-auto max-w-6xl px-4 py-12 sm:py-16">
           <h2 className="text-center text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
@@ -166,37 +172,33 @@ export default function Page() {
         <AppverseFooter />
       </main>
 
-      <Script
+      <script
         id="website-structured-data"
         type="application/ld+json"
-        strategy="beforeInteractive"
         dangerouslySetInnerHTML={{
           __html: JSON.stringify(websiteStructuredData),
         }}
       />
 
-      <Script
+      <script
         id="webpage-structured-data"
         type="application/ld+json"
-        strategy="beforeInteractive"
         dangerouslySetInnerHTML={{
           __html: JSON.stringify(webPageStructuredData),
         }}
       />
 
-      <Script
+      <script
         id="app-structured-data"
         type="application/ld+json"
-        strategy="beforeInteractive"
         dangerouslySetInnerHTML={{
           __html: JSON.stringify(appStructuredData),
         }}
       />
 
-      <Script
+      <script
         id="faq-structured-data"
         type="application/ld+json"
-        strategy="beforeInteractive"
         dangerouslySetInnerHTML={{
           __html: JSON.stringify(faqStructuredData),
         }}
