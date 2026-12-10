@@ -1,6 +1,12 @@
-﻿export async function GET(request: Request) {
-  const { origin } = new URL(request.url)
+// The site builds with `output: "export"` (next.config.mjs), so route handlers
+// must be statically renderable. The request URL is not available at build time,
+// therefore the canonical origin is a constant (kept in sync with
+// app/sitemap.xml/route.tsx).
+export const dynamic = "force-static"
 
+const SITE_ORIGIN = process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.yourface.online"
+
+export async function GET() {
   const lines = [
     "# robots.txt",
     "User-agent: *",
@@ -9,7 +15,7 @@
     "Disallow: /admin/",
     "Disallow: /private/",
     "",
-    `Sitemap: ${origin}/sitemap.xml`,
+    `Sitemap: ${SITE_ORIGIN}/sitemap.xml`,
   ].join("\n")
 
   return new Response(lines, {

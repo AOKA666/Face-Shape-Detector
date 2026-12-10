@@ -66,3 +66,26 @@ that plugin import are not needed to build. The file now exports a plain config
 object with the same content globs, colors, radii, keyframes, and animations,
 and keeps the `tailwindcss-animate` plugin it used before. The two guide pages,
 their internal links, the sitemap entries, and hero/upload logic are untouched.
+
+## 9. Build repair (static export route handlers)
+
+The preview build then failed at static export: with `output: "export"`, route
+handlers must be statically renderable, and two GET handlers still read
+per-request data, so `next build` refused to emit `out/` and there was nothing
+to upload.
+
+- `app/robots.txt/route.ts` used `new URL(request.url)` to build the Sitemap
+  line. It now declares `export const dynamic = "force-static"`, drops the
+  request dependency, and derives the origin from `NEXT_PUBLIC_SITE_URL` with
+  the same `https://www.yourface.online` fallback the sitemap uses. Output text
+  and caching headers are unchanged.
+- `app/api/geo/route.ts` read `x-vercel-ip-country` / `cf-ipcountry` /
+  `accept-language` headers, which a static export cannot have. It now declares
+  `dynamic = "force-static"` and returns the same JSON contract with a neutral
+  default (`country: null`, `region: "OTHER"`, `currency: "USD"`).
+- `app/checkout/page.tsx` keeps the previous INR behaviour: it honours a
+  `SOUTH_ASIA` region from `/api/geo` when present and otherwise refines the
+  currency from `navigator.language` / `Intl` time zone via `guessLocalCurrency()`.
+
+The two guide pages, their internal links, the sitemap entries, and
+hero/upload/detection logic are untouched by this repair.
