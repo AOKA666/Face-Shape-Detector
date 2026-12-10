@@ -25,6 +25,18 @@ existing guide pages already built by the site.
   `/face-shape-detector-for-men`, `/what-face-shape-do-i-have` and the oblong haircut blog post
   already link to both pages; hero/upload logic was not touched.
 
+## Build repair: app/admin/page.tsx
+
+After the content repair above, the static export was still aborted by a TypeScript type
+error in `app/admin/page.tsx`. The shared content updater only accepted `string | string[]`,
+while the order-form tabs (`modelingOptions`, `renderOptions`, `formSteps`) pass structured
+values, so those calls did not type-check.
+
+The updater now accepts `unknown` at that boundary and merges the value into a copy of the
+previous section before writing it back to the same `ContentData` state. Every existing call
+site (plain strings, string arrays, option objects, step arrays) keeps its previous runtime
+behaviour; no other `app/admin/page.tsx` logic, and no page or hero/upload code, was changed.
+
 ## Required checks
 
 The runtime/repository CI runs the site's build and type check on this branch; the recorded
