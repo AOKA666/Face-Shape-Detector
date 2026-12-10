@@ -1,6 +1,4 @@
-import Image from "next/image"
 import Link from "next/link"
-import Script from "next/script"
 import type { Metadata } from "next"
 import { Scan, Sparkles, Scissors, BookOpen, ArrowRight, ShieldCheck, Ruler, Camera, Eye } from "lucide-react"
 import { SiteHeader } from "@/components/site-header"
@@ -403,12 +401,14 @@ export default function WhatIsMyFaceShapePage() {
                       </td>
                       <td className="px-3 py-3">
                         <div className="relative h-16 w-16 overflow-hidden rounded-lg bg-white/5">
-                          <Image
+                          {/* eslint-disable-next-line @next/next/no-img-element */}
+                          <img
                             src={`/images/faces-shape/${shape.image}`}
                             alt={`${shape.name} face shape illustration`}
-                            fill
-                            className="object-contain"
-                            sizes="64px"
+                            width={64}
+                            height={64}
+                            loading="lazy"
+                            className="h-full w-full object-contain"
                           />
                         </div>
                       </td>
@@ -610,11 +610,10 @@ export default function WhatIsMyFaceShapePage() {
         <AppverseFooter />
       </main>
 
-      {/* JSON-LD: FAQ content for rich results */}
-      <Script
+      {/* JSON-LD: FAQ content for rich results (plain script tag keeps the static export safe) */}
+      <script
         id="what-is-my-face-shape-faq"
         type="application/ld+json"
-        strategy="afterInteractive"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqStructuredData) }}
       />
     </>
