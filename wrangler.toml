@@ -8,3 +8,6 @@ pages_build_output_dir = "./out"
 binding = "DB"
 database_name = "face-shape-detector-events"
 migrations_dir = "./migrations"
+
+# Cloudflare Pages supports static redirects in _redirects, which is generated
+# by the static export build. Keep the legacy guide on the canonical URL.
