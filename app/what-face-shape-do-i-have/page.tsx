@@ -1,4 +1,4 @@
-import { redirect } from "next/navigation"
+import { permanentRedirect } from "next/navigation"
 
 // The legacy guide was merged into the canonical self-test page. Keep this
 // route only as a permanent compatibility redirect so it cannot be indexed as
@@ -6,5 +6,5 @@ import { redirect } from "next/navigation"
 export const dynamic = "force-static"
 
 export default function WhatFaceShapePage() {
-  redirect("/what-is-my-face-shape", 308)
+  permanentRedirect("/what-is-my-face-shape")
 }
