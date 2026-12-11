@@ -136,9 +136,11 @@ export function FaceDetector({ embedded = false, onStatusChange }: FaceDetectorP
       const analysis = await analyzeFaceImage(dataUrl)
       setResult(analysis)
       setStatus("done")
+      trackEvent("task_complete", { tool: "face_shape" })
     } catch (error) {
       setImageDataUrl(null)
       setStatus("error")
+      trackEvent("task_error", { reason: "provider_error", tool: "face_shape" })
       setErrorMessage(
         error instanceof FaceDetectError
           ? error.message
