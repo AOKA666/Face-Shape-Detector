@@ -6,6 +6,12 @@ import { ArrowRight, Scan, Sparkles, Scissors, BookOpen } from "lucide-react"
 export function InternalLinks() {
   const links = [
     {
+      title: "Face Shape Quiz — Free Face Shape Test",
+      description: "Take a free online face shape test or follow our step-by-step measuring method for men and women.",
+      icon: <Scan className="h-6 w-6 text-white/60 group-hover:text-lime-300 transition-colors" />,
+      href: "/guides/face-shape-quiz/",
+    },
+    {
       title: "What Is My Face Shape? Guided Self-Test",
       description: "Follow a step-by-step self-test — mirror observation, photo tracing, and a four-feature comparison — to figure out your face shape yourself.",
       icon: <Scan className="h-6 w-6 text-white/60 group-hover:text-lime-300 transition-colors" />,
