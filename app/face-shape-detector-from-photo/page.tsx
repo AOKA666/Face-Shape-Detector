@@ -5,6 +5,8 @@ import { PrivacySecurity } from "./_components/privacy-security"
 import { SupportedPhotos } from "./_components/supported-photos"
 import { InternalLinksFromPhoto } from "./_components/internal-links-from-photo"
 import { FAQFromPhoto } from "./_components/faq-from-photo"
+import { PHOTO_FAQS } from "./_components/photo-faqs"
+import { ResultGuide } from "./_components/result-guide"
 import { AppverseFooter } from "@/components/appverse-footer"
 import { FaceDetectorCTA } from "@/components/face-detector-cta"
 import Script from "next/script"
@@ -16,7 +18,7 @@ export const dynamic = "force-static"
 export const metadata: Metadata = {
   title: "Face Shape Detector From Photo | Free AI Analysis",
   description:
-    "Upload a photo and let AI detect your face shape instantly. Fast, free, and designed for accurate face shape analysis from selfies and portraits.",
+    "Analyze a photo free in your browser. Prepare a selfie, compare six face shape results, and understand scores, privacy, and limits before choosing a style.",
   alternates: {
     canonical: "https://www.yourface.online/face-shape-detector-from-photo",
   },
@@ -27,9 +29,9 @@ export default function FromPhotoPage() {
     "@context": "https://schema.org",
     "@type": "WebApplication",
     "@id": "https://www.yourface.online/face-shape-detector-from-photo",
-    name: "Face Shape Detector from Photo - Instant Analysis",
+    name: "Face Shape Detector from Photo - Free Browser Analysis",
     description:
-      "Upload any photo to get instant face shape analysis. Discover your face shape with AI-powered technology. Free, secure, and no data storage.",
+      "Free local photo face shape analysis with six shape categories, relative measurements, and styling suggestions. Learn photo preparation, result interpretation, privacy, and limitations.",
     url: "https://www.yourface.online/face-shape-detector-from-photo",
     applicationCategory: "UtilityApplication",
     operatingSystem: "Any",
@@ -43,24 +45,14 @@ export default function FromPhotoPage() {
   const faqStructuredData = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
-    mainEntity: [
-      {
-        "@type": "Question",
-        name: "Are my photos saved?",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "No, your photos are never saved or stored. They are processed temporarily for analysis and immediately deleted after results are generated. Your privacy is our top priority.",
-        },
+    mainEntity: PHOTO_FAQS.map(({ question, answer }) => ({
+      "@type": "Question",
+      name: question,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: answer,
       },
-      {
-        "@type": "Question",
-        name: "Can I upload group photos?",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "Our AI analyzes the most prominent face in the photo. For best results, upload a clear, front-facing photo of a single person. Group photos may not provide accurate face shape analysis.",
-        },
-      },
-    ],
+    })),
   }
 
   return (
@@ -69,6 +61,7 @@ export default function FromPhotoPage() {
         <SiteHeader />
         <HeroFromPhoto />
         <PhotoRequirements />
+        <ResultGuide />
         <PrivacySecurity />
         <SupportedPhotos />
         <section className="mx-auto max-w-6xl px-4">

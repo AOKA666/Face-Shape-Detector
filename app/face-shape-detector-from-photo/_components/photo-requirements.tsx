@@ -31,7 +31,7 @@ export function PhotoRequirements() {
         <div className="text-center mb-12">
           <h2 className="text-3xl font-bold text-white sm:text-4xl">Photo Requirements</h2>
           <p className="mt-4 text-lg text-white/60">
-            Follow these guidelines for the most accurate face shape analysis
+            Use even light, an eye-level camera, and a neutral expression. Step back from the lens to reduce close-up distortion; avoid beauty filters and keep one complete face in frame.
           </p>
         </div>
         <div className="grid gap-8 md:grid-cols-2">
