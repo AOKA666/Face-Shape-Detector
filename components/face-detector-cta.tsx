@@ -12,6 +12,7 @@ import {
   type FaceAnalysisResult,
   type FaceShapeKey,
 } from "@/lib/face-detect"
+import { trackEvent } from "@/lib/site-events"
 import { cn } from "@/lib/utils"
 
 type FaceDetectorCTAProps = {
@@ -120,6 +121,10 @@ export function FaceDetector({ embedded = false, onStatusChange }: FaceDetectorP
       return
     }
 
+    // The visitor picked a photo and the detector is about to run: the attempt
+    // starts here, not on page load.
+    trackEvent("task_start", { tool: "face_shape" })
+
     setStatus("analyzing")
     setErrorMessage(null)
     setResult(null)
@@ -131,9 +136,11 @@ export function FaceDetector({ embedded = false, onStatusChange }: FaceDetectorP
       const analysis = await analyzeFaceImage(dataUrl)
       setResult(analysis)
       setStatus("done")
+      trackEvent("task_complete", { tool: "face_shape" })
     } catch (error) {
       setImageDataUrl(null)
       setStatus("error")
+      trackEvent("task_error", { reason: "provider_error", tool: "face_shape" })
       setErrorMessage(
         error instanceof FaceDetectError
           ? error.message

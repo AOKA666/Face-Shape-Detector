@@ -77,6 +77,15 @@ export default function BeardStylesByFaceShapePage() {
             <p className="mt-4 max-w-3xl text-sm leading-7 text-neutral-300 sm:text-base">
               Beard styling is not random facial hair optimism. The right beard can add width, reduce length, sharpen the jawline, or rebalance the lower face. The wrong one does the exact opposite.
             </p>
+            <p className="mt-4 max-w-3xl text-sm leading-7 text-neutral-300 sm:text-base">
+              A full beard can hide the jawline you are trying to identify. Before choosing a trim,
+              use the{" "}
+              <Link href="/what-is-my-face-shape" className="text-lime-300 underline hover:text-lime-200">
+                guided face shape self-test
+              </Link>{" "}
+              to compare forehead, cheekbones, face length, and any visible jaw corners. If the jaw
+              is covered, treat your shape as provisional rather than measuring the beard outline.
+            </p>
             <div className="mt-6 flex flex-wrap gap-3 text-sm text-neutral-300">
               <Link href="/face-shape-detector-for-men" className="rounded-full border border-lime-300/30 bg-lime-300/10 px-4 py-2 text-lime-300 hover:bg-lime-300/15">Check your face shape first</Link>
               <Link href="/mens-hairstyles-by-face-shape" className="rounded-full border border-white/15 px-4 py-2 hover:border-lime-300/40 hover:text-lime-300">See men's haircuts by face shape</Link>

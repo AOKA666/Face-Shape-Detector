@@ -153,15 +153,15 @@ export default function FaceShapeGuidePage() {
             simple identification checks and matching hairstyle, beard, and glasses direction for each.
           </p>
           <p className="mt-4 text-sm text-white/50">
-            Asking yourself &ldquo;what is my face shape?&rdquo; Start with the{" "}
+            Before applying the styling advice, use the{" "}
             <Link href="/what-is-my-face-shape" className="text-lime-300 underline hover:text-lime-200">
-              guided self-test
+              guided face shape self-test
             </Link>{" "}
-            for a manual read on my face shape, or{" "}
-            <Link href="/" className="text-lime-300 underline hover:text-lime-200">
-              upload a photo to the homepage detector
+            to compare your proportions and separate lookalike shapes, or{" "}
+            <Link href="/#hero" className="text-lime-300 underline hover:text-lime-200">
+              choose a photo in the homepage detector
             </Link>{" "}
-            for an instant result.
+            for a browser-local result.
           </p>
         </div>
       </section>

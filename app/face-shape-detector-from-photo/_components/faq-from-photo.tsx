@@ -7,29 +7,10 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion"
 
+import { PHOTO_FAQS } from "./photo-faqs"
+
 export function FAQFromPhoto() {
-  const faqs = [
-    {
-      question: "Are my photos saved?",
-      answer: "No. Your photo is processed entirely inside your browser using MediaPipe Face Landmarker. It is never uploaded to any server, so no copy of it is stored anywhere, and it disappears from memory when you close or refresh the page.",
-    },
-    {
-      question: "Can I upload group photos?",
-      answer: "Our AI analyzes the most prominent face in the photo. For best results, upload a clear, front-facing photo of a single person. Group photos may not provide accurate face shape analysis.",
-    },
-    {
-      question: "What photo formats are supported?",
-      answer: "We support common image formats including JPG, PNG, and WebP. Ensure your photo is clear and has good lighting for the best results.",
-    },
-    {
-      question: "How large can the photo be?",
-      answer: "Photos up to 10MB are supported. Larger photos will be automatically resized for optimal processing speed while maintaining quality.",
-    },
-    {
-      question: "Is the analysis accurate?",
-      answer: "Our AI-powered analysis is highly accurate when provided with clear, front-facing photos. Results are based on facial proportions and structural features recognized by advanced machine learning algorithms.",
-    },
-  ]
+  const faqs = PHOTO_FAQS
 
   return (
     <section className="relative isolate overflow-hidden py-20 bg-neutral-950">

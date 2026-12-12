@@ -1,0 +1,13 @@
+name = "face-shape-detector"
+compatibility_date = "2024-11-01"
+pages_build_output_dir = "./out"
+
+# Pages applies this binding to both preview and production deployments.
+# The deployment workflow provisions the database when it does not yet exist.
+[[d1_databases]]
+binding = "DB"
+database_name = "face-shape-detector-events"
+migrations_dir = "./migrations"
+
+# Cloudflare Pages supports static redirects in _redirects, which is generated
+# by the static export build. Keep the legacy guide on the canonical URL.

@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from "react"
 import { Button } from "@/components/ui/button"
+import { trackEvent } from "@/lib/site-events"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
 import { X, ArrowLeft, ArrowRight, Check, Package, Palette, ImageIcon } from "lucide-react"
@@ -202,6 +203,13 @@ export function OrderForm({ isOpen, onClose, selectedPackage }: OrderFormProps) 
   }
 
   const handleConfirmOrder = () => {
+    // The visitor submitted the order form just now (never on render).
+    trackEvent("lead", {
+      plan: order.package?.name,
+      modeling: Boolean(order.modelingAddOn),
+      renders: Boolean(order.renderPackage),
+    })
+
     const whatsappMessage = generateWhatsAppMessage()
     const whatsappUrl = `https://wa.me/${orderConfig.whatsappNumber.replace(/[^0-9]/g, "")}?text=${whatsappMessage}`
     window.open(whatsappUrl, "_blank")

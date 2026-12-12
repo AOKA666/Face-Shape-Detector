@@ -7,7 +7,7 @@ export function PrivacySecurity() {
     {
       icon: <Shield className="h-6 w-6 text-lime-300" />,
       title: "Your Photo Never Leaves Your Browser",
-      description: "Your photo is analyzed entirely inside your browser using MediaPipe Face Landmarker. It is never uploaded, so there is no server copy of your image anywhere.",
+      description: "MediaPipe Face Landmarker analyzes your selected photo locally in browser memory. The detector does not upload your photo or save it to server storage; your original file stays on your device.",
       benefits: [
         "No upload to any server",
         "No database or cloud storage",
@@ -17,7 +17,7 @@ export function PrivacySecurity() {
     {
       icon: <Lock className="h-6 w-6 text-lime-300" />,
       title: "Fully Local Processing",
-      description: "Face landmark detection and face shape analysis run on your own device. Once the page has loaded, the analysis keeps working even if your connection drops.",
+      description: "Local analysis still needs runtime and model files. The browser normally downloads them from jsDelivr and Google Storage, with a self-hosted fallback. These asset requests do not contain your photo, but external hosts receive ordinary connection information such as your IP address. Initial loading needs a working connection; local processing is not a promise of a network-free website.",
       benefits: [
         "On-device WASM / WebGL inference",
         "No paid API calls",

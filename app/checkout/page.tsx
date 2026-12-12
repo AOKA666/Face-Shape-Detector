@@ -1,11 +1,12 @@
 "use client"
 
-import { Suspense, useState, useEffect } from "react"
+import { Suspense, useState, useEffect, useRef } from "react"
 import { useRouter, useSearchParams } from "next/navigation"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
 import { X, ArrowRight, ChevronLeft } from "lucide-react"
 import { track } from "@/lib/analytics"
+import { trackEvent } from "@/lib/site-events"
 
 interface OrderState {
   package: {
@@ -88,6 +89,9 @@ function CheckoutPageContent() {
   const [isInitialized, setIsInitialized] = useState(false)
   const [totalSteps, setTotalSteps] = useState(4)
   const [currency, setCurrency] = useState<Currency>("USD")
+  // Guards the "checkout started" report so it is sent once for the visitor's
+  // buy press, never again on a re-render.
+  const checkoutStartReportedRef = useRef(false)
   const [order, setOrder] = useState<OrderState>({
     package: null,
     has3DModel: null,
@@ -173,6 +177,13 @@ function CheckoutPageContent() {
       }
 
       setIsInitialized(true)
+
+      // Checkout started: the visitor pressed buy and arrived here with a plan.
+      // Reported once, at that moment, through the site's one event helper.
+      if (!checkoutStartReportedRef.current) {
+        checkoutStartReportedRef.current = true
+        trackEvent("checkout", { plan: planKey, stage: "start" })
+      }
     } else {
       router.push("/")
     }
@@ -274,6 +285,8 @@ function CheckoutPageContent() {
     const whatsappMessage = generateWhatsAppMessage()
     const whatsappUrl = `https://wa.me/${orderConfig.whatsappNumber.replace(/[^0-9]/g, "")}?text=${whatsappMessage}`
     track("cta_click", { site: "faceshapedetector", cta: "whatsapp_order", plan: order.package?.name })
+    // Checkout submitted: the visitor confirmed the order just now.
+    trackEvent("checkout", { plan: order.package?.name, stage: "submit" })
     window.open(whatsappUrl, "_blank")
     router.push("/")
   }

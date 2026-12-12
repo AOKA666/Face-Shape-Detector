@@ -1,1 +1,9 @@
-{}
+{
+  "redirects": [
+    {
+      "source": "/what-face-shape-do-i-have",
+      "destination": "/what-is-my-face-shape",
+      "permanent": true
+    }
+  ]
+}
