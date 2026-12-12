@@ -1,17 +1,17 @@
 "use client"
 
 /**
- * Loads the owner's analytics tags from lib/site-config.json into
+ * Loads the owner's analytics tags from lib/measurement-settings.ts into
  * document.head on the production build only. Renders nothing.
  *
- * Every id and domain is read from siteConfig.analyticsTags, so changing a
+ * Every id and domain is read from measurementSettings.analyticsTags, so changing a
  * tag never needs a code change. No vendor bootstrap is written as script
  * text: each one is ordinary code inside the effect.
  */
 
 import { useEffect } from "react"
 
-import siteConfig from "@/lib/site-config.json"
+import { measurementSettings } from "@/lib/measurement-settings"
 
 type PlausibleTags = {
   src?: string
@@ -76,10 +76,10 @@ function appendTag(
 
 export default function AnalyticsTags(): null {
   useEffect(() => {
-    if (process.env.NEXT_PUBLIC_BUILD_ENV !== "production") return
+    if (process.env.NODE_ENV !== "production") return
 
     const tags: AnalyticsTags =
-      (siteConfig as { analyticsTags?: AnalyticsTags }).analyticsTags ?? {}
+      (measurementSettings as { analyticsTags?: AnalyticsTags }).analyticsTags ?? {}
 
     // Google Analytics 4 (gtag.js)
     if (tags.ga4) {

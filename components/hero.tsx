@@ -83,6 +83,7 @@ export function Hero() {
     setAnalysisId(nextAnalysisId)
     setAnalysisStartedAt(startedAt)
     setPhase("analyzing")
+    track("task_start", { attempt_id: nextAnalysisId })
 
     if (!trackedActionsRef.current.has(useEventKey)) {
       track("fun:use", {
@@ -118,7 +119,9 @@ export function Hero() {
 
       setResult(analysis)
       setPhase("done")
+      track("task_complete", { attempt_id: nextAnalysisId })
     } catch (caught) {
+      track("task_error", { attempt_id: nextAnalysisId, reason: "provider_error" })
       const message =
         caught instanceof FaceDetectError
           ? caught.message
