@@ -14,9 +14,9 @@ import type { Metadata } from "next"
 export const dynamic = "force-static"
 
 export const metadata: Metadata = {
-  title: "Face Shape Detector for Men | Find the Best Cut & Style",
+  title: "Face Shape Detector for Men | Photo & Style Guide",
   description:
-    "Use our AI face shape detector for men for more accurate face shape analysis and discover better hairstyles, beard styles, and glasses choices.",
+    "Explore face shape detection for men from a photo, plus haircut, beard and glasses ideas based on your face shape.",
   alternates: {
     canonical: "https://www.yourface.online/face-shape-detector-for-men",
   },
