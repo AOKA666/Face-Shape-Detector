@@ -3,10 +3,10 @@
 
 CREATE TABLE IF NOT EXISTS shipsite_events (
   id TEXT PRIMARY KEY,
-  name TEXT,
-  path TEXT,
-  props TEXT,
-  occurred_at TEXT,
+  name TEXT NOT NULL,
+  path TEXT NOT NULL,
+  props TEXT NOT NULL DEFAULT '{}',
+  occurred_at TEXT NOT NULL,
   sid TEXT
 );
 
