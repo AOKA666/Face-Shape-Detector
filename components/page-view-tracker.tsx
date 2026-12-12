@@ -17,7 +17,10 @@ export function PageViewTracker(): null {
   const initialPathname = useRef(pathname)
 
   useEffect(() => {
-    if (pathname === initialPathname.current) return
+    if (pathname === initialPathname.current) {
+      trackPageView()
+      return
+    }
     trackPageView()
   }, [pathname])
 
