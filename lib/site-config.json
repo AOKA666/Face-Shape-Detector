@@ -2,6 +2,7 @@
   "analyticsTags": {
     "ga4": "G-WTVDWKW9XW",
     "clarity": "zo7lmplr5o",
+    "site_events": "shipsite_events",
     "cloudflare": "04df0130c1ff466db1f4adf38b111f47",
     "gtm": "GTM-PQH3TFZL",
     "plausible": {
