@@ -163,8 +163,12 @@ export function trackEvent(name: string, props: EventProps = {}): void {
   if (typeof name !== "string" || !EVENT_NAME_PATTERN.test(name)) return
 
   // Keep these call sites literal: Shipsite looks for them in the live scripts.
-  window.clarity?.("event", name)
-  window.clarity?.("set", "funnel_step", name)
+  try {
+    window.clarity?.("event", name)
+    window.clarity?.("set", "funnel_step", name)
+  } catch {
+    // A missing or failing Clarity integration must not interrupt recording.
+  }
 
   postEvent({
     id: newEventId(),

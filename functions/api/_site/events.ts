@@ -181,6 +181,9 @@ export const onRequestPost = async (context: EventContext): Promise<Response> =>
 }
 
 export const onRequest = async (context: EventContext): Promise<Response> => {
-  if (context.request.method === "POST") return onRequestPost(context)
+  const method = (context.request.method || "POST").toUpperCase()
+  if (method === "POST") return onRequestPost(context)
+  // Every other method is answered here, so the route never falls through to
+  // the platform's default 404 for an unmatched verb.
   return jsonError(405, "method_not_allowed")
 }
