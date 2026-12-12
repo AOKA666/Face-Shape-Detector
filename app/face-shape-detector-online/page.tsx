@@ -81,9 +81,9 @@ export default function OnlinePage() {
         <UseCases />
         <section className="mx-auto max-w-6xl px-4">
           <FaceDetectorCTA
-            title="Upload a Photo to Detect Your Face Shape"
-            description="Use our free AI face shape detector online and get a fast, clean result without installing anything."
-            ctaText="Try the Face Shape Detector"
+            title="Prepare a Photo for Free Face Shape Analysis"
+            description="See how to prepare a selfie, interpret six shape scores, and understand local processing and its limits before opening the free detector."
+            ctaText="Read the Photo Analysis Guide"
             href="/face-shape-detector-from-photo"
           />
           <FaceDetectorCTA
