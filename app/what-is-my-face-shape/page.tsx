@@ -2,7 +2,6 @@ import Link from "next/link"
 import type { Metadata } from "next"
 import { SiteHeader } from "@/components/site-header"
 import { AppverseFooter } from "@/components/appverse-footer"
-import { FaceDetector } from "@/components/face-detector-cta"
 
 // Force static generation for low TTFB (static export compatible)
 export const dynamic = "force-static"
@@ -107,14 +106,14 @@ const faqs = [
       "Judge three things in order: (1) length versus width — clearly longer points to oval, oblong, heart, or diamond; roughly equal points to round or square; (2) the widest band — forehead (heart), cheekbones (diamond, oval, round), or an even forehead-to-jaw line (square); (3) the jaw and chin — soft and curved reads round or oval, sharp corners read square, a pointed chin with a narrow jaw reads heart or diamond. If two shapes fit, pick the one whose widest band matches your photo, then confirm with the detector.",
   },
   {
-    question: "How to find your face shape (and how to find my face shape)?",
+    question: "Can I identify my face shape without a photo tool?",
     answer:
-      "To find your face shape, pull your hair back, face a mirror straight on in even light, and take a front-facing photo at eye level. Compare forehead width, cheekbone width, jaw width, and total face length against the six-shape table in this guide — that is how to find my face shape without guessing. For a measurement you can trust without second-guessing the mirror, run the free detector on the homepage — it reads 478 facial landmarks in your browser and returns the same four numbers.",
+      "Yes. Follow the mirror, photo-tracing, and four-feature comparison steps on this page without submitting a photo to a tool. Keep your head level and hair away from the outline, then compare forehead, cheekbone and jaw widths with face length. These manual measurements are a guide, not an exact equivalent of the detector's landmark-based ratios.",
   },
   {
-    question: "Whats my face shape if I only have a rough idea?",
+    question: "What if two face shapes both fit?",
     answer:
-      "If \"whats my face shape\" is still unclear after the mirror and tracing steps, treat your first read as a hypothesis and test it against the decision rules above: length first, then widest band, then jaw and chin. Many people land between two shapes; the detector reports probabilities so you can see which of the six fits best instead of forcing a single answer. For a wider comparison of all six shapes with styling notes, read the face shape guide linked below.",
+      "Keep both as a shortlist. Compare the feature that separates them: length for round versus oval, even side widths for oval versus oblong, or forehead versus cheekbone width for heart versus diamond. The detector's displayed probabilities help compare its six categories; they are not a guarantee that a label is correct. If the tool and your self-check disagree, retry a level, evenly lit photo before choosing styling advice.",
   },
   {
     question: "Can my face shape change?",
@@ -142,7 +141,7 @@ function SectionCTA({ heading, copy }: { heading: string; copy: string }) {
         href="/#hero"
         className="mt-4 inline-flex items-center gap-2 rounded-full bg-lime-400 px-5 py-2 text-sm font-semibold text-black transition hover:bg-lime-300"
       >
-        Check My Face Shape in the Browser — Free
+        Open the Free Detector
         <span aria-hidden="true">&rarr;</span>
       </Link>
       <p className="mt-3 text-xs text-neutral-400">
@@ -173,17 +172,16 @@ export default function WhatIsMyFaceShapePage() {
             <div className="text-center">
               <h1 className="text-3xl font-bold text-white sm:text-4xl">What Is My Face Shape? A 3-Step Self-Test</h1>
               <p className="mx-auto mt-4 max-w-2xl text-lg text-white/60">
-                Most people cannot objectively see their own face proportions — mirrors, angles,
-                and hair get in the way. This guided self-test takes under five minutes, and you
-                can confirm the result for free with our in-browser detector.
+                To identify your face shape, compare face length with width, find the widest part
+                of your face, then check your jawline. Shorter, curved outlines suggest round;
+                shorter, angular outlines suggest square. Longer outlines may be oval or oblong;
+                a wider forehead suggests heart, while distinctly wider cheekbones suggest diamond.
               </p>
               <p className="mx-auto mt-3 max-w-2xl text-base text-white/60">
-                Whether you searched <strong className="text-white">what is my face shape</strong>,{" "}
-                <strong className="text-white">whats my face shape</strong>,{" "}
-                <strong className="text-white">what shape is my face</strong>,{" "}
-                <strong className="text-white">how to find your face shape</strong>, or{" "}
-                <strong className="text-white">how to find my face shape</strong>, the method below
-                walks you through it step by step without any upload.
+                You cannot determine your individual shape from a description alone. Use the
+                existing three-step self-test below to compare your proportions without a tool,
+                or choose a photo in the free browser-local detector for a six-shape result,
+                relative scores, and facial measurements. Near-ties are normal.
               </p>
               <p className="mx-auto mt-3 max-w-2xl text-sm text-white/50">
                 Want the broader overview of all six face shapes with hairstyle and glasses
@@ -403,6 +401,24 @@ export default function WhatIsMyFaceShapePage() {
                 ))}
               </ol>
             </div>
+            <div className="mt-8 rounded-2xl border border-white/10 bg-white/5 p-6">
+              <h3 className="text-xl font-bold text-white">Still between two shapes?</h3>
+              <dl className="mt-4 space-y-4 text-sm leading-7 text-white/70">
+                <div>
+                  <dt className="font-semibold text-lime-300">Oval vs. oblong</dt>
+                  <dd>Both are longer than wide. Oval tapers gently toward the jaw with curved sides; oblong looks more elongated with similar forehead, cheekbone, and jaw widths. Length alone does not separate them.</dd>
+                </div>
+                <div>
+                  <dt className="font-semibold text-lime-300">Heart vs. diamond</dt>
+                  <dd>Both can have a narrow jaw and pointed chin. Compare the upper face: heart is widest at the forehead; diamond is widest at the cheekbones with a narrower forehead. A pointed chin alone is not enough.</dd>
+                </div>
+                <div>
+                  <dt className="font-semibold text-lime-300">Round vs. square</dt>
+                  <dd>Both can have similar length and width. Look at the jaw corners: a continuous soft curve suggests round, while a broad jaw with distinct corners suggests square. Do not use cheek fullness alone.</dd>
+                </div>
+              </dl>
+              <p className="mt-4 text-sm leading-7 text-white/60">If the difference is small, keep both categories as styling references. Photo angle, hair, and facial hair can affect both manual checks and detector results; neither method gives a definitive label.</p>
+            </div>
             <div className="mt-12">
               <h3 className="text-2xl font-bold text-white">The six face shapes explained</h3>
               <div className="mt-6 grid gap-6 md:grid-cols-2">
@@ -468,7 +484,7 @@ export default function WhatIsMyFaceShapePage() {
                 <li key={item.title} className="rounded-xl border border-white/5 bg-white/5 px-4 py-3 text-sm text-white/80"><strong className="text-white">{item.title}.</strong> {item.desc}</li>
               ))}
             </ul>
-            <SectionCTA heading="Remove the bias" copy="Landmark-based analysis uses standardized points, so hair angles and mirror bias do not skew the result. Choose one clear photo and get a consistent answer." />
+            <SectionCTA heading="Cross-check your shortlist" copy="Compare your manual read with a landmark-based result from one clear, front-facing photo. Pose, lighting, and covered features can still affect the analysis, so treat it as styling guidance rather than a definitive label." />
           </div>
         </section>
 

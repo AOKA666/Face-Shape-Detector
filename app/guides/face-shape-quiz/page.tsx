@@ -287,7 +287,12 @@ export default function FaceShapeQuizPage() {
               suggests square; below 1.35 plus a soft jaw suggests round. A ratio of 1.35–1.55 with
               balanced widths suggests oval, while a ratio above 1.55 with even widths suggests oblong.
               For heart, the forehead is widest and the jaw tapers; for diamond, the cheekbones are
-              widest while both forehead and jaw are narrower.
+              widest while both forehead and jaw are narrower. If your ratio and outline suggest
+              different categories, use the{" "}
+              <Link href="/what-is-my-face-shape" className="text-lime-300 underline hover:text-lime-200">
+                guided self-test and lookalike-shape comparisons
+              </Link>{" "}
+              to check the distinguishing features rather than relying on a ratio alone.
             </div>
           </div>
         </section>
