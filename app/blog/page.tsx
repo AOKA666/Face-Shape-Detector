@@ -121,27 +121,27 @@ function findPost(slug: string): BlogPost | undefined {
 
 function PostCard({ post }: { post: BlogPost }) {
   return (
-    <article className="h-full rounded-2xl border border-white/10 bg-gradient-to-b from-white/[0.06] to-white/[0.03] p-5 transition hover:border-lime-300/55 hover:bg-white/[0.08]">
+    <article className="h-full rounded-2xl border border-studio-rule bg-studio-mist from-white/[0.06] to-white/[0.03] p-5 transition hover:border-studio-rule hover:bg-white/[0.08]">
       <div className="flex items-center justify-between gap-3">
-        <span className="rounded-full border border-lime-300/30 bg-lime-300/10 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-lime-300">
+        <span className="rounded-full border border-studio-rule bg-studio-mint px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-studio-link">
           {post.category}
         </span>
-        <span className="text-xs text-neutral-400">{post.readingTime} min read</span>
+        <span className="text-xs text-studio-muted">{post.readingTime} min read</span>
       </div>
 
-      <h3 className="mt-3 text-lg font-semibold leading-7 text-white">
-        <Link href={`/blog/${post.slug}`} className="hover:text-lime-300 transition-colors">
+      <h3 className="mt-3 text-lg font-semibold leading-7 text-studio-ink">
+        <Link href={`/blog/${post.slug}`} className="hover:text-studio-link transition-colors">
           {post.title}
         </Link>
       </h3>
 
-      <p className="mt-3 text-sm leading-7 text-neutral-300">{post.excerpt}</p>
+      <p className="mt-3 text-sm leading-7 text-studio-muted">{post.excerpt}</p>
 
-      <div className="mt-5 flex items-center justify-between border-t border-white/10 pt-4">
-        <span className="text-xs uppercase tracking-wider text-neutral-400">{post.publishedAt}</span>
+      <div className="mt-5 flex items-center justify-between border-t border-studio-rule pt-4">
+        <span className="text-xs uppercase tracking-wider text-studio-muted">{post.publishedAt}</span>
         <Link
           href={`/blog/${post.slug}`}
-          className="text-sm font-medium text-lime-300 transition hover:text-lime-200"
+          className="text-sm font-medium text-studio-link transition hover:text-studio-link"
         >
           Read guide
         </Link>
@@ -176,12 +176,12 @@ export default function BlogPage() {
 
   return (
     <>
-      <main className="min-h-[100dvh] text-white">
+      <main className="min-h-[100dvh] text-studio-ink">
       <SiteHeader />
       <section className="mx-auto max-w-6xl px-4 py-10 sm:py-14">
-        <header className="rounded-2xl border border-white/10 bg-white/5 p-6 sm:p-8">
+        <header className="rounded-2xl border border-studio-rule bg-studio-wash p-6 sm:p-8">
           <h1 className="text-3xl font-bold sm:text-4xl">Face Shape Guides | Hairstyles, Glasses & Styling Tips</h1>
-          <p className="mt-3 max-w-4xl text-sm leading-7 text-neutral-300 sm:text-base">
+          <p className="mt-3 max-w-4xl text-sm leading-7 text-studio-muted sm:text-base">
             A structured content hub for face shape basics, hairstyle direction, frame selection, beard grooming,
             and AI analysis reliability. Use section anchors below to jump directly to the topic you need.
           </p>
@@ -191,7 +191,7 @@ export default function BlogPage() {
               <Link
                 key={section.id}
                 href={`/blog#${section.id}`}
-                className="rounded-full border border-white/15 px-4 py-2 text-xs font-semibold uppercase tracking-wider text-white/80 transition hover:border-lime-300/50 hover:text-lime-300"
+                className="rounded-full border border-studio-rule px-4 py-2 text-xs font-semibold uppercase tracking-wider text-studio-muted transition hover:border-studio-rule hover:text-studio-link"
               >
                 {section.title}
               </Link>
@@ -206,10 +206,10 @@ export default function BlogPage() {
               <section key={section.id} id={section.id} className="scroll-mt-24">
                 <div className="mb-5 flex items-end justify-between gap-4">
                   <div>
-                    <h2 className="text-2xl font-semibold text-white">{section.title}</h2>
-                    <p className="mt-2 text-sm leading-7 text-neutral-300">{section.description}</p>
+                    <h2 className="text-2xl font-semibold text-studio-ink">{section.title}</h2>
+                    <p className="mt-2 text-sm leading-7 text-studio-muted">{section.description}</p>
                   </div>
-                  <span className="shrink-0 rounded-full border border-white/15 px-3 py-1 text-xs text-neutral-300">
+                  <span className="shrink-0 rounded-full border border-studio-rule px-3 py-1 text-xs text-studio-muted">
                     {posts.length} article{posts.length > 1 ? "s" : ""}
                   </span>
                 </div>

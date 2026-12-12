@@ -1,6 +1,19 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 
+@theme {
+  --color-studio-ink: #172f2a;
+  --color-studio-muted: #52675e;
+  --color-studio-link: #27654f;
+  --color-studio-rule: #dce5de;
+  --color-studio-wash: #f3f6f2;
+  --color-studio-paper: #fdfdfa;
+  --color-studio-mint: #e2efe7;
+  --color-studio-forest: #184c3e;
+  --color-studio-mist: #eff5ef;
+  --color-studio-sage: #9dc9b4;
+}
+
 @custom-variant dark (&:is(.dark *));
 
 :root {
@@ -124,7 +137,7 @@
     overflow-y: scroll;
     overflow-x: hidden;
     overscroll-behavior: none;
-    background: #000000;
+    background: #fdfdfa;
   }
 
   body {
@@ -134,7 +147,7 @@
     min-height: 100dvh;
     overflow-x: hidden;
     overscroll-behavior: none;
-    background: #000000;
+    background: #fdfdfa;
     -webkit-overflow-scrolling: touch;
     touch-action: manipulation;
   }
@@ -156,7 +169,7 @@
 
   #__next,
   [data-nextjs-scroll-focus-boundary] {
-    background: #000000;
+    background: #fdfdfa;
     min-height: 100vh;
     min-height: 100dvh;
   }

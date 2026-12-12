@@ -1,3 +1,4 @@
+import { DetectButton } from "@/components/detect-button"
 import Link from "next/link"
 import Script from "next/script"
 import type { Metadata } from "next"
@@ -5,7 +6,6 @@ import type { Metadata } from "next"
 import { AppverseFooter } from "@/components/appverse-footer"
 import { FaceDetectorCTA } from "@/components/face-detector-cta"
 import { SiteHeader } from "@/components/site-header"
-import { Button } from "@/components/ui/button"
 import {
   Table,
   TableBody,
@@ -113,65 +113,39 @@ export default function FaceShapeQuizPage() {
 
   return (
     <>
-      <main className="min-h-[100dvh] text-white">
+      <main className="min-h-[100dvh] text-studio-ink">
         <SiteHeader />
 
-        <section className="relative isolate overflow-hidden bg-neutral-950 py-20">
+        <section className="relative isolate overflow-hidden bg-studio-wash py-20">
           <div className="mx-auto max-w-5xl px-4 text-center">
-            <p className="text-xs font-semibold uppercase tracking-[0.3em] text-lime-300">
+            <p className="text-xs font-semibold uppercase tracking-[0.3em] text-studio-link">
               Free face shape quiz
             </p>
-            <h1 className="mx-auto mt-4 max-w-4xl text-3xl font-extrabold tracking-tight text-white sm:text-5xl">
+            <h1 className="mx-auto mt-4 max-w-4xl text-3xl font-semibold tracking-tight text-studio-ink sm:text-5xl">
               Face Shape Quiz — Free Face Shape Test for Men and Women
             </h1>
-            <p className="mx-auto mt-5 max-w-3xl text-lg text-white/70">
+            <p className="mx-auto mt-5 max-w-3xl text-lg text-studio-muted">
               This page is a free face shape quiz and face shape test: the detector is available at the
-              top, no registration is needed, and the guide below explains how to identify your shape
+              bottom, no registration is needed, and the guide below explains how to identify your shape
               without a tool.
             </p>
-            <p className="mx-auto mt-3 max-w-3xl text-sm text-white/50">
-              For a quick answer, choose the online detector, the men&apos;s detector, or the homepage
-              detection area. To try the face shapes quiz yourself, keep reading for the four-step
-              manual test.
-            </p>
-            <div className="mt-8 flex flex-wrap justify-center gap-4">
-              <Button
-                asChild
-                className="rounded-lg bg-lime-400 px-8 py-3 font-medium text-black transition-all hover:bg-lime-300"
-              >
-                <Link href="/face-shape-detector-online">Start Online Face Shape Test</Link>
-              </Button>
-              <Button
-                asChild
-                variant="outline"
-                className="border-white/20 bg-black/20 px-8 py-3 text-white hover:bg-white/10 hover:text-lime-300"
-              >
-                <Link href="/face-shape-detector-for-men">Use the Men&apos;s Detector</Link>
-              </Button>
-              <Button
-                asChild
-                variant="outline"
-                className="border-white/20 bg-black/20 px-8 py-3 text-white hover:bg-white/10 hover:text-lime-300"
-              >
-                <Link href="/#hero">Open Homepage Detector</Link>
-              </Button>
-            </div>
-            <p className="mt-5 text-xs text-neutral-400">
+            <DetectButton className="mt-6 studio-action">Start with a photo</DetectButton>
+            <p className="mt-5 text-xs text-studio-muted">
               Free to use · no account · browser-local photo analysis
             </p>
           </div>
         </section>
 
-        <section className="relative isolate overflow-hidden bg-neutral-900 py-20">
+        <section className="relative isolate overflow-hidden bg-studio-wash py-20">
           <div className="mx-auto max-w-4xl px-4">
             <div className="text-center">
-              <p className="text-xs font-semibold uppercase tracking-[0.3em] text-lime-300">
+              <p className="text-xs font-semibold uppercase tracking-[0.3em] text-studio-link">
                 Manual method
               </p>
-              <h2 className="mt-3 text-3xl font-bold text-white sm:text-4xl">
+              <h2 className="mt-3 text-3xl font-bold text-studio-ink sm:text-4xl">
                 How to Do the Face Shape Test Without a Tool
               </h2>
-              <p className="mx-auto mt-4 max-w-2xl text-white/60">
+              <p className="mx-auto mt-4 max-w-2xl text-studio-muted">
                 Use a soft measuring tape, a mirror, or the same measurements on a clear photo. Keep
                 every measurement in the same units and repeat borderline measurements twice.
               </p>
@@ -197,21 +171,21 @@ export default function FaceShapeQuizPage() {
               ].map((step) => (
                 <li
                   key={step.title}
-                  className="rounded-2xl border border-white/10 bg-white/5 p-6 text-sm leading-7 text-white/70"
+                  className="rounded-2xl border border-studio-rule bg-studio-wash p-6 text-sm leading-7 text-studio-muted"
                 >
-                  <h3 className="text-xl font-semibold text-white">{step.title}</h3>
+                  <h3 className="text-xl font-semibold text-studio-ink">{step.title}</h3>
                   <p className="mt-3">{step.body}</p>
                 </li>
               ))}
             </ol>
-            <div className="mt-8 rounded-2xl border border-lime-300/20 bg-lime-400/10 p-6">
-              <h3 className="text-xl font-bold text-white">Ratio thresholds</h3>
-              <ul className="mt-4 grid gap-3 text-sm text-neutral-200 md:grid-cols-3">
-                <li><strong className="text-lime-300">L ÷ W &lt; 1.35:</strong> round or square shortlist.</li>
-                <li><strong className="text-lime-300">L ÷ W = 1.35–1.55:</strong> oval shortlist.</li>
-                <li><strong className="text-lime-300">L ÷ W &gt; 1.55:</strong> oblong shortlist.</li>
+            <div className="mt-8 rounded-2xl border border-studio-rule bg-studio-mint p-6">
+              <h3 className="text-xl font-bold text-studio-ink">Ratio thresholds</h3>
+              <ul className="mt-4 grid gap-3 text-sm text-studio-muted md:grid-cols-3">
+                <li><strong className="text-studio-link">L ÷ W &lt; 1.35:</strong> round or square shortlist.</li>
+                <li><strong className="text-studio-link">L ÷ W = 1.35–1.55:</strong> oval shortlist.</li>
+                <li><strong className="text-studio-link">L ÷ W &gt; 1.55:</strong> oblong shortlist.</li>
               </ul>
-              <p className="mt-4 text-xs text-neutral-400">
+              <p className="mt-4 text-xs text-studio-muted">
                 These are practical screening thresholds, not medical measurements. Hair, camera
                 angle, and facial hair can move a result; use the feature comparison as a tie-breaker.
               </p>
@@ -221,75 +195,51 @@ export default function FaceShapeQuizPage() {
 
         <section className="mx-auto max-w-6xl px-4 py-20">
           <div className="grid gap-6 md:grid-cols-2">
-            <FaceDetectorCTA
-              title="Confirm Your Result with the Online Quiz"
-              description="Use a clear front-facing photo for a fast landmark-based result. The detector runs in your browser, so the photo is not uploaded or stored."
-              ctaText="Open Face Shape Detector Online"
-              href="/face-shape-detector-online"
-            />
-            <FaceDetectorCTA
-              title="Choosing a Haircut, Beard, or Glasses?"
-              description="Continue to the male-first detection path after identifying your face shape and get direction for men's styling."
-              ctaText="Open Face Shape Detector for Men"
-              href="/face-shape-detector-for-men"
-            />
-            <div className="rounded-3xl border border-lime-300/20 bg-gradient-to-br from-lime-400/10 via-emerald-400/5 to-transparent p-6 sm:p-8 md:col-span-2">
-              <h2 className="text-2xl font-bold text-white">Prefer the homepage detection area?</h2>
-              <p className="mt-2 text-sm text-neutral-300 sm:text-base">
-                Start at the homepage detector, then use your result to continue to hairstyle, beard,
-                glasses, and optional report guidance.
-              </p>
-              <Link
-                href="/#hero"
-                className="mt-5 inline-flex items-center rounded-full bg-lime-400 px-5 py-2 text-sm font-semibold text-black transition hover:bg-lime-300"
-              >
-                Detect My Face Shape on the Homepage
-              </Link>
-            </div>
+            <FaceDetectorCTA title="Confirm your result" description="Compare your estimate with a photo taken in even light." ctaText="Choose a photo" href="/face-shape-detector-online" />
           </div>
         </section>
 
-        <section className="relative isolate overflow-hidden bg-neutral-950 py-20">
+        <section className="relative isolate overflow-hidden bg-studio-wash py-20">
           <div className="mx-auto max-w-6xl px-4">
             <div className="text-center">
-              <h2 className="text-3xl font-bold text-white sm:text-4xl">
+              <h2 className="text-3xl font-bold text-studio-ink sm:text-4xl">
                 Six Face Shapes: Three Features to Compare
               </h2>
-              <p className="mx-auto mt-4 max-w-2xl text-white/60">
+              <p className="mx-auto mt-4 max-w-2xl text-studio-muted">
                 Use the ratio first, then compare forehead width, jawline angle, and cheekbone position
                 to find the best match.
               </p>
             </div>
             <div className="mt-10">
-              <Table className="border-white/10 text-white">
+              <Table className="border-studio-rule text-studio-ink">
                 <TableHeader>
-                  <TableRow className="border-white/15 hover:bg-white/5">
-                    <TableHead className="text-lime-300">Face shape</TableHead>
-                    <TableHead className="text-lime-300">Forehead width</TableHead>
-                    <TableHead className="text-lime-300">Jawline angle</TableHead>
-                    <TableHead className="text-lime-300">Cheekbone position</TableHead>
+                  <TableRow className="border-studio-rule hover:bg-studio-wash">
+                    <TableHead className="text-studio-link">Face shape</TableHead>
+                    <TableHead className="text-studio-link">Forehead width</TableHead>
+                    <TableHead className="text-studio-link">Jawline angle</TableHead>
+                    <TableHead className="text-studio-link">Cheekbone position</TableHead>
                   </TableRow>
                 </TableHeader>
                 <TableBody>
                   {shapeRows.map((row) => (
-                    <TableRow key={row[0]} className="border-white/10 hover:bg-white/5">
-                      <TableCell className="whitespace-nowrap font-semibold text-lime-300">{row[0]}</TableCell>
-                      <TableCell className="whitespace-normal text-white/70">{row[1]}</TableCell>
-                      <TableCell className="whitespace-normal text-white/70">{row[2]}</TableCell>
-                      <TableCell className="whitespace-normal text-white/70">{row[3]}</TableCell>
+                    <TableRow key={row[0]} className="border-studio-rule hover:bg-studio-wash">
+                      <TableCell className="whitespace-nowrap font-semibold text-studio-link">{row[0]}</TableCell>
+                      <TableCell className="whitespace-normal text-studio-muted">{row[1]}</TableCell>
+                      <TableCell className="whitespace-normal text-studio-muted">{row[2]}</TableCell>
+                      <TableCell className="whitespace-normal text-studio-muted">{row[3]}</TableCell>
                     </TableRow>
                   ))}
                 </TableBody>
               </Table>
             </div>
-            <div className="mt-8 rounded-2xl border border-white/10 bg-white/5 p-6 text-sm leading-7 text-neutral-300">
-              <strong className="text-white">Tie-breaker:</strong> L ÷ W below 1.35 plus an angular jaw
+            <div className="mt-8 rounded-2xl border border-studio-rule bg-studio-wash p-6 text-sm leading-7 text-studio-muted">
+              <strong className="text-studio-ink">Tie-breaker:</strong> L ÷ W below 1.35 plus an angular jaw
               suggests square; below 1.35 plus a soft jaw suggests round. A ratio of 1.35–1.55 with
               balanced widths suggests oval, while a ratio above 1.55 with even widths suggests oblong.
               For heart, the forehead is widest and the jaw tapers; for diamond, the cheekbones are
               widest while both forehead and jaw are narrower. If your ratio and outline suggest
               different categories, use the{" "}
-              <Link href="/what-is-my-face-shape" className="text-lime-300 underline hover:text-lime-200">
+              <Link href="/what-is-my-face-shape" className="text-studio-link underline hover:text-studio-link">
                 guided self-test and lookalike-shape comparisons
               </Link>{" "}
               to check the distinguishing features rather than relying on a ratio alone.
@@ -297,9 +247,9 @@ export default function FaceShapeQuizPage() {
           </div>
         </section>
 
-        <section className="relative isolate overflow-hidden bg-neutral-900 py-20">
+        <section className="relative isolate overflow-hidden bg-studio-wash py-20">
           <div className="mx-auto max-w-4xl px-4">
-            <h2 className="text-3xl font-bold text-white sm:text-4xl">Three Common Face Shape Quiz Mistakes</h2>
+            <h2 className="text-3xl font-bold text-studio-ink sm:text-4xl">Three Common Face Shape Quiz Mistakes</h2>
             <div className="mt-8 grid gap-5 md:grid-cols-3">
               {[
                 [
@@ -315,51 +265,51 @@ export default function FaceShapeQuizPage() {
                   "Your current outline includes styling and soft tissue. Identify the underlying forehead, jaw angles, cheekbones, and facial length.",
                 ],
               ].map(([title, body], index) => (
-                <div key={title} className="rounded-2xl border border-white/10 bg-white/5 p-6">
-                  <p className="text-sm font-bold text-lime-300">Mistake {index + 1}</p>
-                  <h3 className="mt-2 text-xl font-semibold text-white">{title}</h3>
-                  <p className="mt-3 text-sm leading-7 text-neutral-300">{body}</p>
+                <div key={title} className="rounded-2xl border border-studio-rule bg-studio-wash p-6">
+                  <p className="text-sm font-bold text-studio-link">Mistake {index + 1}</p>
+                  <h3 className="mt-2 text-xl font-semibold text-studio-ink">{title}</h3>
+                  <p className="mt-3 text-sm leading-7 text-studio-muted">{body}</p>
                 </div>
               ))}
             </div>
           </div>
         </section>
 
-        <section className="relative isolate overflow-hidden bg-neutral-950 py-20">
+        <section className="relative isolate overflow-hidden bg-studio-wash py-20">
           <div className="mx-auto max-w-4xl px-4">
             <div className="text-center">
-              <h2 className="text-3xl font-bold text-white sm:text-4xl">Frequently Asked Questions</h2>
-              <p className="mt-4 text-white/60">About this free face shape quiz and test</p>
+              <h2 className="text-3xl font-bold text-studio-ink sm:text-4xl">Frequently Asked Questions</h2>
+              <p className="mt-4 text-studio-muted">About this free face shape quiz and test</p>
             </div>
             <div className="mt-10 space-y-4">
               {faqs.map((faq) => (
                 <details
                   key={faq.question}
-                  className="rounded-2xl border border-white/10 bg-neutral-900/50 px-6 py-4"
+                  className="rounded-2xl border border-studio-rule bg-studio-wash px-6 py-4"
                 >
-                  <summary className="cursor-pointer text-lg font-semibold text-white marker:text-lime-300 hover:text-lime-300">
+                  <summary className="cursor-pointer text-lg font-semibold text-studio-ink marker:text-studio-link hover:text-studio-link">
                     {faq.question}
                   </summary>
-                  <p className="mt-3 text-sm leading-7 text-neutral-300">{faq.answer}</p>
+                  <p className="mt-3 text-sm leading-7 text-studio-muted">{faq.answer}</p>
                 </details>
               ))}
             </div>
           </div>
         </section>
 
-        <section className="relative isolate overflow-hidden bg-neutral-900 py-20">
+        <section className="relative isolate overflow-hidden bg-studio-wash py-20">
           <div className="mx-auto max-w-5xl px-4">
-            <h2 className="text-3xl font-bold text-white sm:text-4xl">Related Face Shape Guides</h2>
+            <h2 className="text-3xl font-bold text-studio-ink sm:text-4xl">Related Face Shape Guides</h2>
             <div className="mt-8 grid gap-5 md:grid-cols-2">
               {relatedLinks.map(([title, description, href]) => (
                 <Link
                   key={href}
                   href={href}
-                  className="rounded-2xl border border-white/10 bg-neutral-950/60 p-6 transition hover:border-lime-300/40 hover:bg-lime-400/5"
+                  className="rounded-2xl border border-studio-rule bg-studio-wash p-6 transition hover:border-studio-rule hover:bg-studio-mint"
                 >
-                  <h3 className="text-xl font-semibold text-white">{title}</h3>
-                  <p className="mt-2 text-sm text-neutral-300">{description}</p>
-                  <span className="mt-4 inline-block text-sm font-medium text-lime-300">Read more →</span>
+                  <h3 className="text-xl font-semibold text-studio-ink">{title}</h3>
+                  <p className="mt-2 text-sm text-studio-muted">{description}</p>
+                  <span className="mt-4 inline-block text-sm font-medium text-studio-link">Read more →</span>
                 </Link>
               ))}
             </div>

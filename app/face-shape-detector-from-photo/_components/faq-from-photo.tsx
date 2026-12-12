@@ -13,11 +13,11 @@ export function FAQFromPhoto() {
   const faqs = PHOTO_FAQS
 
   return (
-    <section className="relative isolate overflow-hidden py-20 bg-neutral-950">
+    <section className="relative isolate overflow-hidden py-20 bg-studio-wash">
       <div className="mx-auto max-w-4xl px-4">
         <div className="text-center mb-12">
-          <h2 className="text-3xl font-bold text-white sm:text-4xl">Frequently Asked Questions</h2>
-          <p className="mt-4 text-lg text-white/60">
+          <h2 className="text-3xl font-bold text-studio-ink sm:text-4xl">Frequently Asked Questions</h2>
+          <p className="mt-4 text-lg text-studio-muted">
             Common questions about face shape detection from photos
           </p>
         </div>
@@ -27,12 +27,12 @@ export function FAQFromPhoto() {
               <AccordionItem
                 key={index}
                 value={`item-${index}`}
-                className="border-white/10 rounded-2xl px-6 mb-4 bg-neutral-900/50"
+                className="border-studio-rule rounded-2xl px-6 mb-4 bg-studio-wash"
               >
-                <AccordionTrigger className="text-left text-xl sm:text-2xl text-white hover:text-lime-300 hover:no-underline">
+                <AccordionTrigger className="text-left text-xl sm:text-2xl text-studio-ink hover:text-studio-link hover:no-underline">
                   {faq.question}
                 </AccordionTrigger>
-                <AccordionContent className="text-xl sm:text-2xl text-neutral-300 pt-4 pb-6">
+                <AccordionContent className="text-xl sm:text-2xl text-studio-muted pt-4 pb-6">
                   {faq.answer}
                 </AccordionContent>
               </AccordionItem>

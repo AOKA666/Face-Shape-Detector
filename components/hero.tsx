@@ -1,6 +1,6 @@
 "use client"
 
-import Image from "next/image"
+import { ShapeViewer } from "./face-shapes-explained"
 import { useEffect, useRef, useState } from "react"
 
 import { analyzeFaceImage } from "@/lib/face-detect"
@@ -35,7 +35,9 @@ function formatScore(value: number): string {
   return value.toFixed(2)
 }
 
-export function Hero() {
+type HeroProps = { title?: string; description?: string; compact?: boolean; women?: boolean }
+
+export function Hero({ title, description, compact, women }: HeroProps) {
   const [phase, setPhase] = useState<Phase>("idle")
   const [previewUrl, setPreviewUrl] = useState<string | null>(null)
   const [result, setResult] = useState<FaceAnalysisResult | null>(null)
@@ -54,7 +56,7 @@ export function Hero() {
   })
 
   useEffect(() => {
-    if (phase === "done") {
+    if (phase !== "idle") {
       resultAnchorRef.current?.scrollIntoView({ behavior: "smooth", block: "start" })
     }
   }, [phase])
@@ -74,7 +76,15 @@ export function Hero() {
     event.target.value = ""
     if (!file) return
 
-    const nextAnalysisId = crypto.randomUUID()
+    if (!file.type.startsWith("image/") || file.size > 10 * 1024 * 1024) {
+      setAnalysisId(null)
+      setPreviewUrl(null)
+      setResult(null)
+      setError("Choose an image up to 10 MB.")
+      setPhase("done")
+      return
+    }
+    const nextAnalysisId = crypto.randomUUID?.() ?? crypto.getRandomValues(new Uint32Array(4)).join("-")
     const startedAt = Date.now()
     const useEventKey = `use:${nextAnalysisId}`
 
@@ -95,10 +105,7 @@ export function Hero() {
     }
 
     const nextUrl = URL.createObjectURL(file)
-    setPreviewUrl((previous) => {
-      if (previous) URL.revokeObjectURL(previous)
-      return nextUrl
-    })
+    setPreviewUrl(nextUrl)
 
     try {
       // Fully local: analyzeFaceImage lazily loads the shared MediaPipe engine
@@ -132,10 +139,7 @@ export function Hero() {
   }
 
   function handleReset() {
-    setPreviewUrl((previous) => {
-      if (previous) URL.revokeObjectURL(previous)
-      return null
-    })
+    setPreviewUrl(null)
     setResult(null)
     setError(null)
     setAnalysisId(null)
@@ -144,92 +148,35 @@ export function Hero() {
   }
 
   return (
-    <section
-      id="hero"
-      className="relative isolate overflow-hidden bg-gradient-to-b from-neutral-900 via-neutral-950 to-black scroll-mt-20"
-    >
-      <div className="container mx-auto flex flex-col px-4 py-8 sm:block sm:py-16">
-        {isIdle && (
-          <div className="order-2 mt-8 text-center sm:mt-0">
-            <p className="text-xs font-semibold uppercase tracking-[0.3em] text-lime-300 sm:text-sm">
-              Male-first face shape detector
-            </p>
-            <h1 className="mt-3 text-2xl font-extrabold leading-tight text-white sm:mt-6 sm:text-4xl lg:text-5xl">
-              Face Shape Detector for Men: Haircuts, Beards, and Glasses
-            </h1>
-            <p className="mx-auto mt-3 max-w-3xl text-sm text-white/70 sm:mt-4 sm:text-base lg:text-lg">
-              Upload a clear photo for more accurate face shape analysis, then use the result to choose better men&apos;s haircuts, beard styles, and glasses without guessing.
-            </p>
-          </div>
-        )}
+    <section id="hero" className={compact ? "compact-detector" : undefined}>
+      <div ref={resultAnchorRef} className={isIdle ? "intro" : "analysis"}>
+        <div id="upload-box">
+          <input id="hero-photo-input" type="file" aria-label="Choose a face photo" disabled={phase === "analyzing"} hidden={!isIdle} accept="image/*" onChange={handleFileChange} className="sr-only"/>
+          {isIdle && <>
+            {compact ? <h2>Check your face shape</h2> :
+              <h1>{title || <>Find your<br/>face shape</>}<span>.</span></h1>}
+            <p>{description || "Choose a clear, front-facing photo to find your face shape and explore styles that suit you."}</p>
 
-        <div
-          ref={resultAnchorRef}
-          className={
-            isIdle
-              ? "order-1 mx-auto grid max-w-5xl items-start justify-center gap-4 scroll-mt-24 sm:order-2 sm:mt-12 sm:gap-6 sm:scroll-mt-28 lg:grid-cols-2 lg:gap-4"
-              : "order-1 mx-auto w-full max-w-5xl scroll-mt-24 sm:order-2 sm:scroll-mt-28"
-          }
-        >
-          {isIdle && (
-            <div className="relative hidden min-h-[420px] overflow-hidden lg:block">
-              <Image
-                src="/display.png"
-                alt="Face shape detector preview"
-                fill
-                className="object-contain"
-                sizes="(min-width: 1024px) 50vw, 100vw"
-              />
-            </div>
-          )}
-
-          <div
-            id="upload-box"
-            className={
-              isIdle
-                ? "relative flex min-h-[280px] flex-col items-center justify-center gap-5 rounded-[32px] border border-white/10 bg-neutral-900/80 p-4 backdrop-blur-sm sm:min-h-[420px] sm:p-6"
-                : "w-full"
-            }
-          >
-            {isIdle && (
-              <h3 className="mb-2 text-center text-xs font-medium uppercase tracking-wider text-lime-300/80 sm:mb-4 sm:text-sm">
-                Upload a photo to detect your face shape online
-              </h3>
-            )}
-
-            {isIdle && (
-              <div className="flex flex-col items-center gap-4">
-                <label
-                  htmlFor="hero-photo-input"
-                  className="cursor-pointer rounded-full bg-lime-400 px-6 py-3 text-sm font-semibold text-neutral-950 transition hover:bg-lime-300"
-                >
-                  Choose a photo
-                </label>
-                <input
-                  id="hero-photo-input"
-                  type="file"
-                  accept="image/*"
-                  onChange={handleFileChange}
-                  className="hidden"
-                />
-                <p className="max-w-xs text-center text-xs text-white/50">
-                  Analysis runs entirely in your browser. Your photo never leaves your device.
-                </p>
-              </div>
-            )}
-
-            {!isIdle && (
+            <label htmlFor="hero-photo-input">Choose a photo <span aria-hidden="true">↑</span></label>
+            <small>Up to 10 MB · Your photo stays on your device.</small>
+          </>}
+          {!isIdle && (
               <div className="flex flex-col gap-6">
                 {previewUrl && (
-                  <div className="relative mx-auto h-48 w-48 overflow-hidden rounded-2xl border border-white/10 sm:h-64 sm:w-64">
+                  <div className="scan-photo">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={previewUrl} alt="Uploaded photo preview" className="h-full w-full object-cover" />
+                    <img src={previewUrl} alt="Uploaded photo preview" />
+                    {phase === "analyzing" && (
+                      <span aria-hidden="true" className="scan-frame">
+                        <span className="scan-line" />
+                      </span>
+                    )}
                   </div>
                 )}
 
                 {phase === "analyzing" && (
-                  <p className="text-center text-sm text-white/70">
-                    Detecting your face shape locally… loading the model on first use.
+                  <p role="status" className="text-center text-sm text-white/70">
+                    Scanning your face shape on this device…
                   </p>
                 )}
 
@@ -295,7 +242,7 @@ export function Hero() {
                       </dl>
                     </div>
 
-                    <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+                    <div className={women ? "grid gap-4 sm:grid-cols-2" : "grid gap-4 sm:grid-cols-3"}>
                       <div>
                         <h4 className="text-xs font-semibold uppercase tracking-wider text-white/50">Haircuts</h4>
                         <ul className="mt-2 flex flex-col gap-1">
@@ -304,14 +251,14 @@ export function Hero() {
                           ))}
                         </ul>
                       </div>
-                      <div>
+                      {!women && <div>
                         <h4 className="text-xs font-semibold uppercase tracking-wider text-white/50">Beards</h4>
                         <ul className="mt-2 flex flex-col gap-1">
                           {result.recommendations.beards.map((item) => (
                             <li key={item} className="text-sm text-white/80">{item}</li>
                           ))}
                         </ul>
-                      </div>
+                      </div>}
                       <div>
                         <h4 className="text-xs font-semibold uppercase tracking-wider text-white/50">Glasses</h4>
                         <ul className="mt-2 flex flex-col gap-1">
@@ -333,8 +280,8 @@ export function Hero() {
                 )}
               </div>
             )}
-          </div>
         </div>
+        {isIdle && !compact && <ShapeViewer photos={!women} />}
       </div>
     </section>
   )

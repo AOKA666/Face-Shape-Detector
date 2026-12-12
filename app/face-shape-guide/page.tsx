@@ -1,3 +1,6 @@
+import { StylePhoto } from "@/components/style-photo"
+import { DetectButton } from "@/components/detect-button"
+import { ShapePortrait } from "@/components/face-shapes-explained"
 import Link from "next/link"
 import type { Metadata } from "next"
 import { SiteHeader } from "@/components/site-header"
@@ -113,23 +116,22 @@ const howToSteps = [
 
 function SectionCTA({ shapeName }: { shapeName: string }) {
   return (
-    <div className="mt-8 rounded-2xl border border-lime-300/20 bg-gradient-to-br from-lime-400/10 via-emerald-400/5 to-transparent p-6">
-      <h3 className="text-lg font-bold text-white">Confirm your {shapeName.toLowerCase()} result</h3>
-      <p className="mt-2 text-sm text-neutral-300">
+    <div className="mt-8 rounded-2xl border border-studio-rule bg-studio-mist from-lime-400/10 via-emerald-400/5 to-transparent p-6">
+      <h3 className="text-lg font-bold text-studio-ink">Confirm your {shapeName.toLowerCase()} result</h3>
+      <p className="mt-2 text-sm text-studio-muted">
         Not 100% sure you fit this category? Run a quick check with the free face shape AI detector, or
         follow the guided self-test to compare your forehead, cheekbones, jaw, and face length step by step.
       </p>
       <div className="mt-4 flex flex-wrap gap-3">
-        <Link
-          href="/"
-          className="inline-flex items-center gap-2 rounded-full bg-lime-400 px-5 py-2 text-sm font-semibold text-black transition hover:bg-lime-300"
+        <DetectButton
+          className="inline-flex items-center gap-2 rounded-full bg-studio-forest px-5 py-2 text-sm font-semibold text-white transition hover:bg-studio-forest"
         >
           Detect My Face Shape
           <span aria-hidden="true">&rarr;</span>
-        </Link>
+        </DetectButton>
         <Link
           href="/what-is-my-face-shape"
-          className="inline-flex items-center gap-2 rounded-full border border-lime-300/40 px-5 py-2 text-sm font-medium text-lime-300 transition hover:bg-lime-300/10"
+          className="inline-flex items-center gap-2 rounded-full border border-studio-rule px-5 py-2 text-sm font-medium text-studio-link transition hover:bg-studio-mint"
         >
           Guided Self-Test
         </Link>
@@ -140,41 +142,41 @@ function SectionCTA({ shapeName }: { shapeName: string }) {
 
 export default function FaceShapeGuidePage() {
   return (
-    <main className="min-h-[100dvh] text-white">
+    <main className="min-h-[100dvh] text-studio-ink">
       <SiteHeader />
 
       {/* Intro */}
-      <section className="relative isolate overflow-hidden bg-neutral-950 py-20">
+      <section className="relative isolate overflow-hidden bg-studio-wash py-20">
         <div className="mx-auto max-w-4xl px-4 text-center">
-          <p className="text-xs font-semibold uppercase tracking-[0.3em] text-lime-300">Male grooming guide</p>
-          <h1 className="mt-4 text-3xl font-bold text-white sm:text-5xl">Face Shape Guide for Men</h1>
-          <p className="mx-auto mt-4 max-w-2xl text-lg text-white/60">
+          <p className="text-xs font-semibold uppercase tracking-[0.3em] text-studio-link">Male grooming guide</p>
+          <h1 className="mt-4 text-3xl font-bold text-studio-ink sm:text-5xl">Face Shape Guide for Men</h1>
+          <p className="mx-auto mt-4 max-w-2xl text-lg text-studio-muted">
             Six common male face shapes — oval, round, square, oblong, heart, and diamond — with
             simple identification checks and matching hairstyle, beard, and glasses direction for each.
           </p>
-          <p className="mt-4 text-sm text-white/50">
+          <p className="mt-4 text-sm text-studio-muted">
             Before applying the styling advice, use the{" "}
-            <Link href="/what-is-my-face-shape" className="text-lime-300 underline hover:text-lime-200">
+            <Link href="/what-is-my-face-shape" className="text-studio-link underline hover:text-studio-link">
               guided face shape self-test
             </Link>{" "}
             to compare your proportions and separate lookalike shapes, or{" "}
-            <Link href="/#hero" className="text-lime-300 underline hover:text-lime-200">
-              choose a photo in the homepage detector
-            </Link>{" "}
+            <DetectButton className="text-studio-link underline hover:text-studio-link">
+              choose a photo here
+            </DetectButton>{" "}
             for a browser-local result.
           </p>
         </div>
       </section>
 
       {/* How to use */}
-      <section className="relative isolate overflow-hidden bg-neutral-900 py-16">
+      <section className="relative isolate overflow-hidden bg-studio-wash py-16">
         <div className="mx-auto max-w-4xl px-4">
-          <h2 className="text-2xl font-bold text-white sm:text-3xl">How to use this face shape guide</h2>
+          <h2 className="text-2xl font-bold text-studio-ink sm:text-3xl">How to use this face shape guide</h2>
           <div className="mt-6 grid gap-4 md:grid-cols-3">
             {howToSteps.map((step) => (
-              <div key={step.title} className="rounded-2xl border border-white/10 bg-white/5 p-5">
-                <h3 className="text-base font-semibold text-white">{step.title}</h3>
-                <p className="mt-2 text-sm text-neutral-300">{step.copy}</p>
+              <div key={step.title} className="rounded-2xl border border-studio-rule bg-studio-wash p-5">
+                <h3 className="text-base font-semibold text-studio-ink">{step.title}</h3>
+                <p className="mt-2 text-sm text-studio-muted">{step.copy}</p>
               </div>
             ))}
           </div>
@@ -185,30 +187,24 @@ export default function FaceShapeGuidePage() {
       {shapes.map((shape, index) => (
         <section
           key={shape.name}
-          className={`relative isolate overflow-hidden py-20 ${index % 2 === 0 ? "bg-neutral-950" : "bg-neutral-900"}`}
+          className={`relative isolate overflow-hidden py-20 ${index % 2 === 0 ? "bg-studio-wash" : "bg-studio-wash"}`}
         >
           <div className="mx-auto max-w-4xl px-4">
             <div className="flex items-center gap-5">
-              <div className="relative h-20 w-20 shrink-0 overflow-hidden rounded-2xl bg-white/5">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src={`/images/faces-shape/${shape.image}`}
-                  alt={`${shape.name} face shape illustration`}
-                  width={80}
-                  height={80}
-                  loading="lazy"
-                  className="h-full w-full object-contain"
-                />
+              <div className="relative h-20 w-20 shrink-0 overflow-hidden rounded-2xl bg-studio-wash">
+
+                <ShapePortrait name={shape.name} />
               </div>
-              <h2 className="text-3xl font-bold text-white sm:text-4xl">{shape.name} Face Shape</h2>
+              <h2 className="text-3xl font-bold text-studio-ink sm:text-4xl">{shape.name} Face Shape</h2>
             </div>
 
-            <div className="mt-8 rounded-2xl border border-white/10 bg-white/5 p-6">
-              <h3 className="text-xl font-semibold text-white">How to identify it</h3>
+            <div className="mt-8 rounded-2xl border border-studio-rule bg-studio-wash p-6">
+              <StylePhoto name={shape.name} />
+              <h3 className="text-xl font-semibold text-studio-ink">How to identify it</h3>
               <ul className="mt-4 space-y-2">
                 {shape.identify.map((item) => (
-                  <li key={item} className="flex items-start gap-3 text-sm text-white/80">
-                    <span className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-lime-400" />
+                  <li key={item} className="flex items-start gap-3 text-sm text-studio-muted">
+                    <span className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-studio-forest" />
                     {item}
                   </li>
                 ))}
@@ -216,32 +212,32 @@ export default function FaceShapeGuidePage() {
             </div>
 
             <div className="mt-4 grid gap-4 md:grid-cols-3">
-              <div className="rounded-2xl border border-white/10 bg-white/5 p-6">
-                <h3 className="text-lg font-semibold text-white">Hairstyle direction</h3>
-                <p className="mt-4 text-sm leading-7 text-neutral-300">{shape.hair}</p>
+              <div className="rounded-2xl border border-studio-rule bg-studio-wash p-6">
+                <h3 className="text-lg font-semibold text-studio-ink">Hairstyle direction</h3>
+                <p className="mt-4 text-sm leading-7 text-studio-muted">{shape.hair}</p>
                 <Link
                   href="/mens-hairstyles-by-face-shape"
-                  className="mt-4 inline-block text-sm font-medium text-lime-300 hover:text-lime-200"
+                  className="mt-4 inline-block text-sm font-medium text-studio-link hover:text-studio-link"
                 >
                   See men&apos;s haircuts by face shape
                 </Link>
               </div>
-              <div className="rounded-2xl border border-white/10 bg-white/5 p-6">
-                <h3 className="text-lg font-semibold text-white">Beard direction</h3>
-                <p className="mt-4 text-sm leading-7 text-neutral-300">{shape.beard}</p>
+              <div className="rounded-2xl border border-studio-rule bg-studio-wash p-6">
+                <h3 className="text-lg font-semibold text-studio-ink">Beard direction</h3>
+                <p className="mt-4 text-sm leading-7 text-studio-muted">{shape.beard}</p>
                 <Link
                   href="/beard-styles-by-face-shape"
-                  className="mt-4 inline-block text-sm font-medium text-lime-300 hover:text-lime-200"
+                  className="mt-4 inline-block text-sm font-medium text-studio-link hover:text-studio-link"
                 >
                   See beard styles by face shape
                 </Link>
               </div>
-              <div className="rounded-2xl border border-white/10 bg-white/5 p-6">
-                <h3 className="text-lg font-semibold text-white">Glasses direction</h3>
-                <p className="mt-4 text-sm leading-7 text-neutral-300">{shape.glasses}</p>
+              <div className="rounded-2xl border border-studio-rule bg-studio-wash p-6">
+                <h3 className="text-lg font-semibold text-studio-ink">Glasses direction</h3>
+                <p className="mt-4 text-sm leading-7 text-studio-muted">{shape.glasses}</p>
                 <Link
                   href="/blog/best-glasses-for-your-face-shape"
-                  className="mt-4 inline-block text-sm font-medium text-lime-300 hover:text-lime-200"
+                  className="mt-4 inline-block text-sm font-medium text-studio-link hover:text-studio-link"
                 >
                   Read the glasses guide
                 </Link>
@@ -254,24 +250,24 @@ export default function FaceShapeGuidePage() {
       ))}
 
       {/* Face shape AI explainer */}
-      <section className="relative isolate overflow-hidden bg-neutral-900 py-20">
+      <section className="relative isolate overflow-hidden bg-studio-wash py-20">
         <div className="mx-auto max-w-4xl px-4">
-          <h2 className="text-2xl font-bold text-white sm:text-3xl">Manual guide vs face shape AI</h2>
-          <p className="mt-4 text-sm leading-7 text-neutral-300 sm:text-base">
+          <h2 className="text-2xl font-bold text-studio-ink sm:text-3xl">Manual guide vs face shape AI</h2>
+          <p className="mt-4 text-sm leading-7 text-studio-muted sm:text-base">
             The manual checks above are reliable when the lighting is good and you can see your full
             face straight on. A face shape AI check is faster and more consistent, because it measures
             face length, forehead width, cheekbone width, and jaw width from the landmarks in your
             photo instead of eyeballing them. Use both: read the section that matches your result, then
             confirm your face shapes shortlist with the detector.
           </p>
-          <ul className="mt-6 space-y-2 text-sm text-neutral-300">
+          <ul className="mt-6 space-y-2 text-sm text-studio-muted">
             <li>• Face shape AI is most accurate with a front-facing, evenly lit photo and no heavy tilt.</li>
             <li>• Hair volume and beards change the outline — pull hair back where you can.</li>
             <li>• If two shapes look close, compare face length first, then jaw angularity.</li>
           </ul>
-          <p className="mt-4 text-sm text-neutral-300">
+          <p className="mt-4 text-sm text-studio-muted">
             Want the step-by-step version instead? The{" "}
-            <Link href="/what-is-my-face-shape" className="text-lime-300 underline hover:text-lime-200">
+            <Link href="/what-is-my-face-shape" className="text-studio-link underline hover:text-studio-link">
               what is my face shape guide
             </Link>{" "}
             walks through mirror checks, photo tracing, and a four-feature comparison table.
@@ -280,27 +276,26 @@ export default function FaceShapeGuidePage() {
       </section>
 
       {/* Final conversion */}
-      <section className="relative isolate overflow-hidden bg-neutral-950 py-20">
+      <section className="relative isolate overflow-hidden bg-studio-wash py-20">
         <div className="mx-auto max-w-4xl px-4">
-          <div className="rounded-3xl border border-lime-300/20 bg-gradient-to-br from-lime-400/10 via-emerald-400/5 to-transparent p-8">
-            <h2 className="text-2xl font-bold text-white sm:text-3xl">Not sure which shape you have?</h2>
-            <p className="mt-3 text-sm text-neutral-300 sm:text-base">
+          <div className="rounded-xl border border-studio-rule bg-studio-mist from-lime-400/10 via-emerald-400/5 to-transparent p-8">
+            <h2 className="text-2xl font-bold text-studio-ink sm:text-3xl">Not sure which shape you have?</h2>
+            <p className="mt-3 text-sm text-studio-muted sm:text-base">
               Upload a clear front-facing photo to the free face shape AI detector — it identifies your
               shape among oval, round, square, oblong, heart, and diamond, then points you to haircuts,
               beards, and glasses that fit. Prefer a manual method? Follow the guided self-test with
               mirror observation, photo tracing, and a four-feature comparison.
             </p>
             <div className="mt-6 flex flex-wrap gap-3">
-              <Link
-                href="/"
-                className="inline-flex items-center gap-2 rounded-full bg-lime-400 px-6 py-2.5 text-sm font-semibold text-black transition hover:bg-lime-300"
+              <DetectButton
+                className="inline-flex items-center gap-2 rounded-full bg-studio-forest px-6 py-2.5 text-sm font-semibold text-white transition hover:bg-studio-forest"
               >
                 Detect My Face Shape Now
                 <span aria-hidden="true">&rarr;</span>
-              </Link>
+              </DetectButton>
               <Link
                 href="/what-is-my-face-shape"
-                className="inline-flex items-center gap-2 rounded-full border border-lime-300/40 px-6 py-2.5 text-sm font-medium text-lime-300 transition hover:bg-lime-300/10"
+                className="inline-flex items-center gap-2 rounded-full border border-studio-rule px-6 py-2.5 text-sm font-medium text-studio-link transition hover:bg-studio-mint"
               >
                 Start the Guided Self-Test
               </Link>

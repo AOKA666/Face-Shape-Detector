@@ -57,7 +57,7 @@ export function BackToTopControl() {
   }
 
   return (
-    <div className="fixed bottom-6 right-4 z-[70] flex items-center gap-2 rounded-full border border-white/20 bg-black/60 px-3 py-2 backdrop-blur-md">
+    <div className="fixed bottom-6 right-4 z-[70] flex items-center gap-2 rounded-full border border-studio-rule bg-studio-wash px-3 py-2 ">
       <Slider
         value={[progress]}
         min={0}
@@ -71,7 +71,7 @@ export function BackToTopControl() {
         type="button"
         onClick={scrollToTop}
         aria-label="Back to top"
-        className={`inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/20 bg-white/10 text-white transition-all hover:bg-white/20 ${
+        className={`inline-flex h-9 w-9 items-center justify-center rounded-full border border-studio-rule bg-studio-wash text-studio-ink transition-all hover:bg-studio-wash ${
           showButton ? "opacity-100" : "opacity-60"
         }`}
       >

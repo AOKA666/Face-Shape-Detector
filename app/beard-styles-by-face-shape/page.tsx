@@ -1,3 +1,5 @@
+import { StylePhoto } from "@/components/style-photo"
+import { DetectButton } from "@/components/detect-button"
 import type { Metadata } from "next"
 import Link from "next/link"
 import Script from "next/script"
@@ -68,39 +70,40 @@ export default function BeardStylesByFaceShapePage() {
 
   return (
     <>
-      <main className="min-h-[100dvh] text-white">
+      <main className="min-h-[100dvh] text-studio-ink">
         <SiteHeader />
         <section className="mx-auto max-w-6xl px-4 py-10 sm:py-14">
-          <header className="rounded-3xl border border-white/10 bg-white/5 p-6 sm:p-10">
-            <p className="text-xs font-semibold uppercase tracking-[0.3em] text-lime-300">Male grooming hub</p>
+          <header className="rounded-xl border border-studio-rule bg-studio-wash p-6 sm:p-10">
+            <p className="text-xs font-semibold uppercase tracking-[0.3em] text-studio-link">Male grooming hub</p>
             <h1 className="mt-4 text-3xl font-bold sm:text-5xl">Best Beard Styles by Face Shape</h1>
-            <p className="mt-4 max-w-3xl text-sm leading-7 text-neutral-300 sm:text-base">
+            <p className="mt-4 max-w-3xl text-sm leading-7 text-studio-muted sm:text-base">
               Beard styling is not random facial hair optimism. The right beard can add width, reduce length, sharpen the jawline, or rebalance the lower face. The wrong one does the exact opposite.
             </p>
-            <p className="mt-4 max-w-3xl text-sm leading-7 text-neutral-300 sm:text-base">
+            <p className="mt-4 max-w-3xl text-sm leading-7 text-studio-muted sm:text-base">
               A full beard can hide the jawline you are trying to identify. Before choosing a trim,
               use the{" "}
-              <Link href="/what-is-my-face-shape" className="text-lime-300 underline hover:text-lime-200">
+              <Link href="/what-is-my-face-shape" className="text-studio-link underline hover:text-studio-link">
                 guided face shape self-test
               </Link>{" "}
               to compare forehead, cheekbones, face length, and any visible jaw corners. If the jaw
               is covered, treat your shape as provisional rather than measuring the beard outline.
             </p>
-            <div className="mt-6 flex flex-wrap gap-3 text-sm text-neutral-300">
-              <Link href="/face-shape-detector-for-men" className="rounded-full border border-lime-300/30 bg-lime-300/10 px-4 py-2 text-lime-300 hover:bg-lime-300/15">Check your face shape first</Link>
-              <Link href="/mens-hairstyles-by-face-shape" className="rounded-full border border-white/15 px-4 py-2 hover:border-lime-300/40 hover:text-lime-300">See men's haircuts by face shape</Link>
+            <div className="mt-6 flex flex-wrap gap-3 text-sm text-studio-muted">
+              <DetectButton className="rounded-full border border-studio-rule bg-studio-mint px-4 py-2 text-studio-link hover:bg-studio-mint">Check your face shape first</DetectButton>
+              <Link href="/mens-hairstyles-by-face-shape" className="rounded-full border border-studio-rule px-4 py-2 hover:border-studio-rule hover:text-studio-link">See men's haircuts by face shape</Link>
             </div>
           </header>
 
           <section className="mt-10 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
             {beardCards.map((shape) => (
-              <article key={shape.name} className="rounded-3xl border border-white/10 bg-white/[0.04] p-6">
-                <h2 className="text-2xl font-semibold text-white">{shape.name} Face Shape</h2>
-                <p className="mt-3 text-sm leading-7 text-neutral-300">{shape.summary}</p>
+              <article key={shape.name} className="rounded-xl border border-studio-rule bg-white/[0.04] p-6">
+                <StylePhoto name={shape.name} focus="beard" />
+                <h2 className="text-2xl font-semibold text-studio-ink">{shape.name} Face Shape</h2>
+                <p className="mt-3 text-sm leading-7 text-studio-muted">{shape.summary}</p>
 
                 <div className="mt-5">
-                  <h3 className="text-sm font-semibold uppercase tracking-wider text-lime-300">Usually works</h3>
-                  <ul className="mt-3 space-y-2 text-sm text-neutral-200">
+                  <h3 className="text-sm font-semibold uppercase tracking-wider text-studio-link">Usually works</h3>
+                  <ul className="mt-3 space-y-2 text-sm text-studio-muted">
                     {shape.best.map((item) => (
                       <li key={item}>• {item}</li>
                     ))}
@@ -108,16 +111,16 @@ export default function BeardStylesByFaceShapePage() {
                 </div>
 
                 <div className="mt-5">
-                  <h3 className="text-sm font-semibold uppercase tracking-wider text-rose-300">Usually avoid</h3>
-                  <ul className="mt-3 space-y-2 text-sm text-neutral-300">
+                  <h3 className="text-sm font-semibold uppercase tracking-wider text-rose-800">Usually avoid</h3>
+                  <ul className="mt-3 space-y-2 text-sm text-studio-muted">
                     {shape.avoid.map((item) => (
                       <li key={item}>• {item}</li>
                     ))}
                   </ul>
                 </div>
 
-                <div className="mt-6 border-t border-white/10 pt-4">
-                  <Link href="/blog/best-beard-styles-for-your-face-shape" className="text-sm font-medium text-lime-300 hover:text-lime-200">
+                <div className="mt-6 border-t border-studio-rule pt-4">
+                  <Link href="/blog/best-beard-styles-for-your-face-shape" className="text-sm font-medium text-studio-link hover:text-studio-link">
                     Read the full beard guide
                   </Link>
                 </div>

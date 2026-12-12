@@ -42,18 +42,18 @@ export default function AdminLogin() {
   }
 
   return (
-    <div className="min-h-screen bg-[#0a0a0a] flex flex-col md:flex-row">
+    <div className="min-h-screen bg-studio-paper flex flex-col md:flex-row">
       {/* Left side - only visible on desktop */}
-      <div className="hidden md:flex md:w-1/2 bg-gradient-to-br from-purple-600 to-blue-600 p-12 flex-col justify-between">
+      <div className="hidden md:flex md:w-1/2 bg-studio-mist from-purple-600 to-blue-600 p-12 flex-col justify-between">
         <div>
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 bg-white rounded-lg flex items-center justify-center">
               <span className="text-black font-bold text-lg">SK</span>
             </div>
-            <span className="text-2xl font-semibold text-white">Skitbit</span>
+            <span className="text-2xl font-semibold text-studio-ink">Skitbit</span>
           </div>
-          <h1 className="text-4xl font-bold text-white mt-12">Welcome to Skitbit Admin</h1>
-          <p className="text-purple-100 mt-4 max-w-md">
+          <h1 className="text-4xl font-bold text-studio-ink mt-12">Welcome to Skitbit Admin</h1>
+          <p className="text-studio-muted mt-4 max-w-md">
             Manage your website content, pricing, and settings from one central dashboard.
           </p>
         </div>
@@ -63,7 +63,7 @@ export default function AdminLogin() {
             alt="Admin Dashboard"
             width={500}
             height={300}
-            className="rounded-xl shadow-lg"
+            className="rounded-xl shadow-none"
           />
         </div>
       </div>
@@ -75,13 +75,13 @@ export default function AdminLogin() {
           <div className="w-10 h-10 bg-white rounded-lg flex items-center justify-center">
             <span className="text-black font-bold text-lg">SK</span>
           </div>
-          <span className="text-2xl font-semibold text-white">Skitbit</span>
+          <span className="text-2xl font-semibold text-studio-ink">Skitbit</span>
         </div>
 
         <div className="w-full max-w-md">
           <div className="text-center mb-8">
-            <h2 className="text-2xl font-bold text-white">Sign in to your account</h2>
-            <p className="text-neutral-400 mt-2">Enter your credentials to access the admin panel</p>
+            <h2 className="text-2xl font-bold text-studio-ink">Sign in to your account</h2>
+            <p className="text-studio-muted mt-2">Enter your credentials to access the admin panel</p>
           </div>
 
           <form onSubmit={handleLogin} className="space-y-6">
@@ -93,7 +93,7 @@ export default function AdminLogin() {
             )}
 
             <div className="space-y-2">
-              <Label htmlFor="email" className="text-neutral-200">
+              <Label htmlFor="email" className="text-studio-muted">
                 Email
               </Label>
               <Input
@@ -102,17 +102,17 @@ export default function AdminLogin() {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="admin@theskitbit.com"
-                className="bg-[#1a1a1a] border-neutral-800 text-white"
+                className="bg-studio-paper border-studio-rule text-studio-ink"
                 required
               />
             </div>
 
             <div className="space-y-2">
               <div className="flex items-center justify-between">
-                <Label htmlFor="password" className="text-neutral-200">
+                <Label htmlFor="password" className="text-studio-muted">
                   Password
                 </Label>
-                <button type="button" className="text-sm text-[#C6FF3A] hover:underline">
+                <button type="button" className="text-sm text-studio-link hover:underline">
                   Forgot password?
                 </button>
               </div>
@@ -122,12 +122,12 @@ export default function AdminLogin() {
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="••••••••"
-                className="bg-[#1a1a1a] border-neutral-800 text-white"
+                className="bg-studio-paper border-studio-rule text-studio-ink"
                 required
               />
             </div>
 
-            <Button type="submit" disabled={isLoading} className="w-full bg-[#C6FF3A] text-black hover:bg-[#C6FF3A]/90">
+            <Button type="submit" disabled={isLoading} className="w-full bg-studio-sage text-black hover:bg-studio-sage/90">
               {isLoading ? (
                 <>
                   <div className="w-4 h-4 border-2 border-black border-t-transparent rounded-full animate-spin mr-2"></div>
@@ -140,9 +140,9 @@ export default function AdminLogin() {
           </form>
 
           <div className="mt-8 text-center">
-            <p className="text-neutral-400 text-sm">
+            <p className="text-studio-muted text-sm">
               Need help? Contact{" "}
-              <a href="mailto:support@theskitbit.com" className="text-[#C6FF3A] hover:underline">
+              <a href="mailto:support@theskitbit.com" className="text-studio-link hover:underline">
                 support@theskitbit.com
               </a>
             </p>

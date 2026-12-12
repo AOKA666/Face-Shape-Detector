@@ -24,7 +24,7 @@ export default function Page() {
         </div>
 
         <h1 className="mx-auto mt-6 max-w-4xl text-balance text-center text-4xl font-semibold leading-tight md:text-6xl">
-          <span className="italic font-normal">Learn</span> <span className="font-extrabold">the correct</span>{" "}
+          <span className="italic font-normal">Learn</span> <span className="font-semibold">the correct</span>{" "}
           <span className="italic font-normal">way to</span> use your iPhone camera
         </h1>
 

@@ -73,7 +73,7 @@ export default function MenPage() {
 
   return (
     <>
-      <main className="min-h-[100dvh] text-white">
+      <main className="min-h-[100dvh] text-studio-ink">
         <SiteHeader />
         <HeroMen />
         <CommonMaleFaceShapes />
@@ -95,7 +95,7 @@ export default function MenPage() {
         </section>
         <InternalLinksMen />
         <FAQMen />
-        <AppverseFooter />
+        <AppverseFooter hasDetector />
       </main>
 
       {/* JSON-LD structured data */}

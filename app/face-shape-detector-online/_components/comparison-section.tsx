@@ -54,27 +54,27 @@ export function ComparisonSection() {
   )
 
   return (
-    <section className="relative isolate overflow-hidden py-20 bg-neutral-900">
+    <section className="relative isolate overflow-hidden py-20 bg-studio-wash">
       <div className="mx-auto max-w-4xl px-4">
         <div className="text-center mb-12">
-          <h2 className="text-3xl font-bold text-white sm:text-4xl">Online vs App Face Shape Detectors</h2>
-          <p className="mt-4 text-lg text-white/60">
+          <h2 className="text-3xl font-bold text-studio-ink sm:text-4xl">Online vs App Face Shape Detectors</h2>
+          <p className="mt-4 text-lg text-studio-muted">
             Compare and see why our online solution is the smarter choice
           </p>
         </div>
         <div className="grid gap-8 md:grid-cols-2">
           {/* Online Column */}
-          <div className="rounded-2xl border-2 border-lime-400/30 bg-gradient-to-br from-lime-400/5 to-neutral-900/50 p-8">
+          <div className="rounded-2xl border-2 border-studio-rule bg-studio-mist from-lime-400/5 to-neutral-900/50 p-8">
             <div className="mb-6 flex items-center gap-3">
-              <div className="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-lime-400/20">
-                <Globe className="h-6 w-6 text-lime-300" />
+              <div className="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-studio-mint">
+                <Globe className="h-6 w-6 text-studio-link" />
               </div>
-              <h3 className="text-2xl font-bold text-white">Online Detector</h3>
+              <h3 className="text-2xl font-bold text-studio-ink">Online Detector</h3>
             </div>
             <ul className="space-y-3">
               {onlineFeatures.map((feature, index) => (
-                <li key={index} className="flex items-center gap-3 text-white/80">
-                  <CheckCircle className="h-5 w-5 text-lime-400" />
+                <li key={index} className="flex items-center gap-3 text-studio-muted">
+                  <CheckCircle className="h-5 w-5 text-studio-link" />
                   {feature}
                 </li>
               ))}
@@ -82,17 +82,17 @@ export function ComparisonSection() {
           </div>
 
           {/* App Column */}
-          <div className="rounded-2xl border border-white/10 bg-neutral-900/50 p-8">
+          <div className="rounded-2xl border border-studio-rule bg-studio-wash p-8">
             <div className="mb-6 flex items-center gap-3">
-              <div className="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-white/10">
-                <Download className="h-6 w-6 text-white/60" />
+              <div className="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-studio-wash">
+                <Download className="h-6 w-6 text-studio-muted" />
               </div>
-              <h3 className="text-2xl font-bold text-white">Traditional App</h3>
+              <h3 className="text-2xl font-bold text-studio-ink">Traditional App</h3>
             </div>
             <ul className="space-y-3">
               {appFeatures.map((feature, index) => (
-                <li key={index} className="flex items-center gap-3 text-white/60">
-                  <X className="h-5 w-5 text-white/40" />
+                <li key={index} className="flex items-center gap-3 text-studio-muted">
+                  <X className="h-5 w-5 text-studio-muted" />
                   {feature}
                 </li>
               ))}

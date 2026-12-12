@@ -1,5 +1,7 @@
 import type React from "react"
 import "./globals.css"
+import "./studio.css"
+import "./interior.css"
 import type { Metadata } from "next"
 import { Inter } from "next/font/google"
 import Script from "next/script"
@@ -131,11 +133,6 @@ export default function RootLayout({
           }}
         />
         <Suspense fallback={null}>
-          <div className="fixed inset-0 z-0 bg-black overflow-hidden">
-            <div className="absolute inset-0 opacity-70 blur-3xl">
-              <div className="absolute inset-0 bg-[radial-gradient(circle_at_20%_20%,#4c1d95_0,#0b0b0f_35%),radial-gradient(circle_at_80%_0%,#312e81_0,#0b0b0f_30%),radial-gradient(circle_at_50%_80%,#0f172a_0,#0b0b0f_28%)]" />
-            </div>
-          </div>
           <div className="relative z-10">{children}</div>
           <ScrollProgressIndicator />
           <BackToTopControl />

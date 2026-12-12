@@ -83,40 +83,40 @@ const sections: { title: string; body: string[] }[] = [
 
 export default function AboutPage() {
   return (
-    <div className="min-h-screen bg-gradient-to-b from-neutral-950 via-black to-neutral-950 text-white">
+    <div className="min-h-screen bg-studio-mist from-neutral-950 via-black to-neutral-950 text-studio-ink">
       <SiteHeader />
       <main className="mx-auto max-w-4xl px-4 py-12">
         <header className="mb-12 text-center">
-          <p className="text-sm font-semibold uppercase tracking-[0.3em] text-lime-300">About Us</p>
+          <p className="text-sm font-semibold uppercase tracking-[0.3em] text-studio-link">About Us</p>
           <h1 className="mt-4 text-4xl font-bold leading-tight md:text-5xl">
             Tools first. Honest. Privacy-friendly.
           </h1>
-          <p className="mt-4 text-lg text-white/70">
+          <p className="mt-4 text-lg text-studio-muted">
             A lightweight face shape detector built for real people—no marketing fluff, just useful answers.
           </p>
         </header>
 
-        <div className="space-y-10 rounded-3xl border border-white/10 bg-neutral-900/70 p-8 backdrop-blur">
+        <div className="space-y-10 rounded-xl border border-studio-rule bg-studio-wash p-8 backdrop-blur">
           {sections.map((section) => (
             <section key={section.title} className="space-y-3">
-              <h2 className="text-2xl font-semibold text-white">{section.title}</h2>
+              <h2 className="text-2xl font-semibold text-studio-ink">{section.title}</h2>
               {section.body.map((paragraph, idx) => (
-                <p key={idx} className="text-base leading-relaxed text-white/75 whitespace-pre-line">
+                <p key={idx} className="text-base leading-relaxed text-studio-muted whitespace-pre-line">
                   {paragraph}
                 </p>
               ))}
-              <div className="h-px bg-white/10" />
+              <div className="h-px bg-studio-wash" />
             </section>
           ))}
 
           <section className="space-y-3">
-            <h2 className="text-2xl font-semibold text-white">Our Philosophy</h2>
-            <blockquote className="rounded-2xl border border-white/10 bg-white/5 p-5 text-lg font-medium text-white/90">
+            <h2 className="text-2xl font-semibold text-studio-ink">Our Philosophy</h2>
+            <blockquote className="rounded-2xl border border-studio-rule bg-studio-wash p-5 text-lg font-medium text-studio-muted">
               <p>Build small.</p>
               <p>Be honest.</p>
               <p>Respect users.</p>
             </blockquote>
-            <p className="text-base text-white/70">That’s it.</p>
+            <p className="text-base text-studio-muted">That’s it.</p>
           </section>
         </div>
       </main>

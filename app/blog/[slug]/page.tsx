@@ -1,3 +1,4 @@
+import { DetectButton } from "@/components/detect-button"
 import Link from "next/link"
 import type { ReactNode } from "react"
 import type { Metadata } from "next"
@@ -428,6 +429,9 @@ function renderInline(text: string) {
         const match = part.match(/^\[([^\]]+)\]\(([^)]+)\)$/)
         if (match) {
           const [, label, href] = match
+          if (href === "/#hero" || href.startsWith("/face-shape-detector-")) {
+            return <DetectButton key={index} className="inline-detect">{label}</DetectButton>
+          }
           const isExternal = href.startsWith("http://") || href.startsWith("https://")
           if (isExternal) {
             return (
@@ -436,7 +440,7 @@ function renderInline(text: string) {
                 href={href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-lime-300 underline decoration-lime-300/50 underline-offset-4 hover:text-lime-200"
+                className="text-studio-link underline decoration-lime-300/50 underline-offset-4 hover:text-studio-link"
               >
                 {label}
               </a>
@@ -447,7 +451,7 @@ function renderInline(text: string) {
             <Link
               key={`${part}-${index}`}
               href={href}
-              className="text-lime-300 underline decoration-lime-300/50 underline-offset-4 hover:text-lime-200"
+              className="text-studio-link underline decoration-lime-300/50 underline-offset-4 hover:text-studio-link"
             >
               {label}
             </Link>
@@ -479,7 +483,7 @@ function renderMarkdown(content: string, tocItems: TocItem[]): ReactNode[] {
     const text = paragraphBuffer.join(" ").trim()
     if (text) {
       blocks.push(
-        <p key={`p-${blocks.length}`} className="my-5 text-[17px] leading-8 text-neutral-300">
+        <p key={`p-${blocks.length}`} className="my-5 text-[17px] leading-8 text-studio-muted">
           {renderInline(text)}
         </p>,
       )
@@ -490,7 +494,7 @@ function renderMarkdown(content: string, tocItems: TocItem[]): ReactNode[] {
   const flushUnorderedList = () => {
     if (!unorderedListBuffer.length) return
     blocks.push(
-      <ul key={`ul-${blocks.length}`} className="my-6 list-disc pl-6 text-neutral-200 marker:text-lime-300">
+      <ul key={`ul-${blocks.length}`} className="my-6 list-disc pl-6 text-studio-muted marker:text-studio-link">
         {unorderedListBuffer.map((item, index) => (
           <li key={`uli-${index}`} className="my-1 leading-7">{renderInline(item)}</li>
         ))}
@@ -502,7 +506,7 @@ function renderMarkdown(content: string, tocItems: TocItem[]): ReactNode[] {
   const flushOrderedList = () => {
     if (!orderedListBuffer.length) return
     blocks.push(
-      <ol key={`ol-${blocks.length}`} className="my-6 list-decimal pl-6 text-neutral-200 marker:text-lime-300">
+      <ol key={`ol-${blocks.length}`} className="my-6 list-decimal pl-6 text-studio-muted marker:text-studio-link">
         {orderedListBuffer.map((item, index) => (
           <li key={`oli-${index}`} className="my-1 leading-7">{renderInline(item)}</li>
         ))}
@@ -532,7 +536,7 @@ function renderMarkdown(content: string, tocItems: TocItem[]): ReactNode[] {
       blocks.push(
         <blockquote
           key={`blockquote-${blocks.length}`}
-          className="my-6 border-l-4 border-lime-300/60 bg-lime-300/10 px-4 py-3 text-lime-50"
+          className="my-6 border-l-4 border-studio-rule bg-studio-mint px-4 py-3 text-studio-link"
         >
           {renderInline(merged)}
         </blockquote>,
@@ -570,7 +574,7 @@ function renderMarkdown(content: string, tocItems: TocItem[]): ReactNode[] {
         <h3
           id={tocItem?.level === 3 ? tocItem.id : undefined}
           key={`h3-${blocks.length}`}
-          className="mt-8 mb-3 text-xl font-semibold text-lime-100"
+          className="mt-8 mb-3 text-xl font-semibold text-studio-link"
         >
           {renderInline(line.slice(4).trim())}
         </h3>,
@@ -591,7 +595,7 @@ function renderMarkdown(content: string, tocItems: TocItem[]): ReactNode[] {
           <h3
             id={tocItem?.level === 3 ? tocItem.id : undefined}
             key={`h2as3-${blocks.length}`}
-            className="mt-8 mb-3 text-xl font-semibold text-lime-100"
+            className="mt-8 mb-3 text-xl font-semibold text-studio-link"
           >
             {renderInline(headingText)}
           </h3>,
@@ -601,7 +605,7 @@ function renderMarkdown(content: string, tocItems: TocItem[]): ReactNode[] {
           <h2
             id={tocItem?.level === 2 ? tocItem.id : undefined}
             key={`h2-${blocks.length}`}
-            className="mt-12 mb-4 border-t border-lime-300/30 pt-8 text-3xl font-semibold text-lime-200"
+            className="mt-12 mb-4 border-t border-studio-rule pt-8 text-3xl font-semibold text-studio-link"
           >
             {renderInline(headingText)}
           </h2>,
@@ -695,29 +699,29 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
 
   return (
     <>
-      <main className="min-h-[100dvh] text-white">
+      <main className="min-h-[100dvh] text-studio-ink">
         <SiteHeader />
 
         <article className="mx-auto max-w-5xl px-4 py-8 sm:py-12">
-          <nav aria-label="Breadcrumb" className="text-sm text-neutral-400">
+          <nav aria-label="Breadcrumb" className="text-sm text-studio-muted">
             <ol className="flex flex-wrap items-center gap-2">
               <li>
-                <Link href="/" className="transition hover:text-lime-300">Home</Link>
+                <Link href="/" className="transition hover:text-studio-link">Home</Link>
               </li>
               <li aria-hidden="true">/</li>
               <li>
-                <Link href="/blog" className="transition hover:text-lime-300">Guides</Link>
+                <Link href="/blog" className="transition hover:text-studio-link">Guides</Link>
               </li>
               <li aria-hidden="true">/</li>
-              <li className="text-neutral-200">{post.title}</li>
+              <li className="text-studio-muted">{post.title}</li>
             </ol>
           </nav>
 
-          <header className="mt-4 rounded-2xl border border-white/10 bg-white/5 p-5 sm:p-7">
-            <p className="text-xs uppercase tracking-wider text-lime-300">{post.category}</p>
+          <header className="mt-4 rounded-2xl border border-studio-rule bg-studio-wash p-5 sm:p-7">
+            <p className="text-xs uppercase tracking-wider text-studio-link">{post.category}</p>
             <h1 className="mt-2 text-3xl font-bold leading-tight sm:text-4xl">{post.title}</h1>
-            <p className="mt-4 text-base leading-7 text-neutral-300">{post.description}</p>
-            <div className="mt-5 flex flex-wrap gap-4 text-xs font-medium uppercase tracking-wider text-neutral-400">
+            <p className="mt-4 text-base leading-7 text-studio-muted">{post.description}</p>
+            <div className="mt-5 flex flex-wrap gap-4 text-xs font-medium uppercase tracking-wider text-studio-muted">
               <span>Published: {post.publishedAt}</span>
               <span>Updated: {post.publishedAt}</span>
               <span>Reading time: {post.readingTime} min</span>
@@ -726,8 +730,8 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
 
           <div className="mt-8 grid gap-8 lg:grid-cols-[minmax(0,1fr)_250px]">
             <div className="min-w-0">
-              <section className="rounded-2xl border border-white/10 bg-white/5 p-5 sm:p-7">
-                <div className="prose prose-invert prose-neutral max-w-none prose-headings:scroll-mt-24 prose-headings:font-semibold prose-a:text-lime-300 prose-a:no-underline hover:prose-a:text-lime-200 prose-strong:text-white">
+              <section className="rounded-2xl border border-studio-rule bg-studio-wash p-5 sm:p-7">
+                <div className="prose prose-invert prose-neutral max-w-none prose-headings:scroll-mt-24 prose-headings:font-semibold prose-a:text-studio-link prose-a:no-underline hover:prose-a:text-studio-link prose-strong:text-studio-ink">
                   {renderMarkdown(post.content, tocItems)}
                 </div>
               </section>
@@ -739,15 +743,15 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
                 href={ctaConfig.href}
               />
 
-              <section className="mt-10 rounded-2xl border border-white/10 bg-white/5 p-5 sm:p-7">
-                <h2 className="text-2xl font-semibold text-white">FAQ</h2>
+              <section className="mt-10 rounded-2xl border border-studio-rule bg-studio-wash p-5 sm:p-7">
+                <h2 className="text-2xl font-semibold text-studio-ink">FAQ</h2>
                 <Accordion type="single" collapsible className="mt-4 space-y-2">
                   {faqItems.map((item, index) => (
-                    <AccordionItem key={item.question} value={`faq-${index}`} className="rounded-xl border border-white/10 px-4">
-                      <AccordionTrigger className="text-left text-base text-white hover:text-lime-300 hover:no-underline">
+                    <AccordionItem key={item.question} value={`faq-${index}`} className="rounded-xl border border-studio-rule px-4">
+                      <AccordionTrigger className="text-left text-base text-studio-ink hover:text-studio-link hover:no-underline">
                         {item.question}
                       </AccordionTrigger>
-                      <AccordionContent className="text-sm leading-7 text-neutral-300">
+                      <AccordionContent className="text-sm leading-7 text-studio-muted">
                         {renderInline(item.answer)}
                       </AccordionContent>
                     </AccordionItem>
@@ -756,18 +760,18 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
               </section>
 
               {relatedPosts.length > 0 && (
-                <section className="mt-10 rounded-2xl border border-white/10 bg-white/5 p-5 sm:p-7">
-                  <h2 className="text-2xl font-semibold text-white">Related Posts</h2>
+                <section className="mt-10 rounded-2xl border border-studio-rule bg-studio-wash p-5 sm:p-7">
+                  <h2 className="text-2xl font-semibold text-studio-ink">Related Posts</h2>
                   <div className="mt-5 grid gap-4 sm:grid-cols-2">
                     {relatedPosts.map((relatedPost) => (
                       <Link
                         key={relatedPost.slug}
                         href={`/blog/${relatedPost.slug}`}
-                        className="rounded-xl border border-white/10 bg-black/20 p-4 transition hover:border-lime-300/50 hover:bg-black/30"
+                        className="rounded-xl border border-studio-rule bg-studio-wash p-4 transition hover:border-studio-rule hover:bg-studio-wash"
                       >
-                        <p className="text-xs uppercase tracking-wider text-lime-300">{relatedPost.category}</p>
-                        <p className="mt-2 text-base font-semibold text-white">{relatedPost.title}</p>
-                        <p className="mt-2 text-sm leading-6 text-neutral-300">{relatedPost.description}</p>
+                        <p className="text-xs uppercase tracking-wider text-studio-link">{relatedPost.category}</p>
+                        <p className="mt-2 text-base font-semibold text-studio-ink">{relatedPost.title}</p>
+                        <p className="mt-2 text-sm leading-6 text-studio-muted">{relatedPost.description}</p>
                       </Link>
                     ))}
                   </div>
@@ -775,20 +779,20 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
               )}
             </div>
 
-            <aside className="h-fit rounded-2xl border border-white/10 bg-white/5 p-5">
-              <h2 className="text-sm font-semibold uppercase tracking-wider text-lime-300">Table of Contents</h2>
+            <aside className="h-fit rounded-2xl border border-studio-rule bg-studio-wash p-5">
+              <h2 className="text-sm font-semibold uppercase tracking-wider text-studio-link">Table of Contents</h2>
               {tocItems.length > 0 ? (
                 <ul className="mt-3 space-y-2">
                   {tocItems.map((item) => (
                     <li key={item.id} className={item.level === 3 ? "ml-4" : ""}>
-                      <Link href={`#${item.id}`} className="text-sm leading-6 text-neutral-200 transition hover:text-lime-300">
+                      <Link href={`#${item.id}`} className="text-sm leading-6 text-studio-muted transition hover:text-studio-link">
                         {item.title}
                       </Link>
                     </li>
                   ))}
                 </ul>
               ) : (
-                <p className="mt-3 text-sm text-neutral-400">This article has no indexed subheadings.</p>
+                <p className="mt-3 text-sm text-studio-muted">This article has no indexed subheadings.</p>
               )}
             </aside>
           </div>

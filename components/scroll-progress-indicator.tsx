@@ -237,11 +237,11 @@ export function ScrollProgressIndicator() {
     <div className="fixed inset-y-0 right-0 z-[9999] w-5 py-4 flex justify-center">
       <div
         ref={trackRef}
-        className="pointer-events-none relative h-full w-[4px] rounded-full bg-white/30"
+        className="pointer-events-none relative h-full w-[4px] rounded-full bg-studio-wash"
       />
       <div
         onPointerDown={handleThumbPointerDown}
-        className="absolute right-[6px] w-[8px] cursor-ns-resize rounded-full bg-lime-400 shadow-[0_0_12px_rgba(163,230,53,0.7)] transition-opacity duration-75"
+        className="absolute right-[6px] w-[8px] cursor-ns-resize rounded-full bg-studio-forest shadow-[0_0_12px_rgba(163,230,53,0.7)] transition-opacity duration-75"
         style={{
           top: "16px",
           height: `${thumbHeight}px`,

@@ -73,7 +73,7 @@ export default function OnlinePage() {
 
   return (
     <>
-      <main className="min-h-[100dvh] text-white">
+      <main className="min-h-[100dvh] text-studio-ink">
         <SiteHeader />
         <HeroOnline />
         <WhyOnlineMatters />
@@ -82,20 +82,14 @@ export default function OnlinePage() {
         <section className="mx-auto max-w-6xl px-4">
           <FaceDetectorCTA
             title="Prepare a Photo for Free Face Shape Analysis"
-            description="See how to prepare a selfie, interpret six shape scores, and understand local processing and its limits before opening the free detector."
+            description="See how to prepare a selfie, interpret six shape scores, and understand local processing and its limits when checking your results."
             ctaText="Read the Photo Analysis Guide"
             href="/face-shape-detector-from-photo"
-          />
-          <FaceDetectorCTA
-            title="Looking for men's haircut recommendations?"
-            description="If your goal is choosing better men's haircuts, beard styles, and glasses, go to the male-first detector page and styling hubs next."
-            ctaText="Open Face Shape Detector for Men"
-            href="/face-shape-detector-for-men"
           />
         </section>
         <InternalLinks />
         <FAQOnline />
-        <AppverseFooter />
+        <AppverseFooter hasDetector />
       </main>
 
       {/* JSON-LD structured data */}

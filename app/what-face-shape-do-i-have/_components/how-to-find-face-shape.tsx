@@ -9,7 +9,7 @@ export function HowToFindFaceShape() {
 
   const methods = [
     {
-      icon: <Ruler className="h-6 w-6 text-lime-300" />,
+      icon: <Ruler className="h-6 w-6 text-studio-link" />,
       title: "Manual Method",
       description:
         "You can determine your face shape by taking measurements and analyzing proportions. Follow these precise measurement steps for consistent results.",
@@ -41,7 +41,7 @@ export function HowToFindFaceShape() {
       ],
     },
     {
-      icon: <Zap className="h-6 w-6 text-lime-300" />,
+      icon: <Zap className="h-6 w-6 text-studio-link" />,
       title: "Using AI Tools",
       description: "Modern AI-powered face shape detectors can instantly analyze your face shape from a photo. Simply upload a clear, front-facing photo and get accurate results based on facial landmarks and proportions. This is the fastest and most convenient method.",
       benefits: [
@@ -55,11 +55,11 @@ export function HowToFindFaceShape() {
 
   return (
     <>
-      <section className="relative isolate overflow-hidden py-20 bg-neutral-950">
+      <section className="relative isolate overflow-hidden py-20 bg-studio-wash">
         <div className="mx-auto max-w-4xl px-4">
           <div className="text-center mb-12">
-            <h2 className="text-3xl font-bold text-white sm:text-4xl">How to Find Your Face Shape</h2>
-            <p className="mt-4 text-lg text-white/60">
+            <h2 className="text-3xl font-bold text-studio-ink sm:text-4xl">How to Find Your Face Shape</h2>
+            <p className="mt-4 text-lg text-studio-muted">
               Two main methods to discover your face shape
             </p>
           </div>
@@ -67,28 +67,28 @@ export function HowToFindFaceShape() {
             {methods.map((method, index) => (
               <div
                 key={index}
-                className="rounded-2xl border border-white/10 bg-neutral-900/50 p-8 backdrop-blur-sm"
+                className="rounded-2xl border border-studio-rule bg-studio-wash p-8 "
               >
                 <div className="mb-4 flex items-center gap-3">
-                  <div className="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-lime-400/20">
+                  <div className="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-studio-mint">
                     {method.icon}
                   </div>
-                  <h3 className="text-2xl font-bold text-white">{method.title}</h3>
+                  <h3 className="text-2xl font-bold text-studio-ink">{method.title}</h3>
                 </div>
-                <p className="mb-6 text-white/60">{method.description}</p>
+                <p className="mb-6 text-studio-muted">{method.description}</p>
                 {method.steps && (
                   <div className="space-y-4">
                     {method.steps.map((item, i) => (
                       <div
                         key={i}
-                        className="flex flex-col md:flex-row md:items-center gap-4 rounded-xl border border-white/5 bg-white/5 px-4 py-4 text-sm text-white/80"
+                        className="flex flex-col md:flex-row md:items-center gap-4 rounded-xl border border-studio-rule bg-studio-wash px-4 py-4 text-sm text-studio-muted"
                       >
                         <div className="flex-1 flex items-start gap-2">
-                          <span className="mt-1 h-2 w-2 rounded-full bg-lime-400 flex-shrink-0" />
+                          <span className="mt-1 h-2 w-2 rounded-full bg-studio-forest flex-shrink-0" />
                           <span>{item.text}</span>
                         </div>
                         <div
-                          className="relative w-full h-48 md:w-72 md:h-48 overflow-hidden rounded-lg bg-white/10 cursor-zoom-in"
+                          className="relative w-full h-48 md:w-72 md:h-48 overflow-hidden rounded-lg bg-studio-wash cursor-zoom-in"
                           title="Click to enlarge"
                           onClick={() => setLightboxImage({ src: item.image.src, alt: item.image.alt })}
                         >
@@ -110,9 +110,9 @@ export function HowToFindFaceShape() {
                     {method.benefits.map((item, i) => (
                       <div
                         key={i}
-                        className="flex items-start gap-3 rounded-xl border border-white/5 bg-white/5 px-4 py-3 text-sm text-white/80"
+                        className="flex items-start gap-3 rounded-xl border border-studio-rule bg-studio-wash px-4 py-3 text-sm text-studio-muted"
                       >
-                        <span className="mt-0.5 h-2 w-2 rounded-full bg-lime-400 flex-shrink-0" />
+                        <span className="mt-0.5 h-2 w-2 rounded-full bg-studio-forest flex-shrink-0" />
                         {item}
                       </div>
                     ))}
@@ -126,13 +126,13 @@ export function HowToFindFaceShape() {
 
       {lightboxImage && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 px-4"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-studio-wash px-4"
           onClick={() => setLightboxImage(null)}
           role="button"
           aria-label="Close enlarged image"
         >
           <div
-            className="relative max-w-4xl w-full aspect-[4/3] bg-black"
+            className="relative max-w-4xl w-full aspect-[4/3] bg-studio-wash"
             onClick={(e) => e.stopPropagation()}
           >
             <Image
@@ -145,7 +145,7 @@ export function HowToFindFaceShape() {
             <button
               type="button"
               onClick={() => setLightboxImage(null)}
-              className="absolute -top-3 -right-3 inline-flex items-center justify-center rounded-full bg-white text-black p-2 shadow-lg"
+              className="absolute -top-3 -right-3 inline-flex items-center justify-center rounded-full bg-white text-black p-2 shadow-none"
               aria-label="Close"
             >
               <X className="h-4 w-4" />

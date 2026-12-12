@@ -1,17 +1,12 @@
 "use client"
 
-import Image from "next/image"
 import { Scissors, Sparkles } from "lucide-react"
 
 export function WhyFaceShapeMattersWomen() {
   const reasons = [
     {
-      icon: <Scissors className="h-6 w-6 text-lime-300" />,
+      icon: <Scissors className="h-6 w-6 text-studio-link" />,
       title: "Hairstyles",
-      image: {
-        src: "hairstyles (2).png",
-        alt: "Side profile of a woman with layered hair highlighting face framing",
-      },
       description: "The right hairstyle can frame your face beautifully, enhance your best features, and express your personal style.",
       benefits: [
         "Creates visual harmony",
@@ -21,12 +16,8 @@ export function WhyFaceShapeMattersWomen() {
       ],
     },
     {
-      icon: <Sparkles className="h-6 w-6 text-lime-300" />,
+      icon: <Sparkles className="h-6 w-6 text-studio-link" />,
       title: "Makeup & Accessories",
-      image: {
-        src: "makeup-accessories.png",
-        alt: "Makeup palette, brushes, and earrings arranged for feminine styling",
-      },
       description: "Knowing your face shape helps you choose makeup techniques and accessories that highlight your unique features.",
       benefits: [
         "Flattering makeup looks",
@@ -38,11 +29,11 @@ export function WhyFaceShapeMattersWomen() {
   ]
 
   return (
-    <section className="relative isolate overflow-hidden py-20 bg-neutral-950">
+    <section className="relative isolate overflow-hidden py-20 bg-studio-wash">
       <div className="mx-auto max-w-4xl px-4">
         <div className="text-center mb-12">
-          <h2 className="text-3xl font-bold text-white sm:text-4xl">Why Face Shape Matters for Women</h2>
-          <p className="mt-4 text-lg text-white/60">
+          <h2 className="text-3xl font-bold text-studio-ink sm:text-4xl">Why Face Shape Matters for Women</h2>
+          <p className="mt-4 text-lg text-studio-muted">
             Your face shape influences every styling decision - from haircuts to accessories
           </p>
         </div>
@@ -50,29 +41,20 @@ export function WhyFaceShapeMattersWomen() {
           {reasons.map((reason, index) => (
             <div
               key={index}
-              className="rounded-2xl border border-white/10 bg-neutral-900/50 p-8 backdrop-blur-sm"
+              className="rounded-2xl border border-studio-rule bg-studio-wash p-8 "
             >
-              <div className="relative mb-6 aspect-square w-full overflow-hidden rounded-xl bg-white/5">
-                <Image
-                  src={`/images/for-woman/${reason.image.src}`}
-                  alt={reason.image.alt}
-                  fill
-                  className="object-contain"
-                  sizes="(max-width: 768px) 100vw, 50vw"
-                />
-              </div>
               <div className="mb-4 flex items-center gap-3">
-                <div className="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-lime-400/20">
+                <div className="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-studio-mint">
                   {reason.icon}
                 </div>
-                <h3 className="text-2xl font-bold text-white">{reason.title}</h3>
+                <h3 className="text-2xl font-bold text-studio-ink">{reason.title}</h3>
               </div>
-              <p className="mb-6 text-white/60">{reason.description}</p>
+              <p className="mb-6 text-studio-muted">{reason.description}</p>
               <div className="grid gap-3 sm:grid-cols-2">
                 {reason.benefits.map((benefit, i) => (
                   <div
                     key={i}
-                    className="rounded-xl border border-white/5 bg-white/5 px-4 py-3 text-sm text-white/80"
+                    className="rounded-xl border border-studio-rule bg-studio-wash px-4 py-3 text-sm text-studio-muted"
                   >
                     {benefit}
                   </div>

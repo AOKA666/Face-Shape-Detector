@@ -72,8 +72,8 @@ export default function CheckoutPage() {
   return (
     <Suspense
       fallback={
-        <div className="min-h-screen bg-[#0a0a0a] flex items-center justify-center">
-          <div className="w-6 h-6 border-2 border-[#C6FF3A] border-t-transparent rounded-full animate-spin"></div>
+        <div className="min-h-screen bg-studio-paper flex items-center justify-center">
+          <div className="w-6 h-6 border-2 border-studio-link border-t-transparent rounded-full animate-spin"></div>
         </div>
       }
     >
@@ -466,8 +466,8 @@ function CheckoutPageContent() {
   // Show loading state until initialized
   if (!isInitialized || !order.package) {
     return (
-      <div className="min-h-screen bg-[#0a0a0a] flex items-center justify-center">
-        <div className="w-6 h-6 border-2 border-[#C6FF3A] border-t-transparent rounded-full animate-spin"></div>
+      <div className="min-h-screen bg-studio-paper flex items-center justify-center">
+        <div className="w-6 h-6 border-2 border-studio-link border-t-transparent rounded-full animate-spin"></div>
       </div>
     )
   }
@@ -475,16 +475,16 @@ function CheckoutPageContent() {
   const stepContent = getStepContent()
 
   return (
-    <div className="min-h-screen bg-[#0a0a0a] text-white">
+    <div className="min-h-screen bg-studio-paper text-studio-ink">
       {/* Cleaner Inline Header */}
-      <div className="sticky top-0 z-50 liquid-glass-header border-b border-neutral-900">
+      <div className="sticky top-0 z-50 studio-paper-header border-b border-studio-rule">
         <div className="px-4 py-3 sm:px-6 sm:py-4">
           <div className="flex items-center justify-between mb-3 sm:mb-4">
             <Button
               variant="ghost"
               size="sm"
               onClick={handleBack}
-              className="p-2 hover:bg-neutral-800 rounded-full -ml-2 sm:p-2.5"
+              className="p-2 hover:bg-studio-wash rounded-full -ml-2 sm:p-2.5"
             >
               {currentStep === 1 ? (
                 <X className="h-4 w-4 sm:h-5 sm:w-5" />
@@ -494,16 +494,16 @@ function CheckoutPageContent() {
             </Button>
             {/* Inline Plan Name and Price */}
             <div className="flex items-center justify-between flex-1 mx-3 sm:mx-4">
-              <div className="text-base font-semibold text-white sm:text-lg">{order.package.name} Plan</div>
-              <div className="text-base font-bold text-[#C6FF3A] sm:text-lg">{formatPrice(calculateTotal())}</div>
+              <div className="text-base font-semibold text-studio-ink sm:text-lg">{order.package.name} Plan</div>
+              <div className="text-base font-bold text-studio-link sm:text-lg">{formatPrice(calculateTotal())}</div>
             </div>
             <div className="w-8 sm:w-10" /> {/* Spacer for balance */}
           </div>
 
           {/* Refined Progress Bar */}
-          <div className="h-0.5 bg-neutral-800 rounded-full overflow-hidden sm:h-1">
+          <div className="h-0.5 bg-studio-wash rounded-full overflow-hidden sm:h-1">
             <div
-              className="h-full bg-[#C6FF3A] rounded-full transition-all duration-500 ease-out"
+              className="h-full bg-studio-sage rounded-full transition-all duration-500 ease-out"
               style={{ width: `${getProgressPercentage()}%` }}
             />
           </div>
@@ -517,53 +517,53 @@ function CheckoutPageContent() {
             // Summary View
             <div className="space-y-8 sm:space-y-10">
               <div className="text-center space-y-3 sm:space-y-4">
-                <h2 className="text-2xl font-bold text-white sm:text-3xl">{stepContent.title}</h2>
-                <p className="text-neutral-400 text-base leading-relaxed sm:text-lg">{stepContent.subtitle}</p>
+                <h2 className="text-2xl font-bold text-studio-ink sm:text-3xl">{stepContent.title}</h2>
+                <p className="text-studio-muted text-base leading-relaxed sm:text-lg">{stepContent.subtitle}</p>
               </div>
 
-              <Card className="border-neutral-800 liquid-glass rounded-xl sm:rounded-2xl">
+              <Card className="border-studio-rule studio-paper rounded-xl sm:rounded-2xl">
                 <CardContent className="p-5 space-y-4 sm:p-8 sm:space-y-6">
-                  <div className="flex justify-between items-center py-3 border-b border-neutral-800 sm:py-4">
+                  <div className="flex justify-between items-center py-3 border-b border-studio-rule sm:py-4">
                     <div>
-                      <h4 className="font-semibold text-white text-base sm:text-lg">{order.package.name} Plan</h4>
-                      <p className="text-neutral-400 text-sm mt-0.5 sm:mt-1">3D Animation Package</p>
+                      <h4 className="font-semibold text-studio-ink text-base sm:text-lg">{order.package.name} Plan</h4>
+                      <p className="text-studio-muted text-sm mt-0.5 sm:mt-1">3D Animation Package</p>
                     </div>
-                    <span className="font-bold text-white text-base sm:text-lg">{order.package.price}</span>
+                    <span className="font-bold text-studio-ink text-base sm:text-lg">{order.package.price}</span>
                   </div>
 
                   {order.modelingAddOn && (
-                    <div className="flex justify-between items-center py-3 border-b border-neutral-800 sm:py-4">
+                    <div className="flex justify-between items-center py-3 border-b border-studio-rule sm:py-4">
                       <div>
-                        <h4 className="font-semibold text-white text-sm sm:text-base">
+                        <h4 className="font-semibold text-studio-ink text-sm sm:text-base">
                           3D Modeling - {order.modelingAddOn.name}
                         </h4>
-                        <p className="text-neutral-400 text-xs mt-0.5 sm:text-sm sm:mt-1">
+                        <p className="text-studio-muted text-xs mt-0.5 sm:text-sm sm:mt-1">
                           {order.modelingAddOn.complexity}
                         </p>
                       </div>
-                      <span className="font-bold text-white text-sm sm:text-base">
+                      <span className="font-bold text-studio-ink text-sm sm:text-base">
                         +{formatPrice(order.modelingAddOn.price)}
                       </span>
                     </div>
                   )}
 
                   {order.renderPackage && (
-                    <div className="flex justify-between items-center py-3 border-b border-neutral-800 sm:py-4">
+                    <div className="flex justify-between items-center py-3 border-b border-studio-rule sm:py-4">
                       <div>
-                        <h4 className="font-semibold text-white text-sm sm:text-base">{order.renderPackage.name}</h4>
-                        <p className="text-neutral-400 text-xs mt-0.5 sm:text-sm sm:mt-1">
+                        <h4 className="font-semibold text-studio-ink text-sm sm:text-base">{order.renderPackage.name}</h4>
+                        <p className="text-studio-muted text-xs mt-0.5 sm:text-sm sm:mt-1">
                           {order.renderPackage.quantity} renders
                         </p>
                       </div>
-                      <span className="font-bold text-white text-sm sm:text-base">
+                      <span className="font-bold text-studio-ink text-sm sm:text-base">
                         +{formatPrice(order.renderPackage.price)}
                       </span>
                     </div>
                   )}
 
-                  <div className="flex justify-between items-center py-4 bg-[#C6FF3A]/10 rounded-xl px-4 mt-4 sm:py-6 sm:rounded-2xl sm:px-6 sm:mt-6">
-                    <h4 className="text-lg font-bold text-white sm:text-xl">Total</h4>
-                    <span className="text-2xl font-bold text-[#C6FF3A] sm:text-3xl">
+                  <div className="flex justify-between items-center py-4 bg-studio-sage/10 rounded-xl px-4 mt-4 sm:py-6 sm:rounded-2xl sm:px-6 sm:mt-6">
+                    <h4 className="text-lg font-bold text-studio-ink sm:text-xl">Total</h4>
+                    <span className="text-2xl font-bold text-studio-link sm:text-3xl">
                       {formatPrice(calculateTotal())}
                     </span>
                   </div>
@@ -574,8 +574,8 @@ function CheckoutPageContent() {
             // Question View with Better Mobile UX
             <div className="space-y-8 sm:space-y-12">
               <div className="text-center space-y-4 sm:space-y-6">
-                <h2 className="text-2xl font-bold text-white leading-tight sm:text-3xl">{stepContent.title}</h2>
-                <p className="text-neutral-400 text-base leading-relaxed max-w-xs mx-auto sm:text-xl sm:max-w-sm">
+                <h2 className="text-2xl font-bold text-studio-ink leading-tight sm:text-3xl">{stepContent.title}</h2>
+                <p className="text-studio-muted text-base leading-relaxed max-w-xs mx-auto sm:text-xl sm:max-w-sm">
                   {stepContent.subtitle}
                 </p>
               </div>
@@ -586,24 +586,24 @@ function CheckoutPageContent() {
                     key={option.id}
                     onClick={option.action}
                     variant="outline"
-                    className="w-full h-auto p-4 text-left liquid-glass hover:liquid-glass-enhanced transition-all duration-200 group rounded-2xl sm:p-6 bg-transparent"
+                    className="w-full h-auto p-4 text-left studio-paper hover:studio-paper transition-all duration-200 group rounded-2xl sm:p-6 bg-transparent"
                   >
                     <div className="flex items-center gap-4 w-full sm:gap-5">
                       <div className="text-2xl flex-shrink-0 sm:text-3xl">{option.emoji}</div>
                       <div className="flex-1 min-w-0">
                         <div className="flex items-center justify-between">
-                          <div className="font-semibold text-white text-base group-hover:text-[#C6FF3A] transition-colors sm:text-lg">
+                          <div className="font-semibold text-studio-ink text-base group-hover:text-studio-link transition-colors sm:text-lg">
                             {option.title}
                           </div>
                           {option.price && (
-                            <div className="text-[#C6FF3A] font-bold text-sm sm:text-base">{option.price}</div>
+                            <div className="text-studio-link font-bold text-sm sm:text-base">{option.price}</div>
                           )}
                         </div>
                         {option.subtitle && (
-                          <div className="text-neutral-400 text-sm mt-1 sm:text-base">{option.subtitle}</div>
+                          <div className="text-studio-muted text-sm mt-1 sm:text-base">{option.subtitle}</div>
                         )}
                       </div>
-                      <ArrowRight className="h-5 w-5 text-neutral-600 group-hover:text-[#C6FF3A] transition-colors flex-shrink-0 sm:h-6 sm:w-6 sm:ml-3" />
+                      <ArrowRight className="h-5 w-5 text-neutral-600 group-hover:text-studio-link transition-colors flex-shrink-0 sm:h-6 sm:w-6 sm:ml-3" />
                     </div>
                   </Button>
                 ))}
@@ -615,20 +615,20 @@ function CheckoutPageContent() {
 
       {/* Optimized Bottom CTA */}
       {stepContent.isSummary && (
-        <div className="fixed bottom-0 left-0 right-0 liquid-glass-header border-t border-neutral-800 p-4 sm:p-8">
+        <div className="fixed bottom-0 left-0 right-0 studio-paper-header border-t border-studio-rule p-4 sm:p-8">
           <div className="max-w-sm mx-auto sm:max-w-md space-y-3">
             {/* Preview button for testing */}
             <Button
               onClick={previewWhatsAppMessage}
               variant="outline"
-              className="w-full h-10 text-sm border-neutral-700 text-neutral-300 hover:bg-neutral-800 bg-transparent"
+              className="w-full h-10 text-sm border-studio-rule text-studio-muted hover:bg-studio-wash bg-transparent"
             >
               Preview Message
             </Button>
 
             <Button
               onClick={handleConfirmOrder}
-              className="w-full h-12 text-base font-semibold bg-[#C6FF3A] text-black hover:bg-[#C6FF3A]/90 rounded-xl shadow-lg shadow-[#C6FF3A]/20 sm:h-16 sm:text-xl sm:rounded-2xl"
+              className="w-full h-12 text-base font-semibold bg-studio-sage text-black hover:bg-studio-sage/90 rounded-xl shadow-none shadow-studio-link/20 sm:h-16 sm:text-xl sm:rounded-2xl"
             >
               Send Order via WhatsApp
               <ArrowRight className="h-4 w-4 ml-2 sm:h-6 sm:w-6 sm:ml-3" />

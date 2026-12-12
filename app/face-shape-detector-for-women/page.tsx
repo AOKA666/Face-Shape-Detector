@@ -65,7 +65,7 @@ export default function WomenPage() {
 
   return (
     <>
-      <main className="min-h-[100dvh] text-white">
+      <main className="min-h-[100dvh] text-studio-ink">
         <SiteHeader />
         <HeroWomen />
         <CommonFemaleFaceShapes />
@@ -78,16 +78,10 @@ export default function WomenPage() {
             ctaText="Try the Face Shape Detector"
             href="/face-shape-detector-online"
           />
-          <FaceDetectorCTA
-            title="Looking for men's haircut or beard guidance instead?"
-            description="Use the male-first detector and grooming hubs if your goal is men's hairstyles, beard styles, and glasses choices."
-            ctaText="Go to the Face Shape Detector for Men"
-            href="/face-shape-detector-for-men"
-          />
         </section>
         <InternalLinksWomen />
         <FAQWomen />
-        <AppverseFooter />
+        <AppverseFooter hasDetector />
       </main>
 
       {/* JSON-LD structured data */}

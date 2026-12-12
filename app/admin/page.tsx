@@ -531,8 +531,8 @@ export default function AdminDashboard() {
 
   if (isLoading) {
     return (
-      <div className="min-h-screen bg-[#0a0a0a] flex items-center justify-center">
-        <div className="w-6 h-6 border-2 border-[#C6FF3A] border-t-transparent rounded-full animate-spin"></div>
+      <div className="min-h-screen bg-studio-paper flex items-center justify-center">
+        <div className="w-6 h-6 border-2 border-studio-link border-t-transparent rounded-full animate-spin"></div>
       </div>
     )
   }
@@ -556,16 +556,16 @@ export default function AdminDashboard() {
       return (
         <div className="space-y-6">
           {/* Status Banner */}
-          <div className="bg-gradient-to-r from-purple-600 to-blue-600 rounded-2xl p-6 text-white relative overflow-hidden">
-            <div className="absolute inset-0 bg-gradient-to-r from-purple-600/80 to-blue-600/80" />
+          <div className="bg-studio-mist from-purple-600 to-blue-600 rounded-2xl p-6 text-studio-ink relative overflow-hidden">
+            <div className="absolute inset-0 bg-studio-mist from-purple-600/80 to-blue-600/80" />
             <div className="relative flex items-center justify-between">
               <div className="flex items-center gap-4">
-                <div className="w-12 h-12 bg-white/20 rounded-full flex items-center justify-center backdrop-blur-sm">
+                <div className="w-12 h-12 bg-studio-wash rounded-full flex items-center justify-center ">
                   <Sparkles className="h-6 w-6" />
                 </div>
                 <div>
                   <h3 className="text-xl font-semibold">Content Management Active</h3>
-                  <p className="text-purple-100">Your website content is live and ready for updates.</p>
+                  <p className="text-studio-muted">Your website content is live and ready for updates.</p>
                 </div>
               </div>
               <Button onClick={handlePreview} className="bg-white text-purple-600 hover:bg-gray-100 font-semibold px-6">
@@ -576,12 +576,12 @@ export default function AdminDashboard() {
 
           {/* Stats Cards */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <Card className="bg-[#1a1a1a] border-neutral-800">
+            <Card className="bg-studio-paper border-studio-rule">
               <CardContent className="p-6">
                 <div className="space-y-4">
                   <div>
-                    <p className="text-neutral-400 text-sm">Total Content Sections</p>
-                    <p className="text-2xl font-bold text-white">6</p>
+                    <p className="text-studio-muted text-sm">Total Content Sections</p>
+                    <p className="text-2xl font-bold text-studio-ink">6</p>
                   </div>
                   <Button
                     onClick={() => setSelectedPage("content")}
@@ -594,16 +594,16 @@ export default function AdminDashboard() {
               </CardContent>
             </Card>
 
-            <Card className="bg-[#1a1a1a] border-neutral-800">
+            <Card className="bg-studio-paper border-studio-rule">
               <CardContent className="p-6">
                 <div className="space-y-4">
                   <div>
-                    <p className="text-neutral-400 text-sm">Site Performance</p>
-                    <p className="text-2xl font-bold text-white">98.5%</p>
+                    <p className="text-studio-muted text-sm">Site Performance</p>
+                    <p className="text-2xl font-bold text-studio-ink">98.5%</p>
                   </div>
                   <Button
                     onClick={() => setSelectedPage("analytics")}
-                    className="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg"
+                    className="bg-blue-600 hover:bg-blue-700 text-studio-ink px-4 py-2 rounded-lg"
                   >
                     <TrendingUp className="h-4 w-4 mr-2" />
                     View Analytics
@@ -614,17 +614,17 @@ export default function AdminDashboard() {
           </div>
 
           {/* Recent Activity */}
-          <Card className="bg-[#1a1a1a] border-neutral-800">
+          <Card className="bg-studio-paper border-studio-rule">
             <CardHeader className="flex flex-row items-center justify-between">
               <div>
-                <CardTitle className="text-white">Recent Updates</CardTitle>
-                <p className="text-neutral-400 text-sm">Content changes from the last 24 hours</p>
+                <CardTitle className="text-studio-ink">Recent Updates</CardTitle>
+                <p className="text-studio-muted text-sm">Content changes from the last 24 hours</p>
               </div>
               <div className="flex gap-2">
                 <Button
                   variant="ghost"
                   size="sm"
-                  className="text-neutral-400"
+                  className="text-studio-muted"
                   onClick={() => navigateActivity("prev")}
                   disabled={activityPage === 0}
                 >
@@ -633,7 +633,7 @@ export default function AdminDashboard() {
                 <Button
                   variant="ghost"
                   size="sm"
-                  className="text-neutral-400"
+                  className="text-studio-muted"
                   onClick={() => navigateActivity("next")}
                   disabled={(activityPage + 1) * 4 >= activityItems.length}
                 >
@@ -643,14 +643,14 @@ export default function AdminDashboard() {
             </CardHeader>
             <CardContent className="space-y-4">
               {currentActivityItems.map((item) => (
-                <div key={item.id} className="flex items-center justify-between p-3 rounded-lg bg-[#0f0f0f]">
+                <div key={item.id} className="flex items-center justify-between p-3 rounded-lg bg-studio-paper">
                   <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 bg-neutral-800 rounded-lg flex items-center justify-center">
+                    <div className="w-10 h-10 bg-studio-wash rounded-lg flex items-center justify-center">
                       <span className="text-lg">{item.icon}</span>
                     </div>
                     <div>
-                      <p className="text-white font-medium">{item.name}</p>
-                      <p className="text-neutral-400 text-sm">
+                      <p className="text-studio-ink font-medium">{item.name}</p>
+                      <p className="text-studio-muted text-sm">
                         {item.status} • {item.time}
                       </p>
                     </div>
@@ -672,8 +672,8 @@ export default function AdminDashboard() {
         <div className="space-y-6">
           <div className="flex items-center justify-between">
             <div>
-              <h2 className="text-2xl font-bold text-white">Content Management</h2>
-              <p className="text-neutral-400">Edit your website content and sections</p>
+              <h2 className="text-2xl font-bold text-studio-ink">Content Management</h2>
+              <p className="text-studio-muted">Edit your website content and sections</p>
             </div>
             <div className="flex gap-3">
               {hasChanges && (
@@ -682,7 +682,7 @@ export default function AdminDashboard() {
               <Button
                 onClick={handlePreview}
                 variant="outline"
-                className="border-neutral-700 text-neutral-300 hover:bg-neutral-800 bg-transparent"
+                className="border-studio-rule text-studio-muted hover:bg-studio-wash bg-transparent"
               >
                 <Eye className="h-4 w-4 mr-2" />
                 Preview
@@ -690,7 +690,7 @@ export default function AdminDashboard() {
               <Button
                 onClick={handleSave}
                 disabled={!hasChanges || isSaving}
-                className="bg-[#C6FF3A] text-black hover:bg-[#C6FF3A]/90"
+                className="bg-studio-sage text-black hover:bg-studio-sage/90"
               >
                 <Save className="h-4 w-4 mr-2" />
                 {isSaving ? "Saving..." : "Save Changes"}
@@ -712,67 +712,67 @@ export default function AdminDashboard() {
           )}
 
           <Tabs defaultValue="hero" className="w-full">
-            <TabsList className="grid w-full grid-cols-3 bg-neutral-900/50 border border-neutral-800">
+            <TabsList className="grid w-full grid-cols-3 bg-studio-wash border border-studio-rule">
               <TabsTrigger
                 value="hero"
-                className="data-[state=active]:bg-[#C6FF3A]/20 data-[state=active]:text-[#C6FF3A]"
+                className="data-[state=active]:bg-studio-sage/20 data-[state=active]:text-studio-link"
               >
                 Hero
               </TabsTrigger>
               <TabsTrigger
                 value="features"
-                className="data-[state=active]:bg-[#C6FF3A]/20 data-[state=active]:text-[#C6FF3A]"
+                className="data-[state=active]:bg-studio-sage/20 data-[state=active]:text-studio-link"
               >
                 Features
               </TabsTrigger>
               <TabsTrigger
                 value="footer"
-                className="data-[state=active]:bg-[#C6FF3A]/20 data-[state=active]:text-[#C6FF3A]"
+                className="data-[state=active]:bg-studio-sage/20 data-[state=active]:text-studio-link"
               >
                 Footer
               </TabsTrigger>
             </TabsList>
 
             <TabsContent value="hero" className="space-y-6">
-              <Card className="bg-[#1a1a1a] border-neutral-800">
+              <Card className="bg-studio-paper border-studio-rule">
                 <CardHeader>
                   <div className="flex items-center gap-2">
                     <div className="w-8 h-8 bg-blue-500/20 rounded-lg flex items-center justify-center">
                       <Sparkles className="h-4 w-4 text-blue-400" />
                     </div>
                     <div>
-                      <CardTitle className="text-white">Hero Section</CardTitle>
-                      <p className="text-neutral-400 text-sm">The main banner that visitors see first</p>
+                      <CardTitle className="text-studio-ink">Hero Section</CardTitle>
+                      <p className="text-studio-muted text-sm">The main banner that visitors see first</p>
                     </div>
                   </div>
                 </CardHeader>
                 <CardContent className="space-y-4">
                   <div className="space-y-2">
-                    <Label className="text-neutral-200">Main Title</Label>
+                    <Label className="text-studio-muted">Main Title</Label>
                     <Textarea
                       value={content.hero.title}
                       onChange={(e) => handleContentChange("hero", "title", e.target.value)}
-                      className="min-h-[80px] bg-[#0f0f0f] border-neutral-700 text-white"
+                      className="min-h-[80px] bg-studio-paper border-studio-rule text-studio-ink"
                       placeholder="Enter your main headline..."
                     />
                   </div>
 
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div className="space-y-2">
-                      <Label className="text-neutral-200">Subtitle</Label>
+                      <Label className="text-studio-muted">Subtitle</Label>
                       <Input
                         value={content.hero.subtitle}
                         onChange={(e) => handleContentChange("hero", "subtitle", e.target.value)}
-                        className="bg-[#0f0f0f] border-neutral-700 text-white"
+                        className="bg-studio-paper border-studio-rule text-studio-ink"
                         placeholder="Enter subtitle..."
                       />
                     </div>
                     <div className="space-y-2">
-                      <Label className="text-neutral-200">Button Text</Label>
+                      <Label className="text-studio-muted">Button Text</Label>
                       <Input
                         value={content.hero.buttonText}
                         onChange={(e) => handleContentChange("hero", "buttonText", e.target.value)}
-                        className="bg-[#0f0f0f] border-neutral-700 text-white"
+                        className="bg-studio-paper border-studio-rule text-studio-ink"
                         placeholder="Enter button text..."
                       />
                     </div>
@@ -782,25 +782,25 @@ export default function AdminDashboard() {
             </TabsContent>
 
             <TabsContent value="features" className="space-y-6">
-              <Card className="bg-[#1a1a1a] border-neutral-800">
+              <Card className="bg-studio-paper border-studio-rule">
                 <CardHeader>
-                  <CardTitle className="text-white">Features Section</CardTitle>
+                  <CardTitle className="text-studio-ink">Features Section</CardTitle>
                 </CardHeader>
                 <CardContent className="space-y-4">
                   <div className="space-y-2">
-                    <Label className="text-neutral-200">Section Title</Label>
+                    <Label className="text-studio-muted">Section Title</Label>
                     <Input
                       value={content.features.title}
                       onChange={(e) => handleContentChange("features", "title", e.target.value)}
-                      className="bg-[#0f0f0f] border-neutral-700 text-white"
+                      className="bg-studio-paper border-studio-rule text-studio-ink"
                     />
                   </div>
                   <div className="space-y-2">
-                    <Label className="text-neutral-200">Section Subtitle</Label>
+                    <Label className="text-studio-muted">Section Subtitle</Label>
                     <Input
                       value={content.features.subtitle}
                       onChange={(e) => handleContentChange("features", "subtitle", e.target.value)}
-                      className="bg-[#0f0f0f] border-neutral-700 text-white"
+                      className="bg-studio-paper border-studio-rule text-studio-ink"
                     />
                   </div>
                 </CardContent>
@@ -808,25 +808,25 @@ export default function AdminDashboard() {
             </TabsContent>
 
             <TabsContent value="footer" className="space-y-6">
-              <Card className="bg-[#1a1a1a] border-neutral-800">
+              <Card className="bg-studio-paper border-studio-rule">
                 <CardHeader>
-                  <CardTitle className="text-white">Footer Section</CardTitle>
+                  <CardTitle className="text-studio-ink">Footer Section</CardTitle>
                 </CardHeader>
                 <CardContent className="space-y-4">
                   <div className="space-y-2">
-                    <Label className="text-neutral-200">Tagline</Label>
+                    <Label className="text-studio-muted">Tagline</Label>
                     <Textarea
                       value={content.footer.tagline}
                       onChange={(e) => handleContentChange("footer", "tagline", e.target.value)}
-                      className="min-h-[60px] bg-[#0f0f0f] border-neutral-700 text-white"
+                      className="min-h-[60px] bg-studio-paper border-studio-rule text-studio-ink"
                     />
                   </div>
                   <div className="space-y-2">
-                    <Label className="text-neutral-200">Copyright Text</Label>
+                    <Label className="text-studio-muted">Copyright Text</Label>
                     <Input
                       value={content.footer.copyright}
                       onChange={(e) => handleContentChange("footer", "copyright", e.target.value)}
-                      className="bg-[#0f0f0f] border-neutral-700 text-white"
+                      className="bg-studio-paper border-studio-rule text-studio-ink"
                     />
                   </div>
                 </CardContent>
@@ -842,8 +842,8 @@ export default function AdminDashboard() {
         <div className="space-y-6">
           <div className="flex items-center justify-between">
             <div>
-              <h2 className="text-2xl font-bold text-white">Pricing Management</h2>
-              <p className="text-neutral-400">Update pricing tiers and video examples</p>
+              <h2 className="text-2xl font-bold text-studio-ink">Pricing Management</h2>
+              <p className="text-studio-muted">Update pricing tiers and video examples</p>
             </div>
             <div className="flex gap-3">
               {hasChanges && (
@@ -852,7 +852,7 @@ export default function AdminDashboard() {
               <Button
                 onClick={handleSave}
                 disabled={!hasChanges || isSaving}
-                className="bg-[#C6FF3A] text-black hover:bg-[#C6FF3A]/90"
+                className="bg-studio-sage text-black hover:bg-studio-sage/90"
               >
                 <Save className="h-4 w-4 mr-2" />
                 {isSaving ? "Saving..." : "Save Changes"}
@@ -878,22 +878,22 @@ export default function AdminDashboard() {
             className="w-full"
             onValueChange={(value) => setCurrentPricingTier(value as "startup" | "pro" | "premium")}
           >
-            <TabsList className="grid w-full grid-cols-3 bg-neutral-900/50 border border-neutral-800">
+            <TabsList className="grid w-full grid-cols-3 bg-studio-wash border border-studio-rule">
               <TabsTrigger
                 value="startup"
-                className="data-[state=active]:bg-[#C6FF3A]/20 data-[state=active]:text-[#C6FF3A]"
+                className="data-[state=active]:bg-studio-sage/20 data-[state=active]:text-studio-link"
               >
                 Startup
               </TabsTrigger>
               <TabsTrigger
                 value="pro"
-                className="data-[state=active]:bg-[#C6FF3A]/20 data-[state=active]:text-[#C6FF3A]"
+                className="data-[state=active]:bg-studio-sage/20 data-[state=active]:text-studio-link"
               >
                 Pro
               </TabsTrigger>
               <TabsTrigger
                 value="premium"
-                className="data-[state=active]:bg-[#C6FF3A]/20 data-[state=active]:text-[#C6FF3A]"
+                className="data-[state=active]:bg-studio-sage/20 data-[state=active]:text-studio-link"
               >
                 Premium
               </TabsTrigger>
@@ -901,32 +901,32 @@ export default function AdminDashboard() {
 
             {(["startup", "pro", "premium"] as const).map((tier) => (
               <TabsContent key={tier} value={tier} className="space-y-6">
-                <Card className="bg-[#1a1a1a] border-neutral-800">
+                <Card className="bg-studio-paper border-studio-rule">
                   <CardHeader>
-                    <CardTitle className="text-white capitalize">{tier} Plan</CardTitle>
+                    <CardTitle className="text-studio-ink capitalize">{tier} Plan</CardTitle>
                   </CardHeader>
                   <CardContent className="space-y-4">
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                       <div className="space-y-2">
-                        <Label className="text-neutral-200">USD Price</Label>
+                        <Label className="text-studio-muted">USD Price</Label>
                         <Input
                           value={content.pricing[tier].price_usd}
                           onChange={(e) => handlePricingChange(tier, "price_usd", e.target.value)}
-                          className="bg-[#0f0f0f] border-neutral-700 text-white"
+                          className="bg-studio-paper border-studio-rule text-studio-ink"
                         />
                       </div>
                       <div className="space-y-2">
-                        <Label className="text-neutral-200">INR Price</Label>
+                        <Label className="text-studio-muted">INR Price</Label>
                         <Input
                           value={content.pricing[tier].price_inr}
                           onChange={(e) => handlePricingChange(tier, "price_inr", e.target.value)}
-                          className="bg-[#0f0f0f] border-neutral-700 text-white"
+                          className="bg-studio-paper border-studio-rule text-studio-ink"
                         />
                       </div>
                     </div>
 
                     <div className="space-y-2">
-                      <Label className="text-neutral-200">Features</Label>
+                      <Label className="text-studio-muted">Features</Label>
                       <div className="space-y-3">
                         {content.pricing[tier].features.map((feature, index) => (
                           <div key={index} className="flex items-center gap-2">
@@ -937,7 +937,7 @@ export default function AdminDashboard() {
                                 newFeatures[index] = e.target.value
                                 handlePricingChange(tier, "features", newFeatures)
                               }}
-                              className="bg-[#0f0f0f] border-neutral-700 text-white"
+                              className="bg-studio-paper border-studio-rule text-studio-ink"
                             />
                             <Button
                               variant="ghost"
@@ -954,13 +954,13 @@ export default function AdminDashboard() {
                             value={featureToAdd}
                             onChange={(e) => setFeatureToAdd(e.target.value)}
                             placeholder="Add new feature..."
-                            className="bg-[#0f0f0f] border-neutral-700 text-white"
+                            className="bg-studio-paper border-studio-rule text-studio-ink"
                             onKeyPress={(e) => e.key === "Enter" && addFeature(tier)}
                           />
                           <Button
                             variant="outline"
                             onClick={() => addFeature(tier)}
-                            className="border-neutral-700 text-neutral-300 bg-transparent"
+                            className="border-studio-rule text-studio-muted bg-transparent"
                           >
                             <Plus className="h-4 w-4" />
                           </Button>
@@ -971,11 +971,11 @@ export default function AdminDashboard() {
                 </Card>
 
                 {/* Video Management */}
-                <Card className="bg-[#1a1a1a] border-neutral-800">
+                <Card className="bg-studio-paper border-studio-rule">
                   <CardHeader>
                     <div className="flex items-center gap-2">
                       <Video className="h-5 w-5 text-red-400" />
-                      <CardTitle className="text-white">Video Examples</CardTitle>
+                      <CardTitle className="text-studio-ink">Video Examples</CardTitle>
                     </div>
                   </CardHeader>
                   <CardContent className="space-y-4">
@@ -985,13 +985,13 @@ export default function AdminDashboard() {
                           value={videoToAdd}
                           onChange={(e) => setVideoToAdd(e.target.value)}
                           placeholder="Add YouTube video ID or URL..."
-                          className="bg-[#0f0f0f] border-neutral-700 text-white"
+                          className="bg-studio-paper border-studio-rule text-studio-ink"
                           onKeyPress={(e) => e.key === "Enter" && addVideo(tier)}
                         />
                         <Button
                           variant="outline"
                           onClick={() => addVideo(tier)}
-                          className="border-neutral-700 text-neutral-300 bg-transparent"
+                          className="border-studio-rule text-studio-muted bg-transparent"
                         >
                           <Plus className="h-4 w-4" />
                         </Button>
@@ -1000,7 +1000,7 @@ export default function AdminDashboard() {
                       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
                         {content.pricing[tier].videos.map((videoId, index) => (
                           <div key={index} className="relative">
-                            <div className="aspect-video bg-neutral-900 rounded-lg overflow-hidden">
+                            <div className="aspect-video bg-studio-wash rounded-lg overflow-hidden">
                               <iframe
                                 src={`https://www.youtube.com/embed/${videoId}`}
                                 className="w-full h-full"
@@ -1012,7 +1012,7 @@ export default function AdminDashboard() {
                               variant="ghost"
                               size="icon"
                               onClick={() => removeVideo(tier, index)}
-                              className="absolute top-2 right-2 bg-black/50 text-white hover:bg-black/70 rounded-full w-6 h-6 p-1"
+                              className="absolute top-2 right-2 bg-studio-wash text-studio-ink hover:bg-studio-wash rounded-full w-6 h-6 p-1"
                             >
                               <Trash2 className="h-4 w-4" />
                             </Button>
@@ -1034,8 +1034,8 @@ export default function AdminDashboard() {
         <div className="space-y-6">
           <div className="flex items-center justify-between">
             <div>
-              <h2 className="text-2xl font-bold text-white">Order Form Management</h2>
-              <p className="text-neutral-400">Configure the order flow, pricing, and form settings</p>
+              <h2 className="text-2xl font-bold text-studio-ink">Order Form Management</h2>
+              <p className="text-studio-muted">Configure the order flow, pricing, and form settings</p>
             </div>
             <div className="flex gap-3">
               {hasChanges && (
@@ -1044,7 +1044,7 @@ export default function AdminDashboard() {
               <Button
                 onClick={handleSave}
                 disabled={!hasChanges || isSaving}
-                className="bg-[#C6FF3A] text-black hover:bg-[#C6FF3A]/90"
+                className="bg-studio-sage text-black hover:bg-studio-sage/90"
               >
                 <Save className="h-4 w-4 mr-2" />
                 {isSaving ? "Saving..." : "Save Changes"}
@@ -1066,48 +1066,48 @@ export default function AdminDashboard() {
           )}
 
           <Tabs defaultValue="settings" className="w-full">
-            <TabsList className="grid w-full grid-cols-4 bg-neutral-900/50 border border-neutral-800">
+            <TabsList className="grid w-full grid-cols-4 bg-studio-wash border border-studio-rule">
               <TabsTrigger
                 value="settings"
-                className="data-[state=active]:bg-[#C6FF3A]/20 data-[state=active]:text-[#C6FF3A]"
+                className="data-[state=active]:bg-studio-sage/20 data-[state=active]:text-studio-link"
               >
                 Settings
               </TabsTrigger>
               <TabsTrigger
                 value="modeling"
-                className="data-[state=active]:bg-[#C6FF3A]/20 data-[state=active]:text-[#C6FF3A]"
+                className="data-[state=active]:bg-studio-sage/20 data-[state=active]:text-studio-link"
               >
                 3D Modeling
               </TabsTrigger>
               <TabsTrigger
                 value="renders"
-                className="data-[state=active]:bg-[#C6FF3A]/20 data-[state=active]:text-[#C6FF3A]"
+                className="data-[state=active]:bg-studio-sage/20 data-[state=active]:text-studio-link"
               >
                 Renders
               </TabsTrigger>
               <TabsTrigger
                 value="flow"
-                className="data-[state=active]:bg-[#C6FF3A]/20 data-[state=active]:text-[#C6FF3A]"
+                className="data-[state=active]:bg-studio-sage/20 data-[state=active]:text-studio-link"
               >
                 Form Flow
               </TabsTrigger>
             </TabsList>
 
             <TabsContent value="settings" className="space-y-6">
-              <Card className="bg-[#1a1a1a] border-neutral-800">
+              <Card className="bg-studio-paper border-studio-rule">
                 <CardHeader>
-                  <CardTitle className="text-white">Order Form Settings</CardTitle>
+                  <CardTitle className="text-studio-ink">Order Form Settings</CardTitle>
                 </CardHeader>
                 <CardContent className="space-y-4">
                   <div className="space-y-2">
-                    <Label className="text-neutral-200">WhatsApp Number</Label>
+                    <Label className="text-studio-muted">WhatsApp Number</Label>
                     <Input
                       value={content.orderForm.whatsappNumber}
                       onChange={(e) => handleContentChange("orderForm", "whatsappNumber", e.target.value)}
-                      className="bg-[#0f0f0f] border-neutral-700 text-white"
+                      className="bg-studio-paper border-studio-rule text-studio-ink"
                       placeholder="+1234567890"
                     />
-                    <p className="text-neutral-400 text-sm">
+                    <p className="text-studio-muted text-sm">
                       Orders will be sent to this WhatsApp number. Include country code.
                     </p>
                   </div>
@@ -1116,17 +1116,17 @@ export default function AdminDashboard() {
             </TabsContent>
 
             <TabsContent value="modeling" className="space-y-6">
-              <Card className="bg-[#1a1a1a] border-neutral-800">
+              <Card className="bg-studio-paper border-studio-rule">
                 <CardHeader>
-                  <CardTitle className="text-white">3D Modeling Add-on Options</CardTitle>
+                  <CardTitle className="text-studio-ink">3D Modeling Add-on Options</CardTitle>
                 </CardHeader>
                 <CardContent className="space-y-6">
                   {(["simple", "medium", "complex"] as const).map((option) => (
-                    <div key={option} className="p-4 border border-neutral-700 rounded-lg space-y-4">
-                      <h4 className="text-white font-semibold capitalize">{option} Modeling</h4>
+                    <div key={option} className="p-4 border border-studio-rule rounded-lg space-y-4">
+                      <h4 className="text-studio-ink font-semibold capitalize">{option} Modeling</h4>
                       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                         <div className="space-y-2">
-                          <Label className="text-neutral-200">USD Price</Label>
+                          <Label className="text-studio-muted">USD Price</Label>
                           <Input
                             type="number"
                             value={content.orderForm.modelingOptions[option].price_usd}
@@ -1135,11 +1135,11 @@ export default function AdminDashboard() {
                               newOptions[option].price_usd = Number.parseInt(e.target.value) || 0
                               handleContentChange("orderForm", "modelingOptions", newOptions)
                             }}
-                            className="bg-[#0f0f0f] border-neutral-700 text-white"
+                            className="bg-studio-paper border-studio-rule text-studio-ink"
                           />
                         </div>
                         <div className="space-y-2">
-                          <Label className="text-neutral-200">INR Price</Label>
+                          <Label className="text-studio-muted">INR Price</Label>
                           <Input
                             type="number"
                             value={content.orderForm.modelingOptions[option].price_inr}
@@ -1148,11 +1148,11 @@ export default function AdminDashboard() {
                               newOptions[option].price_inr = Number.parseInt(e.target.value) || 0
                               handleContentChange("orderForm", "modelingOptions", newOptions)
                             }}
-                            className="bg-[#0f0f0f] border-neutral-700 text-white"
+                            className="bg-studio-paper border-studio-rule text-studio-ink"
                           />
                         </div>
                         <div className="space-y-2">
-                          <Label className="text-neutral-200">Description</Label>
+                          <Label className="text-studio-muted">Description</Label>
                           <Input
                             value={content.orderForm.modelingOptions[option].description}
                             onChange={(e) => {
@@ -1160,7 +1160,7 @@ export default function AdminDashboard() {
                               newOptions[option].description = e.target.value
                               handleContentChange("orderForm", "modelingOptions", newOptions)
                             }}
-                            className="bg-[#0f0f0f] border-neutral-700 text-white"
+                            className="bg-studio-paper border-studio-rule text-studio-ink"
                           />
                         </div>
                       </div>
@@ -1171,17 +1171,17 @@ export default function AdminDashboard() {
             </TabsContent>
 
             <TabsContent value="renders" className="space-y-6">
-              <Card className="bg-[#1a1a1a] border-neutral-800">
+              <Card className="bg-studio-paper border-studio-rule">
                 <CardHeader>
-                  <CardTitle className="text-white">Render Package Options</CardTitle>
+                  <CardTitle className="text-studio-ink">Render Package Options</CardTitle>
                 </CardHeader>
                 <CardContent className="space-y-6">
                   {(["basic", "standard", "premium"] as const).map((option) => (
-                    <div key={option} className="p-4 border border-neutral-700 rounded-lg space-y-4">
-                      <h4 className="text-white font-semibold capitalize">{option} Pack</h4>
+                    <div key={option} className="p-4 border border-studio-rule rounded-lg space-y-4">
+                      <h4 className="text-studio-ink font-semibold capitalize">{option} Pack</h4>
                       <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
                         <div className="space-y-2">
-                          <Label className="text-neutral-200">USD Price</Label>
+                          <Label className="text-studio-muted">USD Price</Label>
                           <Input
                             type="number"
                             value={content.orderForm.renderOptions[option].price_usd}
@@ -1190,11 +1190,11 @@ export default function AdminDashboard() {
                               newOptions[option].price_usd = Number.parseInt(e.target.value) || 0
                               handleContentChange("orderForm", "renderOptions", newOptions)
                             }}
-                            className="bg-[#0f0f0f] border-neutral-700 text-white"
+                            className="bg-studio-paper border-studio-rule text-studio-ink"
                           />
                         </div>
                         <div className="space-y-2">
-                          <Label className="text-neutral-200">INR Price</Label>
+                          <Label className="text-studio-muted">INR Price</Label>
                           <Input
                             type="number"
                             value={content.orderForm.renderOptions[option].price_inr}
@@ -1203,11 +1203,11 @@ export default function AdminDashboard() {
                               newOptions[option].price_inr = Number.parseInt(e.target.value) || 0
                               handleContentChange("orderForm", "renderOptions", newOptions)
                             }}
-                            className="bg-[#0f0f0f] border-neutral-700 text-white"
+                            className="bg-studio-paper border-studio-rule text-studio-ink"
                           />
                         </div>
                         <div className="space-y-2">
-                          <Label className="text-neutral-200">Quantity</Label>
+                          <Label className="text-studio-muted">Quantity</Label>
                           <Input
                             type="number"
                             value={content.orderForm.renderOptions[option].quantity}
@@ -1216,11 +1216,11 @@ export default function AdminDashboard() {
                               newOptions[option].quantity = Number.parseInt(e.target.value) || 0
                               handleContentChange("orderForm", "renderOptions", newOptions)
                             }}
-                            className="bg-[#0f0f0f] border-neutral-700 text-white"
+                            className="bg-studio-paper border-studio-rule text-studio-ink"
                           />
                         </div>
                         <div className="flex items-end">
-                          <div className="text-sm text-neutral-400">
+                          <div className="text-sm text-studio-muted">
                             {content.orderForm.renderOptions[option].quantity} renders
                           </div>
                         </div>
@@ -1232,38 +1232,38 @@ export default function AdminDashboard() {
             </TabsContent>
 
             <TabsContent value="flow" className="space-y-6">
-              <Card className="bg-[#1a1a1a] border-neutral-800">
+              <Card className="bg-studio-paper border-studio-rule">
                 <CardHeader>
-                  <CardTitle className="text-white">Plan Configuration</CardTitle>
-                  <p className="text-neutral-400 text-sm">Configure which plans include 3D modeling</p>
+                  <CardTitle className="text-studio-ink">Plan Configuration</CardTitle>
+                  <p className="text-studio-muted text-sm">Configure which plans include 3D modeling</p>
                 </CardHeader>
                 <CardContent className="space-y-4">
                   <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                    <div className="p-4 border border-neutral-700 rounded-lg">
-                      <h4 className="text-white font-semibold mb-2">Startup Plan</h4>
+                    <div className="p-4 border border-studio-rule rounded-lg">
+                      <h4 className="text-studio-ink font-semibold mb-2">Startup Plan</h4>
                       <div className="flex items-center justify-between">
-                        <span className="text-neutral-300 text-sm">Includes Simple 3D Modeling</span>
+                        <span className="text-studio-muted text-sm">Includes Simple 3D Modeling</span>
                         <Badge className="bg-green-500/20 text-green-300 border-green-500/30">Included</Badge>
                       </div>
-                      <p className="text-neutral-400 text-xs mt-2">
+                      <p className="text-studio-muted text-xs mt-2">
                         Skips 3D model questions, goes straight to render upsell
                       </p>
                     </div>
-                    <div className="p-4 border border-neutral-700 rounded-lg">
-                      <h4 className="text-white font-semibold mb-2">Pro Plan</h4>
+                    <div className="p-4 border border-studio-rule rounded-lg">
+                      <h4 className="text-studio-ink font-semibold mb-2">Pro Plan</h4>
                       <div className="flex items-center justify-between">
-                        <span className="text-neutral-300 text-sm">Optional 3D Modeling</span>
+                        <span className="text-studio-muted text-sm">Optional 3D Modeling</span>
                         <Badge className="bg-blue-500/20 text-blue-300 border-blue-500/30">Optional</Badge>
                       </div>
-                      <p className="text-neutral-400 text-xs mt-2">Asks if user has model, offers modeling add-ons</p>
+                      <p className="text-studio-muted text-xs mt-2">Asks if user has model, offers modeling add-ons</p>
                     </div>
-                    <div className="p-4 border border-neutral-700 rounded-lg">
-                      <h4 className="text-white font-semibold mb-2">Premium Plan</h4>
+                    <div className="p-4 border border-studio-rule rounded-lg">
+                      <h4 className="text-studio-ink font-semibold mb-2">Premium Plan</h4>
                       <div className="flex items-center justify-between">
-                        <span className="text-neutral-300 text-sm">Includes Complex 3D Modeling</span>
+                        <span className="text-studio-muted text-sm">Includes Complex 3D Modeling</span>
                         <Badge className="bg-purple-500/20 text-purple-300 border-purple-500/30">Included</Badge>
                       </div>
-                      <p className="text-neutral-400 text-xs mt-2">
+                      <p className="text-studio-muted text-xs mt-2">
                         Skips 3D model questions, goes straight to render upsell
                       </p>
                     </div>
@@ -1271,16 +1271,16 @@ export default function AdminDashboard() {
                 </CardContent>
               </Card>
 
-              <Card className="bg-[#1a1a1a] border-neutral-800">
+              <Card className="bg-studio-paper border-studio-rule">
                 <CardHeader>
-                  <CardTitle className="text-white">Order Form Flow</CardTitle>
-                  <p className="text-neutral-400 text-sm">Configure the steps in your order form</p>
+                  <CardTitle className="text-studio-ink">Order Form Flow</CardTitle>
+                  <p className="text-studio-muted text-sm">Configure the steps in your order form</p>
                 </CardHeader>
                 <CardContent className="space-y-4">
                   {content.orderForm.formSteps.map((step, index) => (
-                    <div key={index} className="flex items-center gap-4 p-4 border border-neutral-700 rounded-lg">
+                    <div key={index} className="flex items-center gap-4 p-4 border border-studio-rule rounded-lg">
                       <div className="flex items-center gap-3">
-                        <div className="w-8 h-8 bg-[#C6FF3A]/20 rounded-full flex items-center justify-center text-[#C6FF3A] font-semibold">
+                        <div className="w-8 h-8 bg-studio-sage/20 rounded-full flex items-center justify-center text-studio-link font-semibold">
                           {index + 1}
                         </div>
                         <div className="flex-1 space-y-2">
@@ -1291,7 +1291,7 @@ export default function AdminDashboard() {
                               newSteps[index].title = e.target.value
                               handleContentChange("orderForm", "formSteps", newSteps)
                             }}
-                            className="bg-[#0f0f0f] border-neutral-700 text-white font-medium"
+                            className="bg-studio-paper border-studio-rule text-studio-ink font-medium"
                             placeholder="Step title"
                           />
                           <Input
@@ -1301,7 +1301,7 @@ export default function AdminDashboard() {
                               newSteps[index].description = e.target.value
                               handleContentChange("orderForm", "formSteps", newSteps)
                             }}
-                            className="bg-[#0f0f0f] border-neutral-700 text-white text-sm"
+                            className="bg-studio-paper border-studio-rule text-studio-ink text-sm"
                             placeholder="Step description"
                           />
                         </div>
@@ -1318,12 +1318,12 @@ export default function AdminDashboard() {
                           className={`${
                             step.enabled
                               ? "text-green-400 hover:text-green-300"
-                              : "text-neutral-500 hover:text-neutral-400"
+                              : "text-studio-muted hover:text-studio-muted"
                           }`}
                         >
                           <CheckCircle className="h-4 w-4" />
                         </Button>
-                        <Button variant="ghost" size="icon" className="text-neutral-400 hover:text-neutral-300">
+                        <Button variant="ghost" size="icon" className="text-studio-muted hover:text-studio-muted">
                           <Move className="h-4 w-4" />
                         </Button>
                       </div>
@@ -1332,25 +1332,25 @@ export default function AdminDashboard() {
                 </CardContent>
               </Card>
 
-              <Card className="bg-[#1a1a1a] border-neutral-800">
+              <Card className="bg-studio-paper border-studio-rule">
                 <CardHeader>
-                  <CardTitle className="text-white">Form Preview</CardTitle>
+                  <CardTitle className="text-studio-ink">Form Preview</CardTitle>
                 </CardHeader>
                 <CardContent>
                   <div className="space-y-3">
-                    <p className="text-neutral-400 text-sm">Active steps in order:</p>
+                    <p className="text-studio-muted text-sm">Active steps in order:</p>
                     <div className="flex flex-wrap gap-2">
                       {content.orderForm.formSteps
                         .filter((step) => step.enabled)
                         .map((step, index) => (
-                          <Badge key={index} className="bg-[#C6FF3A]/20 text-[#C6FF3A] border-[#C6FF3A]/30">
+                          <Badge key={index} className="bg-studio-sage/20 text-studio-link border-studio-link/30">
                             {index + 1}. {step.title}
                           </Badge>
                         ))}
                     </div>
                     <Button
                       onClick={() => window.open("/checkout?plan=pro", "_blank")}
-                      className="bg-blue-600 hover:bg-blue-700 text-white"
+                      className="bg-blue-600 hover:bg-blue-700 text-studio-ink"
                     >
                       <Eye className="h-4 w-4 mr-2" />
                       Test Order Form
@@ -1368,17 +1368,17 @@ export default function AdminDashboard() {
       return (
         <div className="space-y-6">
           <div>
-            <h2 className="text-2xl font-bold text-white">Analytics Dashboard</h2>
-            <p className="text-neutral-400">Monitor your website performance and user engagement</p>
+            <h2 className="text-2xl font-bold text-studio-ink">Analytics Dashboard</h2>
+            <p className="text-studio-muted">Monitor your website performance and user engagement</p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
             {analyticsData.map((item, index) => (
-              <Card key={index} className="bg-[#1a1a1a] border-neutral-800">
+              <Card key={index} className="bg-studio-paper border-studio-rule">
                 <CardContent className="p-6">
                   <div className="space-y-2">
-                    <p className="text-neutral-400 text-sm">{item.metric}</p>
-                    <p className="text-2xl font-bold text-white">{item.value}</p>
+                    <p className="text-studio-muted text-sm">{item.metric}</p>
+                    <p className="text-2xl font-bold text-studio-ink">{item.value}</p>
                     <div className="flex items-center gap-2">
                       <span
                         className={`text-sm font-semibold ${item.trend === "up" ? "text-green-400" : "text-red-400"}`}
@@ -1395,12 +1395,12 @@ export default function AdminDashboard() {
             ))}
           </div>
 
-          <Card className="bg-[#1a1a1a] border-neutral-800">
+          <Card className="bg-studio-paper border-studio-rule">
             <CardHeader>
-              <CardTitle className="text-white">Traffic Overview</CardTitle>
+              <CardTitle className="text-studio-ink">Traffic Overview</CardTitle>
             </CardHeader>
             <CardContent>
-              <div className="h-64 flex items-center justify-center text-neutral-400">
+              <div className="h-64 flex items-center justify-center text-studio-muted">
                 <div className="text-center">
                   <BarChart3 className="h-12 w-12 mx-auto mb-4 opacity-50" />
                   <p>Analytics chart would be displayed here</p>
@@ -1410,9 +1410,9 @@ export default function AdminDashboard() {
             </CardContent>
           </Card>
 
-          <Card className="bg-[#1a1a1a] border-neutral-800">
+          <Card className="bg-studio-paper border-studio-rule">
             <CardHeader>
-              <CardTitle className="text-white">Top Pages</CardTitle>
+              <CardTitle className="text-studio-ink">Top Pages</CardTitle>
             </CardHeader>
             <CardContent>
               <div className="space-y-4">
@@ -1422,12 +1422,12 @@ export default function AdminDashboard() {
                   { page: "Pricing", views: "2,103", change: "+15.2%" },
                   { page: "3D Product Rendering", views: "1,654", change: "+9.5%" },
                 ].map((item, index) => (
-                  <div key={index} className="flex items-center justify-between p-3 rounded-lg bg-[#0f0f0f]">
+                  <div key={index} className="flex items-center justify-between p-3 rounded-lg bg-studio-paper">
                     <div>
-                      <p className="text-white font-medium">{item.page}</p>
+                      <p className="text-studio-ink font-medium">{item.page}</p>
                     </div>
                     <div className="flex items-center gap-4">
-                      <span className="text-neutral-300">{item.views} views</span>
+                      <span className="text-studio-muted">{item.views} views</span>
                       <span className="text-green-400 font-semibold">{item.change}</span>
                     </div>
                   </div>
@@ -1443,8 +1443,8 @@ export default function AdminDashboard() {
       return (
         <div className="space-y-6">
           <div>
-            <h2 className="text-2xl font-bold text-white">Settings</h2>
-            <p className="text-neutral-400">Manage your admin account and system preferences</p>
+            <h2 className="text-2xl font-bold text-studio-ink">Settings</h2>
+            <p className="text-studio-muted">Manage your admin account and system preferences</p>
           </div>
 
           {saveMessage && (
@@ -1460,27 +1460,27 @@ export default function AdminDashboard() {
             </Alert>
           )}
 
-          <Card className="bg-[#1a1a1a] border-neutral-800">
+          <Card className="bg-studio-paper border-studio-rule">
             <CardHeader>
-              <CardTitle className="text-white">Admin Account</CardTitle>
+              <CardTitle className="text-studio-ink">Admin Account</CardTitle>
             </CardHeader>
             <CardContent className="space-y-4">
               <div className="space-y-2">
-                <Label className="text-neutral-200">Admin Email</Label>
+                <Label className="text-studio-muted">Admin Email</Label>
                 <Input
                   type="email"
                   value={content.settings.adminEmail}
                   onChange={(e) => handleContentChange("settings", "adminEmail", e.target.value)}
-                  className="bg-[#0f0f0f] border-neutral-700 text-white"
+                  className="bg-studio-paper border-studio-rule text-studio-ink"
                 />
               </div>
               <div className="space-y-2">
-                <Label className="text-neutral-200">Admin Password</Label>
+                <Label className="text-studio-muted">Admin Password</Label>
                 <Input
                   type="password"
                   value={content.settings.adminPassword}
                   onChange={(e) => handleContentChange("settings", "adminPassword", e.target.value)}
-                  className="bg-[#0f0f0f] border-neutral-700 text-white"
+                  className="bg-studio-paper border-studio-rule text-studio-ink"
                 />
               </div>
               <Alert className="bg-orange-500/10 border-orange-500/30 text-orange-300">
@@ -1492,33 +1492,33 @@ export default function AdminDashboard() {
             </CardContent>
           </Card>
 
-          <Card className="bg-[#1a1a1a] border-neutral-800">
+          <Card className="bg-studio-paper border-studio-rule">
             <CardHeader>
-              <CardTitle className="text-white">System Preferences</CardTitle>
+              <CardTitle className="text-studio-ink">System Preferences</CardTitle>
             </CardHeader>
             <CardContent className="space-y-4">
               <div className="flex items-center justify-between">
                 <div>
-                  <p className="text-white font-medium">Email Notifications</p>
-                  <p className="text-neutral-400 text-sm">Receive updates about content changes</p>
+                  <p className="text-studio-ink font-medium">Email Notifications</p>
+                  <p className="text-studio-muted text-sm">Receive updates about content changes</p>
                 </div>
-                <Button variant="outline" className="border-neutral-700 text-neutral-300 bg-transparent">
+                <Button variant="outline" className="border-studio-rule text-studio-muted bg-transparent">
                   Enable
                 </Button>
               </div>
               <div className="flex items-center justify-between">
                 <div>
-                  <p className="text-white font-medium">Auto-save</p>
-                  <p className="text-neutral-400 text-sm">Automatically save changes every 5 minutes</p>
+                  <p className="text-studio-ink font-medium">Auto-save</p>
+                  <p className="text-studio-muted text-sm">Automatically save changes every 5 minutes</p>
                 </div>
-                <Button variant="outline" className="border-neutral-700 text-neutral-300 bg-transparent">
+                <Button variant="outline" className="border-studio-rule text-studio-muted bg-transparent">
                   Enable
                 </Button>
               </div>
               <div className="flex items-center justify-between">
                 <div>
-                  <p className="text-white font-medium">Reset Dashboard</p>
-                  <p className="text-neutral-400 text-sm">Clear all saved data and restore defaults</p>
+                  <p className="text-studio-ink font-medium">Reset Dashboard</p>
+                  <p className="text-studio-muted text-sm">Clear all saved data and restore defaults</p>
                 </div>
                 <Button
                   variant="destructive"
@@ -1544,7 +1544,7 @@ export default function AdminDashboard() {
             <Button
               onClick={handleSave}
               disabled={!hasChanges || isSaving}
-              className="bg-[#C6FF3A] text-black hover:bg-[#C6FF3A]/90"
+              className="bg-studio-sage text-black hover:bg-studio-sage/90"
             >
               <Save className="h-4 w-4 mr-2" />
               {isSaving ? "Saving..." : "Save Settings"}
@@ -1558,61 +1558,61 @@ export default function AdminDashboard() {
       return (
         <div className="space-y-6">
           <div>
-            <h2 className="text-2xl font-bold text-white">Help & Support</h2>
-            <p className="text-neutral-400">Get assistance with using the admin dashboard</p>
+            <h2 className="text-2xl font-bold text-studio-ink">Help & Support</h2>
+            <p className="text-studio-muted">Get assistance with using the admin dashboard</p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <Card className="bg-[#1a1a1a] border-neutral-800">
+            <Card className="bg-studio-paper border-studio-rule">
               <CardHeader>
-                <CardTitle className="text-white">Quick Start Guide</CardTitle>
+                <CardTitle className="text-studio-ink">Quick Start Guide</CardTitle>
               </CardHeader>
               <CardContent className="space-y-3">
                 <div className="flex items-start gap-3">
-                  <div className="w-6 h-6 bg-[#C6FF3A] rounded-full flex items-center justify-center text-black text-sm font-bold">
+                  <div className="w-6 h-6 bg-studio-sage rounded-full flex items-center justify-center text-black text-sm font-bold">
                     1
                   </div>
                   <div>
-                    <p className="text-white font-medium">Edit Content</p>
-                    <p className="text-neutral-400 text-sm">Go to Content section to update your website text</p>
+                    <p className="text-studio-ink font-medium">Edit Content</p>
+                    <p className="text-studio-muted text-sm">Go to Content section to update your website text</p>
                   </div>
                 </div>
                 <div className="flex items-start gap-3">
-                  <div className="w-6 h-6 bg-[#C6FF3A] rounded-full flex items-center justify-center text-black text-sm font-bold">
+                  <div className="w-6 h-6 bg-studio-sage rounded-full flex items-center justify-center text-black text-sm font-bold">
                     2
                   </div>
                   <div>
-                    <p className="text-white font-medium">Update Pricing</p>
-                    <p className="text-neutral-400 text-sm">Manage your pricing plans and video examples</p>
+                    <p className="text-studio-ink font-medium">Update Pricing</p>
+                    <p className="text-studio-muted text-sm">Manage your pricing plans and video examples</p>
                   </div>
                 </div>
                 <div className="flex items-start gap-3">
-                  <div className="w-6 h-6 bg-[#C6FF3A] rounded-full flex items-center justify-center text-black text-sm font-bold">
+                  <div className="w-6 h-6 bg-studio-sage rounded-full flex items-center justify-center text-black text-sm font-bold">
                     3
                   </div>
                   <div>
-                    <p className="text-white font-medium">Save Changes</p>
-                    <p className="text-neutral-400 text-sm">Always save your changes before leaving</p>
+                    <p className="text-studio-ink font-medium">Save Changes</p>
+                    <p className="text-studio-muted text-sm">Always save your changes before leaving</p>
                   </div>
                 </div>
               </CardContent>
             </Card>
 
-            <Card className="bg-[#1a1a1a] border-neutral-800">
+            <Card className="bg-studio-paper border-studio-rule">
               <CardHeader>
-                <CardTitle className="text-white">Contact Support</CardTitle>
+                <CardTitle className="text-studio-ink">Contact Support</CardTitle>
               </CardHeader>
               <CardContent className="space-y-4">
                 <div>
-                  <p className="text-white font-medium">Email Support</p>
-                  <p className="text-neutral-400 text-sm">admin@theskitbit.com</p>
+                  <p className="text-studio-ink font-medium">Email Support</p>
+                  <p className="text-studio-muted text-sm">admin@theskitbit.com</p>
                 </div>
                 <div>
-                  <p className="text-white font-medium">Response Time</p>
-                  <p className="text-neutral-400 text-sm">Usually within 24 hours</p>
+                  <p className="text-studio-ink font-medium">Response Time</p>
+                  <p className="text-studio-muted text-sm">Usually within 24 hours</p>
                 </div>
                 <Button
-                  className="bg-blue-600 hover:bg-blue-700 text-white"
+                  className="bg-blue-600 hover:bg-blue-700 text-studio-ink"
                   onClick={() => {
                     alert("Support request sent! Our team will contact you shortly.")
                   }}
@@ -1623,32 +1623,32 @@ export default function AdminDashboard() {
             </Card>
           </div>
 
-          <Card className="bg-[#1a1a1a] border-neutral-800">
+          <Card className="bg-studio-paper border-studio-rule">
             <CardHeader>
-              <CardTitle className="text-white">Frequently Asked Questions</CardTitle>
+              <CardTitle className="text-studio-ink">Frequently Asked Questions</CardTitle>
             </CardHeader>
             <CardContent className="space-y-4">
               <div>
-                <p className="text-white font-medium mb-2">How do I update the homepage content?</p>
-                <p className="text-neutral-400 text-sm">
+                <p className="text-studio-ink font-medium mb-2">How do I update the homepage content?</p>
+                <p className="text-studio-muted text-sm">
                   Navigate to Content → Hero tab, make your changes, and click Save Changes.
                 </p>
               </div>
               <div>
-                <p className="text-white font-medium mb-2">Can I preview changes before saving?</p>
-                <p className="text-neutral-400 text-sm">
+                <p className="text-studio-ink font-medium mb-2">Can I preview changes before saving?</p>
+                <p className="text-studio-muted text-sm">
                   Yes, click the Preview button to open your website in a new tab.
                 </p>
               </div>
               <div>
-                <p className="text-white font-medium mb-2">How do I add new videos to pricing plans?</p>
-                <p className="text-neutral-400 text-sm">
+                <p className="text-studio-ink font-medium mb-2">How do I add new videos to pricing plans?</p>
+                <p className="text-studio-muted text-sm">
                   Go to Pricing section, select a plan, and add YouTube video IDs in the Video Examples field.
                 </p>
               </div>
               <div>
-                <p className="text-white font-medium mb-2">Is my data saved securely?</p>
-                <p className="text-neutral-400 text-sm">
+                <p className="text-studio-ink font-medium mb-2">Is my data saved securely?</p>
+                <p className="text-studio-muted text-sm">
                   All data is stored locally in your browser. For production use, we recommend implementing server-side
                   storage.
                 </p>
@@ -1663,13 +1663,13 @@ export default function AdminDashboard() {
   }
 
   return (
-    <div className="min-h-screen bg-[#0a0a0a] text-white flex">
+    <div className="min-h-screen bg-studio-paper text-studio-ink flex">
       {/* Mobile Sidebar Overlay */}
       {sidebarOpen && (
         <div className="fixed inset-0 z-50 lg:hidden">
-          <div className="absolute inset-0 bg-black/50" onClick={() => setSidebarOpen(false)} />
-          <div className="absolute left-0 top-0 h-full w-64 bg-[#0f0f0f] border-r border-neutral-800">
-            <div className="p-6 border-b border-neutral-800 flex items-center justify-between">
+          <div className="absolute inset-0 bg-studio-wash" onClick={() => setSidebarOpen(false)} />
+          <div className="absolute left-0 top-0 h-full w-64 bg-studio-paper border-r border-studio-rule">
+            <div className="p-6 border-b border-studio-rule flex items-center justify-between">
               <div className="flex items-center gap-3">
                 <div className="w-8 h-8 bg-white rounded-lg flex items-center justify-center">
                   <span className="text-black font-bold text-sm">SK</span>
@@ -1682,7 +1682,7 @@ export default function AdminDashboard() {
             </div>
             <div className="flex-1 p-4">
               <div className="space-y-1">
-                <p className="text-xs font-medium text-neutral-500 uppercase tracking-wider mb-4">MENU</p>
+                <p className="text-xs font-medium text-studio-muted uppercase tracking-wider mb-4">MENU</p>
                 {sidebarItems.map((item) => (
                   <button
                     key={item.id}
@@ -1692,8 +1692,8 @@ export default function AdminDashboard() {
                     }}
                     className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-left transition-colors ${
                       selectedPage === item.id
-                        ? "bg-neutral-800 text-white"
-                        : "text-neutral-400 hover:text-white hover:bg-neutral-800/50"
+                        ? "bg-studio-wash text-studio-ink"
+                        : "text-studio-muted hover:text-studio-ink hover:bg-studio-wash"
                     }`}
                   >
                     <item.icon className="h-5 w-5" />
@@ -1702,10 +1702,10 @@ export default function AdminDashboard() {
                 ))}
               </div>
             </div>
-            <div className="p-4 border-t border-neutral-800">
+            <div className="p-4 border-t border-studio-rule">
               <button
                 onClick={handleLogout}
-                className="w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-neutral-400 hover:text-white hover:bg-neutral-800/50 transition-colors"
+                className="w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-studio-muted hover:text-studio-ink hover:bg-studio-wash transition-colors"
               >
                 <LogOut className="h-5 w-5" />
                 <span>Logout</span>
@@ -1716,9 +1716,9 @@ export default function AdminDashboard() {
       )}
 
       {/* Desktop Sidebar - Fixed */}
-      <div className="hidden lg:flex w-64 bg-[#0f0f0f] border-r border-neutral-800 flex-col fixed left-0 top-0 h-full z-40">
+      <div className="hidden lg:flex w-64 bg-studio-paper border-r border-studio-rule flex-col fixed left-0 top-0 h-full z-40">
         {/* Logo */}
-        <div className="p-6 border-b border-neutral-800">
+        <div className="p-6 border-b border-studio-rule">
           <div className="flex items-center gap-3">
             <div className="w-8 h-8 bg-white rounded-lg flex items-center justify-center">
               <span className="text-black font-bold text-sm">SK</span>
@@ -1730,15 +1730,15 @@ export default function AdminDashboard() {
         {/* Menu */}
         <div className="flex-1 p-4 overflow-y-auto">
           <div className="space-y-1">
-            <p className="text-xs font-medium text-neutral-500 uppercase tracking-wider mb-4">MENU</p>
+            <p className="text-xs font-medium text-studio-muted uppercase tracking-wider mb-4">MENU</p>
             {sidebarItems.map((item) => (
               <button
                 key={item.id}
                 onClick={() => setSelectedPage(item.id)}
                 className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-left transition-colors ${
                   selectedPage === item.id
-                    ? "bg-neutral-800 text-white"
-                    : "text-neutral-400 hover:text-white hover:bg-neutral-800/50"
+                    ? "bg-studio-wash text-studio-ink"
+                    : "text-studio-muted hover:text-studio-ink hover:bg-studio-wash"
                 }`}
               >
                 <item.icon className="h-5 w-5" />
@@ -1749,10 +1749,10 @@ export default function AdminDashboard() {
         </div>
 
         {/* Logout */}
-        <div className="p-4 border-t border-neutral-800">
+        <div className="p-4 border-t border-studio-rule">
           <button
             onClick={handleLogout}
-            className="w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-neutral-400 hover:text-white hover:bg-neutral-800/50 transition-colors"
+            className="w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-studio-muted hover:text-studio-ink hover:bg-studio-wash transition-colors"
           >
             <LogOut className="h-5 w-5" />
             <span>Logout</span>
@@ -1763,12 +1763,12 @@ export default function AdminDashboard() {
       {/* Main Content */}
       <div className="flex-1 flex flex-col lg:ml-64">
         {/* Header - Fixed */}
-        <div className="h-16 bg-[#0f0f0f] border-b border-neutral-800 flex items-center justify-between px-4 lg:px-6 fixed top-0 right-0 left-0 lg:left-64 z-30">
+        <div className="h-16 bg-studio-paper border-b border-studio-rule flex items-center justify-between px-4 lg:px-6 fixed top-0 right-0 left-0 lg:left-64 z-30">
           <div className="flex items-center gap-4">
             <Button variant="ghost" size="sm" className="lg:hidden" onClick={() => setSidebarOpen(true)}>
               <Menu className="h-5 w-5" />
             </Button>
-            <h1 className="text-lg font-semibold text-white capitalize">{selectedPage}</h1>
+            <h1 className="text-lg font-semibold text-studio-ink capitalize">{selectedPage}</h1>
           </div>
           <div className="flex items-center gap-2 lg:gap-4">
             <div className="hidden sm:flex items-center gap-2">
@@ -1777,20 +1777,20 @@ export default function AdminDashboard() {
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 onKeyPress={(e) => e.key === "Enter" && handleSearch()}
-                className="w-32 lg:w-48 bg-neutral-800 border-neutral-700 text-white text-sm"
+                className="w-32 lg:w-48 bg-studio-wash border-studio-rule text-studio-ink text-sm"
               />
-              <Button variant="ghost" size="sm" onClick={handleSearch} className="text-neutral-400 hover:text-white">
+              <Button variant="ghost" size="sm" onClick={handleSearch} className="text-studio-muted hover:text-studio-ink">
                 <Search className="h-4 w-4" />
               </Button>
             </div>
-            <Button variant="ghost" size="sm" className="lg:hidden text-neutral-400 hover:text-white">
+            <Button variant="ghost" size="sm" className="lg:hidden text-studio-muted hover:text-studio-ink">
               <Search className="h-5 w-5" />
             </Button>
             <Button
               variant="ghost"
               size="sm"
               onClick={clearNotifications}
-              className="text-neutral-400 hover:text-white relative"
+              className="text-studio-muted hover:text-studio-ink relative"
             >
               <Bell className="h-5 w-5" />
               {notifications > 0 && (
@@ -1799,7 +1799,7 @@ export default function AdminDashboard() {
                 </span>
               )}
             </Button>
-            <div className="w-8 h-8 bg-neutral-700 rounded-full flex items-center justify-center">
+            <div className="w-8 h-8 bg-studio-wash rounded-full flex items-center justify-center">
               <User className="h-4 w-4" />
             </div>
           </div>

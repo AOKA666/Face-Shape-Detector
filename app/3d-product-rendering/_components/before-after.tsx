@@ -35,7 +35,7 @@ export function BeforeAfter({ beforeSrc, afterSrc, alt = "Before and after", cla
         </div>
 
         <div className="absolute inset-y-0" style={{ left: `${value}%` }} aria-hidden="true">
-          <div className="h-full w-[2px] bg-black/60" />
+          <div className="h-full w-[2px] bg-studio-wash" />
           <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-background/90 p-2 shadow-sm">
             <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
               <path d="M13 6l-6 6 6 6" stroke="currentColor" strokeWidth="2" fill="none" />
@@ -56,10 +56,10 @@ export function BeforeAfter({ beforeSrc, afterSrc, alt = "Before and after", cla
       </div>
 
       {/* small corner labels like the reference */}
-      <span className="pointer-events-none absolute left-3 top-3 rounded-full bg-black/80 px-2 py-1 text-xs text-white">
+      <span className="pointer-events-none absolute left-3 top-3 rounded-full bg-studio-wash px-2 py-1 text-xs text-studio-ink">
         Before
       </span>
-      <span className="pointer-events-none absolute right-3 top-3 rounded-full bg-black/80 px-2 py-1 text-xs text-white">
+      <span className="pointer-events-none absolute right-3 top-3 rounded-full bg-studio-wash px-2 py-1 text-xs text-studio-ink">
         After
       </span>
     </div>
