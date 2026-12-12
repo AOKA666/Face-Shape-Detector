@@ -109,7 +109,7 @@ export default function RootLayout({
           `}
         </Script>
 
-        {/* Analytics configured in lib/site-config.json load once via AnalyticsTags. */}
+        {/* Analytics configured in lib/measurement-settings.ts load once via AnalyticsTags. */}
 
         {/* Ahrefs Analytics */}
         <Script src="https://analytics.ahrefs.com/analytics.js" data-key="cQRMVPCUPVxrqZP+upBo4w" strategy="lazyOnload" />
