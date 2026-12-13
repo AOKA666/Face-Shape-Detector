@@ -14,9 +14,9 @@ import type { Metadata } from "next"
 export const dynamic = "force-static"
 
 export const metadata: Metadata = {
-  title: "Face Shape Detector Online | Free AI Tool From Photo",
+  title: "Face Shape Detector Online – Free, No Upload, Instant Results",
   description:
-    "Use our free online face shape detector to analyze your selfie in seconds with more accurate AI-based face shape insights. Discover your face shape and choose better styling direction.",
+    "Try our free face shape detector online: it analyzes your selfie right in your browser with instant results — no upload, no app required. Discover your face shape and get clearer styling direction in seconds.",
   alternates: {
     canonical: "https://www.yourface.online/face-shape-detector-online",
   },
