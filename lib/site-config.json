@@ -1,0 +1,10 @@
+{
+  "analyticsTags": {
+    "ga4": "G-WTVDWKW9XW",
+    "cloudflare": "04df0130c1ff466db1f4adf38b111f47",
+    "plausible": {
+      "src": "https://plausible.shipsolo.io/js/script.js",
+      "domain": "yourface.online"
+    }
+  }
+}
