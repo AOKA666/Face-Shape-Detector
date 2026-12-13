@@ -62,6 +62,15 @@ export function useResultView({
         payload.variant = variant
       }
 
+      // Mirror into Clarity exactly as lib/site-events.ts does, so this call
+      // that bypasses the single helper still lands in the funnel step.
+      try {
+        window.clarity?.("event", "result_view")
+        window.clarity?.("set", "funnel_step", "result_view")
+      } catch {
+        // A missing or failing Clarity integration must not interrupt tracking.
+      }
+
       track("result_view", payload)
       firedIdsRef.current.add(analysisId)
     }

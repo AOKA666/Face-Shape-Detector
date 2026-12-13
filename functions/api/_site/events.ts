@@ -1,12 +1,16 @@
 /**
- * Cloudflare Pages Function: POST /api/_site/events
+ * Cloudflare Pages Function: /api/_site/events
  *
- * Stores one site event in the D1 database the site's Worker already binds.
- * Dependency-free on purpose: no Next.js runtime APIs, no platform SDK.
+ * POST stores one site event in the D1 database the site's Worker already
+ * binds. Dependency-free on purpose: no Next.js runtime APIs, no platform SDK.
  *
- * Accepts POST only. Answers 204 once the row is written, 400 for a payload
- * it refuses (malformed JSON, bad name, non-object props, or one of the
- * payment-only names the Worker's own code writes).
+ * POST answers 204 once the row is written, 400 for a payload it refuses
+ * (malformed JSON, bad name, non-object props, or one of the payment-only
+ * names the Worker's own code writes).
+ *
+ * GET/HEAD expose the site's own settings read from the same D1: today the
+ * configured Clarity project id (seeded beside the site's other migrations),
+ * so the page can load measurement without a lib/site-config.json.
  */
 
 type D1PreparedStatement = {
@@ -234,6 +238,49 @@ export const onRequestPost = async (context: EventContext): Promise<Response> =>
     status: 204,
     headers: { "cache-control": "no-store" },
   })
+}
+
+/** The settings row seeded for the Clarity project id beside the other migrations. */
+const CLARITY_SETTING_KEY = "clarity_project_id"
+
+/** Reads the configured Clarity id; a missing table or row simply leaves it empty. */
+async function readClarityId(db: D1DatabaseLike): Promise<string> {
+  try {
+    const row = await db
+      .prepare("SELECT value FROM site_settings WHERE key = ?")
+      .bind(CLARITY_SETTING_KEY)
+      .first<{ value: unknown }>()
+    const value = row?.value
+    if (typeof value === "string" && value) return value
+  } catch {
+    // The settings table is not there yet (or is unreadable): the id stays
+    // empty and the page simply loads no Clarity.
+  }
+  return ""
+}
+
+function settingsResponse(clarityId: string, withBody: boolean): Response {
+  return new Response(withBody ? JSON.stringify({ ok: true, clarity_id: clarityId }) : null, {
+    status: 200,
+    headers: {
+      "content-type": "application/json; charset=utf-8",
+      "cache-control": "no-store",
+    },
+  })
+}
+
+/** GET exposes the configured clarity_id so the page can load measurement. */
+export const onRequestGet = async (context: EventContext): Promise<Response> => {
+  const db = resolveDatabase(context.env)
+  if (!db) return settingsResponse("", true)
+  return settingsResponse(await readClarityId(db), true)
+}
+
+/** HEAD answers the same lookup, without a body. */
+export const onRequestHead = async (context: EventContext): Promise<Response> => {
+  const db = resolveDatabase(context.env)
+  if (!db) return settingsResponse("", false)
+  return settingsResponse(await readClarityId(db), false)
 }
 
 export const onRequest = async (context: EventContext): Promise<Response> => {
