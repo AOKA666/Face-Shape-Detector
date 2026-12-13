@@ -68,7 +68,7 @@ const homeFaqs = [
   {
     question: "How to find my face shape without uploading a photo?",
     answer:
-      "Take the four measurements above in front of a mirror or from a printed straight-on photo, compare them against the decision ratios, and follow the at-home self-test further up this page, which walks the same four features step by step.",
+      "If you want to know what's my face shape without any tool, take the four measurements above in front of a mirror or from a printed straight-on photo, compare them against the decision ratios, and follow the at-home self-test further up this page, which walks the same four features step by step.",
   },
   {
     question: "Can hair and beards change my face shape result?",
@@ -91,10 +91,21 @@ function FindMyFaceShapeContent() {
           Find Your Face Shape: Measure First, Then Verify
         </h2>
         <p className="mt-4 text-lg text-studio-muted">
-          Searching how to find my face shape usually ends at a mirror and a guess. This guide works in
-          the opposite order: take four numbers, match them against the decision ratios for each shape,
-          then let the face shape finder at the top of this page cross-check the result from a photo.
+          Searching how to find my face shape usually ends at a mirror and a guess. Whether you are
+          asking what face shape am I, trying to check your face shape before a haircut, or figuring
+          out which of the six shapes fits you, this guide works in the opposite order: take four
+          numbers, match them against the decision ratios for each shape, then let the face shape
+          finder at the top of this page cross-check the result from a photo.
         </p>
+        <div className="mt-6 flex justify-center">
+          <a
+            href="#hero"
+            className="inline-flex items-center gap-2 rounded-full bg-studio-forest px-6 py-2.5 text-sm font-semibold text-white transition hover:bg-studio-forest"
+          >
+            Check my face shape with the detector
+            <span aria-hidden="true">&darr;</span>
+          </a>
+        </div>
       </div>
 
       <div className="mt-12 space-y-12">
@@ -225,8 +236,8 @@ function FindMyFaceShapeContent() {
             ))}
           </div>
           <p className="mt-6 text-sm text-studio-muted">
-            Ready for the measured answer? Scroll back to the detector at the top of the page — it runs
-            entirely in your browser and your photo never leaves your device.
+            Ready for the measured answer to what face shape do I have? Scroll back to the detector at
+            the top of the page — it runs entirely in your browser and your photo never leaves your device.
           </p>
         </div>
       </div>
