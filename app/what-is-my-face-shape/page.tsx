@@ -537,6 +537,7 @@ export default function WhatIsMyFaceShapePage() {
               <h2 className="text-2xl font-bold text-studio-ink">Related Guides</h2>
               <div className="mt-6 grid gap-6 md:grid-cols-2">
                 {[
+                  { title: "Find My Face Shape: The 4-Step At-Home Self-Test", description: "Want to find your face shape without a tool? The homepage's at-home self-test walks through taking the right photo, tracing your outline, reading your results, and an FAQ — then hands off to the detector.", href: "/" },
                   { title: "Face Shape Guide: All Six Shapes Explained", description: "Compare every face shape with men's and women's hairstyle and glasses suggestions, then come back here to confirm your own proportions.", href: "/face-shape-guide" },
                   { title: "Face Shape Detector Online", description: "Open the in-browser detector page and go straight to a photo-based reading.", href: "/face-shape-detector-online" },
                   { title: "Face Shape Detector for Men", description: "Male-first path for haircut, beard, and glasses decisions once your shape is confirmed.", href: "/face-shape-detector-for-men" },

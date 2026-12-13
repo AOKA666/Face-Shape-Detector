@@ -6,6 +6,12 @@ import { ArrowRight, BookOpen, Scan, Sparkles } from "lucide-react"
 export function InternalLinksFromPhoto() {
   const links = [
     {
+      title: "Find My Face Shape: The 4-Step At-Home Self-Test",
+      description: "Skip the tool for a moment and find your face shape at home: photo setup, outline tracing, reading your results, and answers to common questions.",
+      icon: <Scan className="h-6 w-6 text-studio-muted group-hover:text-studio-link transition-colors" />,
+      href: "/",
+    },
+    {
       title: "What Is My Face Shape?",
       description: "Cross-check a close photo result using face length, the widest area, and jaw shape.",
       icon: <BookOpen className="h-6 w-6 text-studio-muted group-hover:text-studio-link transition-colors" />,
