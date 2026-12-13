@@ -44,7 +44,6 @@ const hubSections: HubSection[] = [
     slugs: [
       "what-face-shape-do-i-have-a-simple-step-by-step-guide",
       "how-to-tell-your-face-shape-from-a-selfie",
-      "face-shape-types-explained",
       "best-glasses-for-your-face-shape",
     ],
   },
@@ -55,7 +54,6 @@ const hubSections: HubSection[] = [
     slugs: [
       "what-face-shape-do-i-have-a-simple-step-by-step-guide",
       "how-to-tell-your-face-shape-from-a-selfie",
-      "face-shape-types-explained",
       "how-to-measure-your-face-shape",
       "oval-vs-round-face",
       "heart-vs-diamond-face-shape",
@@ -183,7 +181,12 @@ export default function BlogPage() {
           <h1 className="text-3xl font-bold sm:text-4xl">Face Shape Guides | Hairstyles, Glasses & Styling Tips</h1>
           <p className="mt-3 max-w-4xl text-sm leading-7 text-studio-muted sm:text-base">
             A structured content hub for face shape basics, hairstyle direction, frame selection, beard grooming,
-            and AI analysis reliability. Use section anchors below to jump directly to the topic you need.
+            and AI analysis reliability. Use section anchors below to jump directly to the topic you need. Not sure
+            where to start? Our{" "}
+            <Link href="/face-shape-guide" className="text-studio-link underline hover:text-studio-link">
+              face shape guide
+            </Link>{" "}
+            breaks down all six face shapes with matching hairstyle, beard, and glasses direction.
           </p>
 
           <nav className="mt-6 flex flex-wrap gap-2" aria-label="Blog hub sections">

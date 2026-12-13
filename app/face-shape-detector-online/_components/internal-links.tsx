@@ -33,7 +33,7 @@ export function InternalLinks() {
       title: "Face Shape Types Explained",
       description: "Quick-reference breakdown of oval, round, square, heart, diamond, and oblong traits.",
       icon: <BookOpen className="h-6 w-6 text-studio-muted group-hover:text-studio-link transition-colors" />,
-      href: "/blog/face-shape-types-explained",
+      href: "/face-shape-guide",
     },
     {
       title: "Best Hairstyles for Round Face Shape",
