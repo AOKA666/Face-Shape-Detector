@@ -6,6 +6,12 @@ import { ArrowRight, BookOpen, Scissors, Glasses, ShieldCheck } from "lucide-rea
 export function InternalLinksMen() {
   const links = [
     {
+      title: "Face Shape Detector Online",
+      description: "Run the free face shape detector online in your browser — instant results, no upload or app required.",
+      icon: <Glasses className="h-6 w-6 text-studio-muted group-hover:text-studio-link transition-colors" />,
+      href: "/face-shape-detector-online",
+    },
+    {
       title: "Men's Hairstyles by Face Shape",
       description: "Start with the main male haircut hub before picking a crop, fade, quiff, or side part.",
       icon: <Scissors className="h-6 w-6 text-studio-muted group-hover:text-studio-link transition-colors" />,

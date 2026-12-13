@@ -3,6 +3,7 @@ import { SiteHeader } from "@/components/site-header"
 import { AppverseFooter } from "@/components/appverse-footer"
 import Link from "next/link"
 import { Hero } from "@/components/hero"
+import { HomeSelfTest } from "@/app/_components/home-self-test"
 import { FaceShapesExplained } from "@/components/face-shapes-explained"
 import type { Metadata } from "next"
 
@@ -112,6 +113,7 @@ export default function Page() {
         <SiteHeader />
         <Hero />
         <FaceShapesExplained />
+        <HomeSelfTest />
         <section className="resources">
           <h2>Style guides</h2>
           <div className="photo-links">

@@ -6,6 +6,12 @@ import { ArrowRight, BookOpen, Scissors, Sparkles } from "lucide-react"
 export function InternalLinksWomen() {
   const links = [
     {
+      title: "Face Shape Detector Online",
+      description: "Try the free face shape detector online — analyze your selfie instantly in the browser, no upload needed.",
+      icon: <Sparkles className="h-6 w-6 text-studio-muted group-hover:text-studio-link transition-colors" />,
+      href: "/face-shape-detector-online",
+    },
+    {
       title: "Face Shape Types Explained",
       description: "Check shape definitions before committing to a haircut or makeup direction.",
       icon: <BookOpen className="h-6 w-6 text-studio-muted group-hover:text-studio-link transition-colors" />,
