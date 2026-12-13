@@ -258,7 +258,11 @@ export default function FaceShapeGuidePage() {
             face straight on. A face shape AI check is faster and more consistent, because it measures
             face length, forehead width, cheekbone width, and jaw width from the landmarks in your
             photo instead of eyeballing them. Use both: read the section that matches your result, then
-            confirm your face shapes shortlist with the detector.
+            confirm your shortlist with the{" "}
+            <Link href="/face-shape-detector-online" className="text-studio-link underline hover:text-studio-link">
+              face shape detector online
+            </Link>
+            .
           </p>
           <ul className="mt-6 space-y-2 text-sm text-studio-muted">
             <li>• Face shape AI is most accurate with a front-facing, evenly lit photo and no heavy tilt.</li>
