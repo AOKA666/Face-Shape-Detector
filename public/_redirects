@@ -1,0 +1,4 @@
+# Legacy URLs merged into canonical pages (permanent redirects).
+# Cloudflare Pages serves these before static assets on the Pages deployment.
+/what-face-shape-do-i-have /what-is-my-face-shape 301
+/blog/face-shape-types-explained /face-shape-guide 301

@@ -132,6 +132,26 @@ const faqs = [
     answer:
       "No upload happens. You choose a photo from your device and the analysis runs entirely inside your browser — the image is never sent to a server and nothing is stored. You can also skip the photo and use the mirror and tracing methods in this guide.",
   },
+  {
+    question: "Is face shape genetic?",
+    answer:
+      "Yes, face shape is largely determined by genetics. Your bone structure, jawline, and facial proportions are inherited from your parents. While lifestyle factors can affect appearance, your basic face shape is primarily genetic.",
+  },
+  {
+    question: "How accurate is face shape analysis?",
+    answer:
+      "AI-powered face shape analysis is highly accurate when provided with clear, front-facing photos. The technology analyzes multiple facial landmarks and proportions to determine your face shape, with results comparable to a trained stylist's read of the same photo.",
+  },
+  {
+    question: "Can I have mixed face shape features?",
+    answer:
+      "Yes, many people have characteristics of multiple face shapes. It is common to have a primary face shape with secondary traits from another type. The detector identifies your dominant face shape while reporting near-ties as probabilities, and the styling advice still applies.",
+  },
+  {
+    question: "At what age is face shape determined?",
+    answer:
+      "Your basic face shape is genetically determined and becomes more defined as you grow. By late childhood and early teens, your facial bone structure is mostly set. Subtle changes can continue into early adulthood.",
+  },
 ]
 
 function SectionCTA({ heading, copy }: { heading: string; copy: string }) {
@@ -168,6 +188,7 @@ export default function WhatIsMyFaceShapePage() {
       <main className="min-h-[100dvh] text-studio-ink">
         <SiteHeader />
 
+        {/* Hero */}
         <section className="relative isolate overflow-hidden bg-studio-wash py-20">
           <div className="mx-auto max-w-4xl px-4">
             <div className="text-center">
@@ -180,7 +201,7 @@ export default function WhatIsMyFaceShapePage() {
               </p>
               <p className="mx-auto mt-3 max-w-2xl text-base text-studio-muted">
                 You cannot determine your individual shape from a description alone. Use the
-                existing three-step self-test below to compare your proportions without a tool,
+                four-step measurement guide below to compare your proportions without a tool,
                 or choose a photo in the free browser-local detector for a six-shape result,
                 relative scores, and facial measurements. Near-ties are normal.
               </p>
@@ -188,9 +209,16 @@ export default function WhatIsMyFaceShapePage() {
                 Want the broader overview of all six face shapes with hairstyle and glasses
                 suggestions? Read the{" "}
                 <Link href="/face-shape-guide" className="text-studio-link underline hover:text-studio-link">
-                  complete face shape guide
+                  face shape guide
                 </Link>
                 .
+              </p>
+              <p className="mx-auto mt-3 max-w-2xl text-sm text-studio-muted">
+                Prefer answering questions instead of measuring?{" "}
+                <Link href="/guides/face-shape-quiz" className="text-studio-link underline hover:text-studio-link">
+                  Take the face shape quiz
+                </Link>{" "}
+                — it walks through the same comparisons as a short self-test.
               </p>
               <p className="mt-4 text-sm text-studio-muted">
                 Want to skip straight to a measurement?{" "}
@@ -200,10 +228,21 @@ export default function WhatIsMyFaceShapePage() {
                 — it works in your browser and never uploads your photo.
               </p>
             </div>
+          </div>
+        </section>
 
-            <div className="mt-12 grid gap-6 md:grid-cols-2">
+        {/* Section 1 */}
+        <section className="relative isolate overflow-hidden bg-studio-wash py-20">
+          <div className="mx-auto max-w-4xl px-4">
+            <h2 className="text-3xl font-bold text-studio-ink sm:text-4xl">Why it is hard to judge your own face shape</h2>
+            <p className="mt-4 text-studio-muted">
+              Most people struggle to identify their face shape because it requires looking at the
+              face objectively — which is difficult when the face is your own. Hair styling,
+              glasses, head tilting, and camera distance all distort what you see.
+            </p>
+            <div className="mt-8 grid gap-6 md:grid-cols-2">
               <div className="rounded-2xl border border-studio-rule bg-studio-wash p-6">
-                <h2 className="text-xl font-bold text-studio-ink">Why it is hard to judge yourself</h2>
+                <h3 className="text-xl font-bold text-studio-ink">Why the mirror misleads you</h3>
                 <ul className="mt-4 space-y-3 text-sm text-studio-muted">
                   {[
                     "You are used to your own face, so you read it as a whole instead of as proportions — widths and ratios blur together.",
@@ -219,104 +258,36 @@ export default function WhatIsMyFaceShapePage() {
                 </ul>
               </div>
               <div className="rounded-2xl border border-studio-rule bg-studio-wash p-6">
-                <h2 className="text-xl font-bold text-studio-ink">What you will do on this page</h2>
-                <ol className="mt-4 space-y-3 text-sm text-studio-muted">
+                <h3 className="text-xl font-bold text-studio-ink">Common misjudgments and fixes</h3>
+                <ul className="mt-4 space-y-3">
                   {[
-                    "Step 1 — observe your outline in a mirror under even light.",
-                    "Step 2 — trace your outline from a straight-on photo so proportions become visible.",
-                    "Step 3 — compare four features: forehead width, cheekbone width, jaw width, and face length.",
-                    "Then match your four numbers against the six-shape table and its decision rules.",
-                  ].map((item, i) => (
-                    <li key={i} className="flex items-start gap-3">
-                      <span className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-studio-forest" />
-                      {item}
-                    </li>
+                    { title: "Hair covering the outline", desc: "Bangs or side hair hide forehead width and jaw shape — always pull hair back first." },
+                    { title: "Camera angle distortion", desc: "Selfies taken above or below eye level stretch or compress the jaw and forehead; shoot at eye level." },
+                    { title: "Confusing round with oval", desc: "Round means length ≈ width with soft curves; oval is visibly longer than wide." },
+                    { title: "Judging from the chin alone", desc: "A pointed chin can appear on heart, diamond, and even oval faces — judge the full outline." },
+                    { title: "Weight and facial hair effects", desc: "Softness from weight change or a beard changes the visible outline but not the underlying bone structure; judge from the clean-shaven, hair-back baseline when possible." },
+                  ].map((item) => (
+                    <li key={item.title} className="rounded-xl border border-studio-rule bg-studio-wash px-4 py-3 text-sm text-studio-muted"><strong className="text-studio-ink">{item.title}.</strong> {item.desc}</li>
                   ))}
-                </ol>
+                </ul>
               </div>
             </div>
-
             <SectionCTA
-              heading="Skip the guessing"
-              copy="If you would rather have your forehead, cheekbones, jaw, and face length measured for you, open the free face shape detector here — it runs entirely in your browser and nothing is stored."
-            />
-            <div className="mt-8 rounded-xl border border-studio-rule bg-studio-wash p-6 sm:p-8">
-              <h2 className="text-2xl font-bold text-studio-ink">Use the detector to verify your answer</h2>
-              <p className="mt-2 text-sm text-studio-muted">
-                After you finish the guide, upload one clear, front-facing photo to the existing
-                in-browser detector. It measures your proportions and returns your result on the
-                same page.
-              </p>
-              <div className="mt-5">
-                <DetectButton
-                  className="inline-flex items-center gap-2 rounded-full bg-studio-forest px-6 py-2.5 text-sm font-semibold text-white transition hover:bg-studio-forest"
-                >
-                  Open the detector and get my result <span aria-hidden="true">&rarr;</span>
-                </DetectButton>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <section className="relative isolate overflow-hidden bg-studio-wash py-20">
-          <div className="mx-auto max-w-4xl px-4">
-            <p className="text-xs font-semibold uppercase tracking-[0.3em] text-studio-link">Step 1</p>
-            <h2 className="mt-3 text-3xl font-bold text-studio-ink sm:text-4xl">Observe Your Face in a Mirror</h2>
-            <ul className="mt-6 space-y-3">
-              {[
-                "Pull your hair back fully so the hairline and jaw outline are visible, and remove glasses.",
-                "Face a mirror straight on, in even front lighting, with a neutral expression and your head level.",
-                "Note your first impression: does your face look longer than it is wide? Where does it look widest — forehead, cheekbones, or jaw?",
-                "Write the impression down before you move on; a first read is useful to compare against the traced result later.",
-              ].map((item, i) => (
-                <li key={i} className="flex items-start gap-3 rounded-xl border border-studio-rule bg-studio-wash px-4 py-3 text-sm text-studio-muted">
-                  <span className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-studio-forest" />
-                  {item}
-                </li>
-              ))}
-            </ul>
-            <p className="mt-6 text-sm text-studio-muted">
-              The mirror gives you a starting read, not a final answer — the outline you see is
-              still influenced by the pose you happen to hold.
-            </p>
-            <SectionCTA
-              heading="Get a second opinion in seconds"
-              copy="Mirror impressions can be biased. Choose a clear front-facing photo and get an instant, private face shape read — free, no account needed, nothing leaves your device."
+              heading="Cross-check your shortlist"
+              copy="Compare your manual read with a landmark-based result from one clear, front-facing photo. Pose, lighting, and covered features can still affect the analysis, so treat it as styling guidance rather than a definitive label."
             />
           </div>
         </section>
 
+        {/* Section 2 */}
         <section className="relative isolate overflow-hidden bg-studio-wash py-20">
           <div className="mx-auto max-w-4xl px-4">
-            <p className="text-xs font-semibold uppercase tracking-[0.3em] text-studio-link">Step 2</p>
-            <h2 className="mt-3 text-3xl font-bold text-studio-ink sm:text-4xl">Trace Your Face From a Photo</h2>
-            <ul className="mt-6 space-y-3">
-              {[
-                "Take a straight-on photo at eye level in good light, hair pulled back, neutral face — no smiling, no head tilt.",
-                "Print it or open it in any drawing app and trace along the outline of your face from hairline to chin.",
-                "The traced silhouette makes proportions much easier to judge than a live reflection — you can compare width at different heights without moving.",
-                "Optionally draw horizontal guide lines at the hairline, cheekbone points, and jaw corners to read relative widths at a glance.",
-              ].map((item, i) => (
-                <li key={i} className="flex items-start gap-3 rounded-xl border border-studio-rule bg-studio-wash px-4 py-3 text-sm text-studio-muted">
-                  <span className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-studio-forest" />
-                  {item}
-                </li>
-              ))}
-            </ul>
-            <SectionCTA
-              heading="Let the detector do the tracing"
-              copy="Our detector reads 478 facial landmarks from your photo and compares your proportions automatically. All analysis happens on your device — your photo never leaves the page."
-            />
-          </div>
-        </section>
-
-        <section className="relative isolate overflow-hidden bg-studio-wash py-20">
-          <div className="mx-auto max-w-4xl px-4">
-            <p className="text-xs font-semibold uppercase tracking-[0.3em] text-studio-link">Step 3</p>
-            <h2 className="mt-3 text-3xl font-bold text-studio-ink sm:text-4xl">Compare Your Four Key Features</h2>
+            <h2 className="text-3xl font-bold text-studio-ink sm:text-4xl">Measure your face in 4 steps</h2>
             <p className="mt-4 text-studio-muted">
-              Face shape is judged from four measurements. Take them off your traced photo so the
-              numbers come from the same image:
+              Pull all hair back so the hairline and jaw outline are fully visible, remove glasses,
+              and use a straight-on photo taken at eye level in even light with a neutral
+              expression. Take every measurement from the same photo — tracing your outline from
+              the photo first makes the widths much easier to read than a live mirror reflection.
             </p>
             <ol className="mt-6 space-y-3">
               {[
@@ -342,6 +313,12 @@ export default function WhatIsMyFaceShapePage() {
                 ].map((q, i) => <li key={i} className="text-sm text-studio-muted">• {q}</li>)}
               </ul>
             </div>
+            <p className="mt-6 text-sm text-studio-muted">
+              No measuring tape? Write down your first impression instead: does your face look
+              longer than it is wide, and where does it look widest — forehead, cheekbones, or jaw?
+              Compare that impression against the shape table below, then validate with the
+              detector before acting on it.
+            </p>
             <SectionCTA
               heading="Do not want to measure by hand?"
               copy="The free detector returns your forehead, cheekbone, and jaw ratios plus your length-to-width number in one pass — the same four numbers this guide walks you through."
@@ -349,10 +326,11 @@ export default function WhatIsMyFaceShapePage() {
           </div>
         </section>
 
+        {/* Section 3 */}
         <section className="relative isolate overflow-hidden bg-studio-wash py-20">
           <div className="mx-auto max-w-5xl px-4">
             <div className="mb-12 text-center">
-              <h2 className="text-3xl font-bold text-studio-ink sm:text-4xl">Six Face Shapes: Quick-Reference Table</h2>
+              <h2 className="text-3xl font-bold text-studio-ink sm:text-4xl">The 6 face shapes at a glance</h2>
               <p className="mt-4 text-lg text-studio-muted">Match your four measurements against the six common face shapes</p>
             </div>
             <div className="overflow-x-auto">
@@ -434,63 +412,54 @@ export default function WhatIsMyFaceShapePage() {
                 ))}
               </div>
             </div>
+            <div className="mt-12">
+              <h3 className="text-2xl font-bold text-studio-ink">6-Question Face Shape Self-Test</h3>
+              <p className="mt-4 text-studio-muted">Answer these after your measurements to get a candidate shape before using the detector.</p>
+              <ol className="mt-6 space-y-3">
+                {[
+                  "Is your face clearly longer than it is wide? No points to round or square; yes points to oval, oblong, heart, or diamond.",
+                  "Which band is widest? Forehead points to heart, cheekbones to diamond or oval, and evenly matched sides to round or square.",
+                  "Is your jawline sharply angular? That points to square; a smooth curve points to oval or round.",
+                  "Is your jaw narrow with a pointed chin? That points to heart or diamond.",
+                  "Are your forehead and jaw similar widths with a squared chin? That points to square.",
+                  "Are the three widths similar while the face is visibly long? That points to oblong; if the face is equally long and wide, round is the tie-breaker.",
+                ].map((question, i) => (
+                  <li key={i} className="rounded-xl border border-studio-rule bg-studio-wash px-4 py-3 text-sm text-studio-muted">
+                    <strong className="text-studio-ink">{i + 1}.</strong> {question}
+                  </li>
+                ))}
+              </ol>
+              <p className="mt-6 text-sm text-studio-muted">Your first candidate is a hypothesis, not a final label. Use the detector next to validate it.</p>
+            </div>
           </div>
         </section>
 
+        {/* Section 4 */}
         <section className="relative isolate overflow-hidden bg-studio-wash py-20">
           <div className="mx-auto max-w-4xl px-4">
-            <h2 className="text-3xl font-bold text-studio-ink sm:text-4xl">6-Question Face Shape Self-Test</h2>
-            <p className="mt-4 text-studio-muted">Answer these after your measurements to get a candidate shape before using the detector.</p>
-            <ol className="mt-6 space-y-3">
-              {[
-                "Is your face clearly longer than it is wide? No points to round or square; yes points to oval, oblong, heart, or diamond.",
-                "Which band is widest? Forehead points to heart, cheekbones to diamond or oval, and evenly matched sides to round or square.",
-                "Is your jawline sharply angular? That points to square; a smooth curve points to oval or round.",
-                "Is your jaw narrow with a pointed chin? That points to heart or diamond.",
-                "Are your forehead and jaw similar widths with a squared chin? That points to square.",
-                "Are the three widths similar while the face is visibly long? That points to oblong; if the face is equally long and wide, round is the tie-breaker.",
-              ].map((question, i) => (
-                <li key={i} className="rounded-xl border border-studio-rule bg-studio-wash px-4 py-3 text-sm text-studio-muted">
-                  <strong className="text-studio-ink">{i + 1}.</strong> {question}
-                </li>
-              ))}
-            </ol>
-            <p className="mt-6 text-sm text-studio-muted">Your first candidate is a hypothesis, not a final label. Use the detector next to validate it.</p>
-          </div>
-        </section>
-
-        <section className="relative isolate overflow-hidden bg-studio-wash py-20">
-          <div className="mx-auto max-w-4xl px-4">
-            <h2 className="text-3xl font-bold text-studio-ink sm:text-4xl">Verify Your Result With the Face Shape Detector</h2>
-            <p className="mt-4 text-studio-muted">Use one clear, front-facing photo. The in-browser detector measures the same landmarks and returns a result you can compare with your self-test.</p>
+            <h2 className="text-3xl font-bold text-studio-ink sm:text-4xl">Use the detector: get your shape from a photo</h2>
+            <p className="mt-4 text-studio-muted">
+              Manual checks are reliable when the lighting is good and you can see your full face
+              straight on. For a faster, more consistent read, upload one clear, front-facing photo
+              to the homepage face shape detector: it locates your facial landmarks, measures face
+              length, forehead width, cheekbone width, and jaw width, and returns your six-shape
+              result with relative scores on the same page.
+            </p>
             <DetectButton className="mt-6 inline-flex items-center gap-2 rounded-full bg-studio-forest px-6 py-2.5 text-sm font-semibold text-white transition hover:bg-studio-forest">
               Open the Detector and Get My Result <span aria-hidden="true">&rarr;</span>
             </DetectButton>
-            <p className="mt-3 text-xs text-studio-muted">The photo is analyzed on your device and is never uploaded.</p>
-          </div>
-        </section>
-
-        <section className="relative isolate overflow-hidden bg-studio-wash py-20">
-          <div className="mx-auto max-w-4xl px-4">
-            <h2 className="text-3xl font-bold text-studio-ink sm:text-4xl">Common Misjudgments and Fixes</h2>
-            <ul className="mt-6 space-y-3">
-              {[
-                { title: "Hair covering the outline", desc: "Bangs or side hair hide forehead width and jaw shape — always pull hair back first." },
-                { title: "Camera angle distortion", desc: "Selfies taken above or below eye level stretch or compress the jaw and forehead; shoot at eye level." },
-                { title: "Confusing round with oval", desc: "Round means length ≈ width with soft curves; oval is visibly longer than wide." },
-                { title: "Judging from the chin alone", desc: "A pointed chin can appear on heart, diamond, and even oval faces — judge the full outline." },
-                { title: "Weight and facial hair effects", desc: "Softness from weight change or a beard changes the visible outline but not the underlying bone structure; judge from the clean-shaven, hair-back baseline when possible." },
-              ].map((item) => (
-                <li key={item.title} className="rounded-xl border border-studio-rule bg-studio-wash px-4 py-3 text-sm text-studio-muted"><strong className="text-studio-ink">{item.title}.</strong> {item.desc}</li>
-              ))}
+            <ul className="mt-6 space-y-2 text-sm text-studio-muted">
+              <li>• The photo is analyzed on your device and is never uploaded or stored.</li>
+              <li>• Near-ties are reported as probabilities, not a single forced label.</li>
+              <li>• If the tool and your self-check disagree, retry with a level, evenly lit photo before choosing styling advice.</li>
             </ul>
-            <SectionCTA heading="Cross-check your shortlist" copy="Compare your manual read with a landmark-based result from one clear, front-facing photo. Pose, lighting, and covered features can still affect the analysis, so treat it as styling guidance rather than a definitive label." />
           </div>
         </section>
 
+        {/* Section 5 */}
         <section className="relative isolate overflow-hidden bg-studio-wash py-20">
           <div className="mx-auto max-w-4xl px-4">
-            <h2 className="text-3xl font-bold text-studio-ink sm:text-4xl">Haircuts, Beards, and Glasses by Face Shape</h2>
+            <h2 className="text-3xl font-bold text-studio-ink sm:text-4xl">Haircuts that fit each shape</h2>
             <p className="mt-4 text-studio-muted">Use your confirmed shape to choose styles that work with your proportions. These general ideas are a starting point, not a prescription.</p>
             <div className="mt-6 grid gap-6 md:grid-cols-2">
               {[
@@ -511,9 +480,10 @@ export default function WhatIsMyFaceShapePage() {
           </div>
         </section>
 
+        {/* Section 6 */}
         <section className="relative isolate overflow-hidden bg-studio-wash py-20">
           <div className="mx-auto max-w-4xl px-4">
-            <div className="mb-12 text-center"><h2 className="text-3xl font-bold text-studio-ink sm:text-4xl">Frequently Asked Questions</h2><p className="mt-4 text-lg text-studio-muted">“What shape is my face?” and other questions about this self-test</p></div>
+            <div className="mb-12 text-center"><h2 className="text-3xl font-bold text-studio-ink sm:text-4xl">FAQ</h2><p className="mt-4 text-lg text-studio-muted">&ldquo;What shape is my face?&rdquo; and other questions about this self-test</p></div>
             <div className="space-y-4">
               {faqs.map((faq) => (
                 <details key={faq.question} className="rounded-2xl border border-studio-rule bg-studio-wash px-6 py-4">
@@ -529,7 +499,7 @@ export default function WhatIsMyFaceShapePage() {
           <div className="mx-auto max-w-4xl px-4">
             <div className="rounded-xl border border-studio-rule bg-studio-mist from-lime-400/10 via-emerald-400/5 to-transparent p-8">
               <h2 className="text-2xl font-bold text-studio-ink sm:text-3xl">Confirm what your face shape is — free, in your browser</h2>
-              <p className="mt-3 text-sm text-studio-muted sm:text-base">Open the free detector here: it identifies your face shape among oval, round, square, heart, diamond, and oblong, then suggests haircuts, beards, and glasses that fit your proportions. 100% in-browser — the photo is analyzed on your device and nothing is uploaded or stored. The shape result itself is always free; styling upgrades are entirely optional.</p>
+              <p className="mt-3 text-sm text-studio-muted sm:text-base">Open the free detector here: it identifies your face shape among oval, round, square, heart, diamond, and oblong, then suggests haircuts, beards, and glasses that fit your proportions. 100% in-browser — the photo is analyzed on your device and nothing is uploaded or stored.</p>
               <DetectButton className="mt-6 inline-flex items-center gap-2 rounded-full bg-studio-forest px-6 py-2.5 text-sm font-semibold text-white transition hover:bg-studio-forest">Detect My Face Shape Now <span aria-hidden="true">&rarr;</span></DetectButton>
               <p className="mt-3 text-xs text-studio-muted">No upload, no account, no paywall on this guide.</p>
             </div>
@@ -539,9 +509,9 @@ export default function WhatIsMyFaceShapePage() {
                 {[
                   { title: "Find My Face Shape: The 4-Step At-Home Self-Test", description: "Want to find your face shape without a tool? The homepage's at-home self-test walks through taking the right photo, tracing your outline, reading your results, and an FAQ — then hands off to the detector.", href: "/" },
                   { title: "Face Shape Guide: All Six Shapes Explained", description: "Compare every face shape with men's and women's hairstyle and glasses suggestions, then come back here to confirm your own proportions.", href: "/face-shape-guide" },
+                  { title: "Face Shape Quiz", description: "Prefer a question-based check? Take the free face shape quiz, then confirm the result with the detector.", href: "/guides/face-shape-quiz" },
                   { title: "Face Shape Detector Online", description: "Open the in-browser detector page and go straight to a photo-based reading.", href: "/face-shape-detector-online" },
                   { title: "Face Shape Detector for Men", description: "Male-first path for haircut, beard, and glasses decisions once your shape is confirmed.", href: "/face-shape-detector-for-men" },
-                  { title: "Face Shape Types Explained", description: "Review all six face shape categories and key differences in one place.", href: "/blog/face-shape-types-explained" },
                   { title: "How to Tell Your Face Shape From a Selfie", description: "Quick selfie-based method to validate your first face shape guess.", href: "/blog/how-to-tell-your-face-shape-from-a-selfie" },
                 ].map((link) => (
                   <Link key={link.href} href={link.href} className="group rounded-2xl border border-studio-rule bg-studio-wash p-8 transition-all hover:border-studio-rule hover:bg-studio-mint">
