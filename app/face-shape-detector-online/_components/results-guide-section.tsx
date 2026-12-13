@@ -1,3 +1,5 @@
+import Link from "next/link"
+
 export function ResultsGuide() {
   const shapes = [
     {
@@ -38,7 +40,7 @@ export function ResultsGuide() {
         <div className="text-center mb-12">
           <h2 className="text-3xl font-bold text-studio-ink sm:text-4xl">How to Read Your Results: Traits of Each Face Shape</h2>
           <p className="mt-4 text-lg text-studio-muted">
-            The online face reader shows a top shape plus probability scores across all six shapes. Here is what each label means.
+            After the face shape detector online finishes analyzing your photo, it does not just print one label. You see a top shape plus probability scores across all six shapes, and a measurement table with your length-to-width ratio and the relative widths of your forehead, cheekbones, and jaw. Read the table first: a length-to-width ratio near 1.5 points to oval or oblong, near 1.0 to round or square, and a strongly tapered chin points to heart or diamond. Then use the trait descriptions below to sanity-check the top score against what you see in the mirror.
           </p>
         </div>
         <div className="space-y-6">
@@ -53,7 +55,7 @@ export function ResultsGuide() {
           ))}
         </div>
         <p className="mt-8 text-center text-lg text-studio-muted">
-          If two shapes score close together, your proportions sit on the border between them — compare the traits above against your top two scores and use the measurement table in the result panel as a tiebreaker.
+          If two shapes score close together, your proportions sit on the border between them — compare the traits above against your top two scores and use the measurement table in the result panel as a tiebreaker. For a second opinion, measure the same four widths and your face length with a tape measure and follow the step-by-step method on <Link href="/what-is-my-face-shape" className="text-studio-link underline underline-offset-4">what is my face shape</Link>; when the manual check agrees with the detector, you can treat the result as settled.
         </p>
       </div>
     </section>

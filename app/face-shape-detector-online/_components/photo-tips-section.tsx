@@ -46,7 +46,7 @@ export function PhotoTips() {
         <div className="text-center mb-12">
           <h2 className="text-3xl font-bold text-studio-ink sm:text-4xl">How to Take a Photo That Measures Accurately</h2>
           <p className="mt-4 text-lg text-studio-muted">
-            The scanner is only as good as the photo you give it. Follow these six habits before you upload.
+            The scanner is only as good as the photo you give it. This face shape detector online measures four things from your picture — face length, forehead width, cheekbone width, and jaw width — plus how angular the jaw and chin are. Each habit below protects one of those measurements, so follow all six before you upload.
           </p>
         </div>
         <div className="grid gap-8 md:grid-cols-2">
@@ -63,6 +63,9 @@ export function PhotoTips() {
             </div>
           ))}
         </div>
+        <p className="mt-8 text-center text-lg text-studio-muted">
+          If your first result surprises you, retake the photo following the tips above before assuming the detector is wrong — a tilted head or a fringe covering the forehead is the most common reason a reading does not match the mirror.
+        </p>
       </div>
     </section>
   )

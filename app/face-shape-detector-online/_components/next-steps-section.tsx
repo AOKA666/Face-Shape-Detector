@@ -32,7 +32,7 @@ export function NextSteps() {
         <div className="text-center mb-12">
           <h2 className="text-3xl font-bold text-studio-ink sm:text-4xl">Next Steps: Haircut and Glasses Guides</h2>
           <p className="mt-4 text-lg text-studio-muted">
-            Once the scanner shows your shape, these guides turn the result into an actual styling decision.
+            Once the scanner shows your shape, the fastest path is: read the measurement table, confirm your top score in the results section above, then open the guide that matches it. These pages turn your face shape detector online result into an actual haircut or glasses decision — no sign-up needed.
           </p>
         </div>
         <div className="grid gap-6 md:grid-cols-3">

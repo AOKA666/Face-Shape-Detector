@@ -34,6 +34,21 @@ export function FAQOnline() {
       answer:
         "Yes, our online face shape detector is completely free to use with no hidden fees, subscriptions, or premium features locked behind a paywall.",
     },
+    {
+      question: "Can I double-check the result with a tape measure?",
+      answer:
+        "Yes. Measure your face length, forehead, cheekbones, and jaw width, then compare the ratios to the detector's reading. Our what is my face shape guide walks through the four measurements step by step, and when both methods agree the result is very reliable.",
+    },
+    {
+      question: "Why did I get a different shape than on another site or app?",
+      answer:
+        "Different tools weigh proportions differently, and some classify from a single ratio. Compare the measurement table here against your top two scores instead of only the label, and retake the photo following the shooting tips above if the two results disagree.",
+    },
+    {
+      question: "How many photos should I test?",
+      answer:
+        "One good photo is usually enough, but trying two or three shots taken on different days is a free way to confirm the result. If the top shape stays the same across photos, you can trust it when choosing haircuts or glasses.",
+    },
   ]
   return (
     <section className="relative isolate overflow-hidden py-20 bg-studio-wash">
