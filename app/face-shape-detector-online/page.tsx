@@ -5,6 +5,10 @@ import { ComparisonSection } from "./_components/comparison-section"
 import { UseCases } from "./_components/use-cases"
 import { InternalLinks } from "./_components/internal-links"
 import { FAQOnline } from "./_components/faq-online"
+import { DetectorTopSection } from "./_components/detector-top-section"
+import { PhotoTips } from "./_components/photo-tips-section"
+import { ResultsGuide } from "./_components/results-guide-section"
+import { NextSteps } from "./_components/next-steps-section"
 import { AppverseFooter } from "@/components/appverse-footer"
 import { FaceDetectorCTA } from "@/components/face-detector-cta"
 import Script from "next/script"
@@ -76,9 +80,13 @@ export default function OnlinePage() {
       <main className="min-h-[100dvh] text-studio-ink">
         <SiteHeader />
         <HeroOnline />
+        <DetectorTopSection />
         <WhyOnlineMatters />
         <ComparisonSection />
         <UseCases />
+        <PhotoTips />
+        <ResultsGuide />
+        <NextSteps />
         <section className="mx-auto max-w-6xl px-4">
           <FaceDetectorCTA
             title="Prepare a Photo for Free Face Shape Analysis"
