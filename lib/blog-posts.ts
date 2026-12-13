@@ -19,7 +19,6 @@ export type BlogPost = {
 const BLOG_FILES = [
   "how-to-tell-your-face-shape-from-a-selfie.md",
   "what-face-shape-do-i-have-a-simple-step-by-step-guide.md",
-  "face-shape-types-explained.md",
   "how-to-measure-your-face-shape.md",
   "oval-vs-round-face.md",
   "heart-vs-diamond-face-shape.md",
@@ -52,35 +51,24 @@ const RELATED_POSTS: Record<string, string[]> = {
   "what-face-shape-do-i-have-a-simple-step-by-step-guide": [
     "how-to-tell-your-face-shape-from-a-selfie",
     "how-to-measure-your-face-shape",
-    "face-shape-types-explained",
     "oval-vs-round-face",
-  ],
-  "face-shape-types-explained": [
-    "what-face-shape-do-i-have-a-simple-step-by-step-guide",
-    "how-to-measure-your-face-shape",
-    "oval-vs-round-face",
-    "heart-vs-diamond-face-shape",
   ],
   "how-to-measure-your-face-shape": [
     "what-face-shape-do-i-have-a-simple-step-by-step-guide",
-    "face-shape-types-explained",
     "oval-vs-round-face",
     "heart-vs-diamond-face-shape",
   ],
   "oval-vs-round-face": [
-    "face-shape-types-explained",
     "how-to-measure-your-face-shape",
     "best-hairstyles-for-round-face-shape",
     "best-glasses-for-your-face-shape",
   ],
   "heart-vs-diamond-face-shape": [
-    "face-shape-types-explained",
     "best-hairstyles-for-heart-face-shape",
     "best-hairstyles-for-diamond-face-shape",
     "best-glasses-for-your-face-shape",
   ],
   "best-glasses-for-your-face-shape": [
-    "face-shape-types-explained",
     "best-sunglasses-for-your-face-shape",
     "best-hats-for-your-face-shape",
     "what-face-shape-do-i-have-a-simple-step-by-step-guide",
@@ -88,13 +76,11 @@ const RELATED_POSTS: Record<string, string[]> = {
   "best-sunglasses-for-your-face-shape": [
     "best-glasses-for-your-face-shape",
     "best-hats-for-your-face-shape",
-    "face-shape-types-explained",
     "what-face-shape-do-i-have-a-simple-step-by-step-guide",
   ],
   "best-hats-for-your-face-shape": [
     "best-sunglasses-for-your-face-shape",
     "best-glasses-for-your-face-shape",
-    "face-shape-types-explained",
     "what-face-shape-do-i-have-a-simple-step-by-step-guide",
   ],
   "best-hairstyles-for-round-face-shape": [
@@ -113,7 +99,6 @@ const RELATED_POSTS: Record<string, string[]> = {
     "best-hairstyles-for-square-face-shape",
     "best-hairstyles-for-heart-face-shape",
     "best-glasses-for-your-face-shape",
-    "face-shape-types-explained",
   ],
   "best-hairstyles-for-heart-face-shape": [
     "heart-vs-diamond-face-shape",
@@ -131,7 +116,6 @@ const RELATED_POSTS: Record<string, string[]> = {
     "best-hairstyles-for-round-face-shape",
     "best-hairstyles-for-square-face-shape",
     "best-hairstyles-for-diamond-face-shape",
-    "face-shape-types-explained",
   ],
   "best-haircuts-for-oval-face-male": [
     "worst-haircuts-for-oval-faces-male",
@@ -143,19 +127,16 @@ const RELATED_POSTS: Record<string, string[]> = {
     "best-haircuts-for-oval-face-male",
     "best-beard-styles-for-oval-face-male",
     "oval-vs-oblong-face-male",
-    "face-shape-types-explained",
   ],
   "best-haircuts-for-oblong-face-male": [
     "worst-haircuts-for-long-face-men",
     "oval-vs-oblong-face-male",
     "best-hairstyles-for-oblong-face-shape",
-    "face-shape-types-explained",
   ],
   "worst-haircuts-for-long-face-men": [
     "best-haircuts-for-oblong-face-male",
     "oval-vs-oblong-face-male",
     "best-hairstyles-for-oblong-face-shape",
-    "face-shape-types-explained",
   ],
   "best-beard-styles-for-oval-face-male": [
     "best-haircuts-for-oval-face-male",
@@ -167,10 +148,8 @@ const RELATED_POSTS: Record<string, string[]> = {
     "best-haircuts-for-oval-face-male",
     "best-haircuts-for-oblong-face-male",
     "worst-haircuts-for-long-face-men",
-    "face-shape-types-explained",
   ],
   "best-beard-styles-for-your-face-shape": [
-    "face-shape-types-explained",
     "best-glasses-for-your-face-shape",
     "best-hairstyles-for-square-face-shape",
     "what-face-shape-do-i-have-a-simple-step-by-step-guide",
@@ -179,7 +158,6 @@ const RELATED_POSTS: Record<string, string[]> = {
     "how-to-tell-your-face-shape-from-a-selfie",
     "how-to-measure-your-face-shape",
     "what-face-shape-do-i-have-a-simple-step-by-step-guide",
-    "face-shape-types-explained",
   ],
 }
 
