@@ -11,18 +11,18 @@ export const dynamic = "force-static"
 const PAGE_URL = "https://www.yourface.online/what-is-my-face-shape"
 
 export const metadata: Metadata = {
-  title: "What Is My Face Shape? A 3-Step Self-Test",
+  title: "What Is My Face Shape? Measure It in 3 Steps at Home",
   description:
-    "Measure forehead, cheekbones, jaw and face length, then match them to six shapes with decision rules — and confirm the result with the in-browser detector.",
+    "Find out what face shape you have in three steps at home: measure forehead, cheekbones, jaw and face length, match them to the six shapes, then confirm with the free in-browser detector.",
   alternates: {
     canonical: PAGE_URL,
   },
   openGraph: {
     type: "article",
     url: PAGE_URL,
-    title: "What Is My Face Shape? A 3-Step Self-Test",
+    title: "What Is My Face Shape? Measure It in 3 Steps at Home",
     description:
-      "Measure forehead, cheekbones, jaw and face length, then match them to six shapes with decision rules — and confirm the result with the in-browser detector.",
+      "Find out what face shape you have in three steps at home: measure forehead, cheekbones, jaw and face length, match them to the six shapes, then confirm with the free in-browser detector.",
   },
 }
 
@@ -192,7 +192,7 @@ export default function WhatIsMyFaceShapePage() {
         <section className="relative isolate overflow-hidden bg-studio-wash py-20">
           <div className="mx-auto max-w-4xl px-4">
             <div className="text-center">
-              <h1 className="text-3xl font-bold text-studio-ink sm:text-4xl">What Is My Face Shape? A 3-Step Self-Test</h1>
+              <h1 className="text-3xl font-bold text-studio-ink sm:text-4xl">What Is My Face Shape? Measure It in 3 Steps at Home</h1>
               <p className="mx-auto mt-4 max-w-2xl text-lg text-studio-muted">
                 To identify your face shape, compare face length with width, find the widest part
                 of your face, then check your jawline. Shorter, curved outlines suggest round;
@@ -201,7 +201,7 @@ export default function WhatIsMyFaceShapePage() {
               </p>
               <p className="mx-auto mt-3 max-w-2xl text-base text-studio-muted">
                 You cannot determine your individual shape from a description alone. Use the
-                four-step measurement guide below to compare your proportions without a tool,
+                three-step measurement guide below to compare your proportions without a tool,
                 or choose a photo in the free browser-local detector for a six-shape result,
                 relative scores, and facial measurements. Near-ties are normal.
               </p>
@@ -282,19 +282,17 @@ export default function WhatIsMyFaceShapePage() {
         {/* Section 2 */}
         <section className="relative isolate overflow-hidden bg-studio-wash py-20">
           <div className="mx-auto max-w-4xl px-4">
-            <h2 className="text-3xl font-bold text-studio-ink sm:text-4xl">Measure your face in 4 steps</h2>
+            <h2 className="text-3xl font-bold text-studio-ink sm:text-4xl">Measure your face shape at home in 3 steps</h2>
             <p className="mt-4 text-studio-muted">
-              Pull all hair back so the hairline and jaw outline are fully visible, remove glasses,
-              and use a straight-on photo taken at eye level in even light with a neutral
-              expression. Take every measurement from the same photo — tracing your outline from
-              the photo first makes the widths much easier to read than a live mirror reflection.
+              You only need one clear photo, a measuring tape (or tracing paper), and the three
+              steps below. Work from a hair-back, clean-shaven baseline so styling does not mask
+              your real proportions.
             </p>
             <ol className="mt-6 space-y-3">
               {[
-                { title: "Forehead width", desc: "Straight distance across the widest part of the forehead, above the brow bones." },
-                { title: "Cheekbone width", desc: "Across the most prominent cheekbone points — usually the widest band of the face." },
-                { title: "Jaw width", desc: "Across the mandibular angles below both ears; also note whether the jawline is soft/curved or sharp/angular." },
-                { title: "Face length", desc: "Vertical distance from mid-hairline to chin tip, compared against the maximum face width as a ratio." },
+                { title: "Step 1 · Prep a straight-on photo", desc: "Pull all hair back so the hairline and jaw outline are fully visible, remove glasses, and shoot at eye level in even light with a neutral expression. Use the same photo for every measurement — tracing your outline first makes the widths much easier to read than a live mirror reflection." },
+                { title: "Step 2 · Take the four measurements", desc: "Forehead width across the widest part above the brow bones; cheekbone width across the most prominent points (usually the widest band); jaw width across the mandibular angles below both ears, noting whether it reads soft/curved or sharp/angular; and face length from mid-hairline to chin tip, compared against the maximum width as a ratio." },
+                { title: "Step 3 · Match the numbers to a shape", desc: "Compare length versus width, find which band is widest, and read the jawline using the decision questions and the six-shape table below — then confirm the shortlist with the detector." },
               ].map((item, i) => (
                 <li key={item.title} className="flex items-start gap-3 rounded-xl border border-studio-rule bg-studio-wash px-4 py-3 text-sm text-studio-muted">
                   <span className="mt-0.5 font-bold text-studio-link">{i + 1}.</span>
@@ -477,6 +475,46 @@ export default function WhatIsMyFaceShapePage() {
               <div className="rounded-2xl border border-studio-rule bg-studio-wash p-6"><h3 className="text-xl font-bold text-studio-ink">Beard direction</h3><p className="mt-2 text-sm text-studio-muted">Round faces often benefit from vertical definition; long faces can use width at the cheeks; diamond faces can benefit from volume near the chin.</p></div>
               <div className="rounded-2xl border border-studio-rule bg-studio-wash p-6"><h3 className="text-xl font-bold text-studio-ink">Eyeglass direction</h3><p className="mt-2 text-sm text-studio-muted">Match frame width to your widest facial band and use height or angle to reinforce the shape you want to emphasize.</p></div>
             </div>
+          </div>
+        </section>
+
+        {/* Merged from the retired /what-face-shape-do-i-have guide */}
+        <section className="relative isolate overflow-hidden bg-studio-wash py-20">
+          <div className="mx-auto max-w-4xl px-4">
+            <h2 className="text-3xl font-bold text-studio-ink sm:text-4xl">What face shape do I have? The quick answer</h2>
+            <p className="mt-4 text-studio-muted">
+              This section absorbs the retired what-face-shape-do-i-have guide, so everything it
+              covered now lives on this page. The short version: look at a straight-on photo with
+              your hair pulled back and ask three questions in order — is your face clearly longer
+              than it is wide; which band is widest (forehead, cheekbones, or an even line all the
+              way down); and is your jaw soft, sharp, or narrow into a pointed chin. Match the
+              pattern to the six shapes above and you have your answer.
+            </p>
+            <div className="mt-6 grid gap-4 md:grid-cols-2">
+              {[
+                { title: "Clearly longer than wide", desc: "Oval, oblong, heart, or diamond. Forehead widest → heart. Cheekbones clearly widest with narrower forehead and jaw → diamond. Even side widths with a soft jaw → oblong; a gentle taper → oval." },
+                { title: "Length roughly equal to width", desc: "Round or square. A continuous soft curve through the cheeks and jaw → round; sharp corners with an even forehead-to-jaw line → square." },
+                { title: "Narrow jaw with a pointed chin", desc: "Heart or diamond. Compare the upper face: the widest forehead reads heart, the widest cheekbones read diamond." },
+                { title: "Still between two shapes", desc: "Keep both as a shortlist and break the tie with length, then validate with the detector — near-ties are common and reported as probabilities." },
+              ].map((item) => (
+                <div key={item.title} className="rounded-2xl border border-studio-rule bg-studio-wash p-6">
+                  <h3 className="text-lg font-bold text-studio-ink">{item.title}</h3>
+                  <p className="mt-2 text-sm text-studio-muted">{item.desc}</p>
+                </div>
+              ))}
+            </div>
+            <p className="mt-6 text-sm text-studio-muted">
+              Prefer answering questions instead of measuring? The{" "}
+              <Link href="/guides/face-shape-quiz" className="text-studio-link underline hover:text-studio-link">
+                face shape quiz
+              </Link>{" "}
+              walks through the same comparisons as a short self-test — take it first, then confirm
+              the result with the detector below.
+            </p>
+            <SectionCTA
+              heading="Want a second opinion on your quick answer?"
+              copy="Run one clear, front-facing photo through the free detector and compare its six-shape probabilities with the quick answer above."
+            />
           </div>
         </section>
 
