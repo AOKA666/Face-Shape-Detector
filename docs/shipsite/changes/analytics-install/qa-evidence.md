@@ -21,7 +21,7 @@ Data lines:
 
 Data lines:
 
-- PASS: `components/analytics-tags.tsx` imports `siteConfig` from `@/lib/site-config.json` and reads only `siteConfig.analyticsTags`; no analytics id is hardcoded in any component and no id is read from `process.env` at build time (the legacy `NEXT_PUBLIC_GA_ID` / `GTM-PQH3TFZL` scripts in `app/layout.tsx` predate this change and are outside this task's writable scope).
+- PASS: `components/analytics-tags.tsx` imports `siteConfig` from `@/lib/site-config.json` and reads only `siteConfig.analyticsTags`; no analytics id is hardcoded in any component and no id is read from `process.env` at build time (the legacy `NEXT_PUBLIC_GA_ID` / `GTM-PQH3TFZL` / hardcoded-Clarity / Ahrefs scripts and the GTM noscript iframe were removed from `app/layout.tsx` in the build-repair task, and `lib/site-config.json` was committed there — it was the missing module the build reported).
 - PASS: the component is a single `"use client"` component rendering `null`, gated on `process.env.NEXT_PUBLIC_BUILD_ENV === "production"` inside `useEffect` — never active on preview/dev builds.
 - PASS: GA4 bootstrap written as ordinary effect code (`window.dataLayer`, `window.gtag`, `gtag("js", new Date())`, `gtag("config", tags.ga4)`) then `https://www.googletagmanager.com/gtag/js?id=${tags.ga4}`.
 - PASS: Clarity bootstrap (`window.clarity` queue function) then `https://www.clarity.ms/tag/${tags.clarity}`.
@@ -37,3 +37,9 @@ Data lines:
 - run_qa_checks data lines cover both required checks; all lines PASS under static inspection of the pinned snapshot.
 - `run_qa_checks` itself is executed by the deterministic runtime / repository CI after handover; this document records the evidence, not a self-reported run.
 - Final acceptance ("the live home page loads plausible, cloudflare, site_events") is ready for post-release production verification by Shipsite's read of the production page.
+
+## Build repair (task_preview_repair_chganalyticsc0a5c132_0)
+
+- PASS: the reported build blocker is fixed at its named source — `components/analytics-tags.tsx` imports `@/lib/site-config.json`, and `lib/site-config.json` is now committed with exactly the owner's current `analyticsTags` (`ga4`, `cloudflare`, `plausible`); the Plausible src/domain stay config-only and are never written into code.
+- PASS: per the Change's instruction to replace any id written into a component or read from the environment at build time, the legacy hardcoded GTM script (and its noscript iframe), the hardcoded Clarity script, the Ahrefs analytics script and the `NEXT_PUBLIC_GA_ID` GA4 scripts were removed from `app/layout.tsx`; the config-driven `AnalyticsTags` component is now the only analytics the layout loads — production builds only, never preview.
+- The build/type check itself is executed by the deterministic runtime after handover; this document records the repair, not a self-reported run.
