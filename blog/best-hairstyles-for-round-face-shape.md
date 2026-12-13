@@ -166,5 +166,5 @@ If you are not sure whether your face is round or oval, use a face shape detecto
 - Start with our [face shape detector online](/face-shape-detector-online) to confirm whether your shape is round or oval.
 - Prefer uploading an existing picture? [Detect your face shape from a photo](/face-shape-detector-from-photo) before committing to a haircut.
 - Compare this with [Best Hairstyles for Square Face Shape](/blog/best-hairstyles-for-square-face-shape) to avoid misclassification between rounded and angular patterns.
-- For complete shape identification, use [what face shape do I have](/what-face-shape-do-i-have).
-- Validate category boundaries using [Face Shape Types Explained](/blog/face-shape-types-explained).
+- For complete shape identification, use [what face shape do I have](/what-is-my-face-shape).
+- Validate category boundaries using [Face Shape Types Explained](/face-shape-guide).

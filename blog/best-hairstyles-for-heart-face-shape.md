@@ -24,7 +24,7 @@ You likely have a heart face if:
 - Your face tapers downward
 - Your cheekbones may also stand out
 
-If you are not fully sure, compare it with [heart vs diamond face shape](/blog/heart-vs-diamond-face-shape) or use [what face shape do I have](/what-face-shape-do-i-have).
+If you are not fully sure, compare it with [heart vs diamond face shape](/blog/heart-vs-diamond-face-shape) or use [what face shape do I have](/what-is-my-face-shape).
 
 ## Best Hairstyles for Heart Face Shape
 
