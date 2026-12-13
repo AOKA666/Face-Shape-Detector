@@ -69,13 +69,8 @@ const shapeRows = [
 
 const relatedLinks = [
   [
-    "What Face Shape Do I Have?",
-    "Use a visual self-check to narrow down your shape.",
-    "/what-face-shape-do-i-have",
-  ],
-  [
     "What Is My Face Shape?",
-    "Compare mirror, photo-tracing, and four-feature methods.",
+    "Use a visual self-check to narrow down your shape — mirror observation, photo tracing, and a four-feature comparison.",
     "/what-is-my-face-shape",
   ],
   [

@@ -279,6 +279,43 @@ export default function FaceShapeGuidePage() {
         </div>
       </section>
 
+      {/* Merged from the retired face-shape-types-explained guide */}
+      <section className="relative isolate overflow-hidden bg-studio-wash py-20">
+        <div className="mx-auto max-w-4xl px-4">
+          <h2 className="text-2xl font-bold text-studio-ink sm:text-3xl">Fast self-check flow</h2>
+          <p className="mt-4 text-sm leading-7 text-studio-muted sm:text-base">
+            Face shape is not about perfection — it is about proportions: width, length, forehead
+            line, cheekbone prominence, and jawline angle. Knowing your type helps you choose
+            haircuts with better balance, glasses that complement your structure, and beard and
+            grooming direction. Run this quick check before reading the shape sections:
+          </p>
+          <ol className="mt-6 space-y-3">
+            {[
+              "Pull hair back and use a front-facing photo.",
+              "Compare face length versus width.",
+              "Identify your widest area: forehead, cheekbones, or jawline.",
+              "Check whether the jawline is soft, angular, or narrow.",
+              "Match the closest category above, then validate with AI.",
+            ].map((item, i) => (
+              <li key={item} className="flex items-start gap-3 rounded-xl border border-studio-rule bg-studio-wash px-4 py-3 text-sm text-studio-muted">
+                <span className="mt-0.5 font-bold text-studio-link">{i + 1}.</span>
+                <span>{item}</span>
+              </li>
+            ))}
+          </ol>
+          <div className="mt-8 rounded-2xl border border-studio-rule bg-studio-wash p-6">
+            <h3 className="text-lg font-bold text-studio-ink">Common misclassification pairs</h3>
+            <p className="mt-2 text-sm leading-7 text-studio-muted">
+              Round vs. oval, square vs. oblong, and heart vs. diamond are the pairs people switch
+              between most often. Compare face length first, then the widest band, then jawline
+              profile. If you keep landing between two categories, compare your manual checks with
+              a clean upload to the detector instead of guessing — that combination is usually the
+              most reliable.
+            </p>
+          </div>
+        </div>
+      </section>
+
       {/* Final conversion */}
       <section className="relative isolate overflow-hidden bg-studio-wash py-20">
         <div className="mx-auto max-w-4xl px-4">
