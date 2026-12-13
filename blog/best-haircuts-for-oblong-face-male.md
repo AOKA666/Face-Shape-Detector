@@ -44,7 +44,7 @@ One more habit worth avoiding: over-styling the crown. Lift at the crown is ofte
 
 ## Best Oblong Face Shape Hairstyles (and Ones to Skip)
 
-Here are the oblong face shape hairstyles that consistently work for men, followed by the ones that usually backfire.
+Searches for oblong face shape hairstyles male usually return the same handful of cuts. Here are the ones that consistently work for men, followed by the styles that usually backfire on a long face.
 
 ## 1. Textured Fringe
 
@@ -196,3 +196,7 @@ If your face shape sits between oval and oblong, confirm that first. A wrong cla
 - Read [Best Hairstyles for Oblong Face Shape](/blog/best-hairstyles-for-oblong-face-shape) for a broader guide.
 - Compare with [Worst Haircuts for Long Face Men](/blog/worst-haircuts-for-long-face-men).
 - Compare every face shape and styling option in the [face shape guide](/face-shape-guide).
+
+## Confirm Your Shape With the Detector Before the Next Cut
+
+Everything above only works if your face is actually oblong. Before booking the cut, upload a clear, front-facing photo to our [face shape detector online](/face-shape-detector-online) and get your shape in seconds. If the result comes back oblong or long, this list is your plan; if it comes back oval or square, read the matching guide instead. One quick photo check with the detector beats guessing at the mirror — and it is the difference between a balanced haircut and another stretched one.
