@@ -11,18 +11,18 @@ export const dynamic = "force-static"
 const PAGE_URL = "https://www.yourface.online/what-is-my-face-shape"
 
 export const metadata: Metadata = {
-  title: "What Is My Face Shape? A 3-Step Self-Test",
+  title: "What Is My Face Shape? Measure It in 3 Steps at Home",
   description:
-    "Measure forehead, cheekbones, jaw and face length, then match them to six shapes with decision rules — and confirm the result with the in-browser detector.",
+    "A 3-step measuring guide with a numbers table to find your face shape, plus an instant photo check to confirm the result.",
   alternates: {
     canonical: PAGE_URL,
   },
   openGraph: {
     type: "article",
     url: PAGE_URL,
-    title: "What Is My Face Shape? A 3-Step Self-Test",
+    title: "What Is My Face Shape? Measure It in 3 Steps at Home",
     description:
-      "Measure forehead, cheekbones, jaw and face length, then match them to six shapes with decision rules — and confirm the result with the in-browser detector.",
+      "A 3-step measuring guide with a numbers table to find your face shape, plus an instant photo check to confirm the result.",
   },
 }
 
@@ -192,7 +192,7 @@ export default function WhatIsMyFaceShapePage() {
         <section className="relative isolate overflow-hidden bg-studio-wash py-20">
           <div className="mx-auto max-w-4xl px-4">
             <div className="text-center">
-              <h1 className="text-3xl font-bold text-studio-ink sm:text-4xl">What Is My Face Shape? A 3-Step Self-Test</h1>
+              <h1 className="text-3xl font-bold text-studio-ink sm:text-4xl">What Is My Face Shape? Measure It in 3 Steps at Home</h1>
               <p className="mx-auto mt-4 max-w-2xl text-lg text-studio-muted">
                 To identify your face shape, compare face length with width, find the widest part
                 of your face, then check your jawline. Shorter, curved outlines suggest round;
