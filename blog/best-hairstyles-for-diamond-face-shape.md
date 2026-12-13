@@ -24,7 +24,7 @@ You likely have a diamond face if:
 - Your jawline is narrower
 - Your face may look more angular overall
 
-If you are unsure whether your face is heart or diamond, read [heart vs diamond face shape](/blog/heart-vs-diamond-face-shape) or check [what face shape do I have](/what-face-shape-do-i-have).
+If you are unsure whether your face is heart or diamond, read [heart vs diamond face shape](/blog/heart-vs-diamond-face-shape) or check [what face shape do I have](/what-is-my-face-shape).
 
 ## Best Hairstyles for Diamond Face Shape
 

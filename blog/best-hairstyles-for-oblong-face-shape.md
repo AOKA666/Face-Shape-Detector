@@ -23,7 +23,7 @@ You likely have an oblong face if:
 - Your forehead, cheekbones, and jawline are fairly similar in width
 - Your facial outline looks straighter than round or heart shapes
 
-If you are unsure whether you are oval or oblong, start with [face shape types explained](/blog/face-shape-types-explained) or use [what face shape do I have](/what-face-shape-do-i-have).
+If you are unsure whether you are oval or oblong, start with [face shape types explained](/face-shape-guide) or use [what face shape do I have](/what-is-my-face-shape).
 
 ## Best Hairstyles for Oblong Face Shape
 
