@@ -5,7 +5,9 @@
  * document.head on the production build only. Renders nothing.
  *
  * Every id and domain is read from measurementSettings.analyticsTags, so changing a
- * tag never needs a code change. No vendor bootstrap is written as script
+ * tag never needs a code change; the Clarity project id comes from the site's
+ * own settings API (site_settings in the Worker's D1), with the local tag as
+ * a fallback. No vendor bootstrap is written as script
  * text: each one is ordinary code inside the effect.
  */
 
@@ -74,6 +76,45 @@ function appendTag(
   document.head.appendChild(script)
 }
 
+/** Clarity project id as the site's settings API (GET /api/_site/events) serves it. */
+type SiteSettingsResponse = {
+  clarity_id?: string
+}
+
+/**
+ * Loads Clarity with the id the site's settings API serves (site_settings in
+ * the Worker's D1). When the API answers without an id yet, the local
+ * analyticsTags value keeps the script loading, so measurement never
+ * regresses while the setting is being seeded.
+ */
+async function loadClarity(localId: string | undefined): Promise<void> {
+  let clarityId = ""
+  try {
+    const response = await fetch("/api/_site/events", { cache: "no-store" })
+    if (response.ok) {
+      const settings = (await response.json()) as SiteSettingsResponse
+      if (typeof settings.clarity_id === "string") {
+        clarityId = settings.clarity_id.trim()
+      }
+    }
+  } catch {
+    // The settings route is unreachable: the fallback below still applies.
+  }
+
+  if (!clarityId && localId) clarityId = localId.trim()
+  if (!clarityId) return
+
+  // Queue calls until the script arrives, exactly as Clarity's snippet does.
+  if (typeof window.clarity !== "function") {
+    const clarityQueue: ClarityQueue = (...args: unknown[]): void => {
+      clarityQueue.q = clarityQueue.q || []
+      clarityQueue.q.push(args)
+    }
+    window.clarity = clarityQueue
+  }
+  appendTag("clarity", CLARITY_SRC + encodeURIComponent(clarityId), "async")
+}
+
 export default function AnalyticsTags(): null {
   useEffect(() => {
     if (process.env.NODE_ENV !== "production") return
@@ -94,17 +135,10 @@ export default function AnalyticsTags(): null {
       appendTag("ga4", GA4_SRC + encodeURIComponent(ga4), "async")
     }
 
-    // Microsoft Clarity
-    if (tags.clarity) {
-      if (typeof window.clarity !== "function") {
-        const clarityQueue: ClarityQueue = (...args: unknown[]): void => {
-          clarityQueue.q = clarityQueue.q || []
-          clarityQueue.q.push(args)
-        }
-        window.clarity = clarityQueue
-      }
-      appendTag("clarity", CLARITY_SRC + encodeURIComponent(tags.clarity), "async")
-    }
+    // Microsoft Clarity: the configured project id is served by the site's
+    // own settings API (site_settings in the Worker's D1); the local tag is
+    // only a fallback while no id is stored yet.
+    void loadClarity(tags.clarity)
 
     // Google Tag Manager
     if (tags.gtm) {

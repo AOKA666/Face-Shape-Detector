@@ -59,6 +59,16 @@ export function useSubmitViewInPage({
             }
             if (variant) payload.variant = variant
             if (tool) payload.tool = tool
+
+            // Mirror into Clarity exactly as lib/site-events.ts does, so this
+            // call that bypasses the single helper still lands in the funnel.
+            try {
+              window.clarity?.("event", "submit_view")
+              window.clarity?.("set", "funnel_step", "submit_view")
+            } catch {
+              // A missing or failing Clarity integration must not break tracking.
+            }
+
             track("submit_view", payload)
             firedIdsRef.current.add(analysisId)
           }, STABLE_MS)
