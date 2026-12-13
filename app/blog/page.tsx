@@ -44,7 +44,6 @@ const hubSections: HubSection[] = [
     slugs: [
       "what-face-shape-do-i-have-a-simple-step-by-step-guide",
       "how-to-tell-your-face-shape-from-a-selfie",
-      "face-shape-types-explained",
       "best-glasses-for-your-face-shape",
     ],
   },
@@ -55,7 +54,6 @@ const hubSections: HubSection[] = [
     slugs: [
       "what-face-shape-do-i-have-a-simple-step-by-step-guide",
       "how-to-tell-your-face-shape-from-a-selfie",
-      "face-shape-types-explained",
       "how-to-measure-your-face-shape",
       "oval-vs-round-face",
       "heart-vs-diamond-face-shape",
