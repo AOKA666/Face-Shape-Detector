@@ -1,12 +1,13 @@
 import { SiteHeader } from "@/components/site-header"
 import { HeroMen } from "./_components/hero-men"
 import { CommonMaleFaceShapes } from "./_components/common-male-face-shapes"
+import { HowToTakeAccuratePhotoMen } from "./_components/how-to-take-accurate-photo-men"
 import { HairstylesByFaceShapeMen } from "./_components/hairstyles-by-face-shape-men"
-import { WhyFaceShapeMattersMen } from "./_components/why-face-shape-matters-men"
-import { InternalLinksMen } from "./_components/internal-links-men"
+import { BeardsByFaceShapeMen } from "./_components/beards-by-face-shape-men"
+import { RealExamplePhotoToResultMen } from "./_components/real-example-photo-to-result-men"
+import { MisjudgmentsAndFixesMen } from "./_components/misjudgments-and-fixes-men"
 import { FAQMen } from "./_components/faq-men"
 import { AppverseFooter } from "@/components/appverse-footer"
-import { FaceDetectorCTA } from "@/components/face-detector-cta"
 import Script from "next/script"
 import type { Metadata } from "next"
 
@@ -29,15 +30,10 @@ export default function MenPage() {
     "@id": "https://www.yourface.online/face-shape-detector-for-men",
     name: "Face Shape Detector for Men | Find the Best Cut & Style",
     description:
-      "Use our AI face shape detector for men for more accurate face shape analysis and discover better hairstyles, beard styles, and glasses choices.",
+      "Use the face types men detector flow on this page: identify your face shape from a photo, then pick haircuts, beards, and glasses that fit your proportions.",
     url: "https://www.yourface.online/face-shape-detector-for-men",
     applicationCategory: "UtilityApplication",
     operatingSystem: "Any",
-    offers: {
-      "@type": "Offer",
-      price: "0",
-      priceCurrency: "USD",
-    },
   }
 
   const faqStructuredData = {
@@ -68,6 +64,22 @@ export default function MenPage() {
           text: "It can. Pointed or chin-heavy beard shapes usually add vertical length, while wider and more controlled beard shapes can add balance. That matters a lot for oblong, round, and oval faces.",
         },
       },
+      {
+        "@type": "Question",
+        name: "Does hair affect the result?",
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: "Yes. Long fringes, big curls, or heavy volume can make face shape harder to read. Use a clear front-facing photo with your forehead, cheekbones, and jawline visible.",
+        },
+      },
+      {
+        "@type": "Question",
+        name: "How do I choose glasses for my face shape?",
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: "Start with proportion. Square faces often suit rounder frames, round faces usually need more structure, and oval faces can handle most frame shapes. Use face shape first, then refine by style preference.",
+        },
+      },
     ],
   }
 
@@ -77,23 +89,11 @@ export default function MenPage() {
         <SiteHeader />
         <HeroMen />
         <CommonMaleFaceShapes />
+        <HowToTakeAccuratePhotoMen />
         <HairstylesByFaceShapeMen />
-        <WhyFaceShapeMattersMen />
-        <section className="mx-auto max-w-6xl px-4">
-          <FaceDetectorCTA
-            title="Upload a Photo to Detect Your Face Shape"
-            description="Use the AI face shape detector to choose better men's haircuts, beard shapes, and glasses with less guesswork."
-            ctaText="Try the Face Shape Detector"
-            href="/face-shape-detector-online"
-          />
-          <FaceDetectorCTA
-            title="Need Haircut Ideas by Face Shape?"
-            description="Go straight to the men's haircut hub if you already know your face shape and want faster style direction."
-            ctaText="Browse Men's Haircuts by Face Shape"
-            href="/mens-hairstyles-by-face-shape"
-          />
-        </section>
-        <InternalLinksMen />
+        <BeardsByFaceShapeMen />
+        <RealExamplePhotoToResultMen />
+        <MisjudgmentsAndFixesMen />
         <FAQMen />
         <AppverseFooter hasDetector />
       </main>
