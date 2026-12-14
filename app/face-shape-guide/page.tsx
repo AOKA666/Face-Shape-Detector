@@ -159,7 +159,11 @@ export default function FaceShapeGuidePage() {
             <Link href="/what-is-my-face-shape" className="text-studio-link underline hover:text-studio-link">
               guided face shape self-test
             </Link>{" "}
-            to compare your proportions and separate lookalike shapes, or{" "}
+            to compare your proportions and separate lookalike shapes, take the{" "}
+            <Link href="/guides/face-shape-quiz" className="text-studio-link underline hover:text-studio-link">
+              face shape quiz
+            </Link>{" "}
+            for a question-based version, or{" "}
             <DetectButton className="text-studio-link underline hover:text-studio-link">
               choose a photo here
             </DetectButton>{" "}

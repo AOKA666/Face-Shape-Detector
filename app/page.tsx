@@ -220,6 +220,9 @@ function FindMyFaceShapeContent() {
             for frame choices. Torn between two shapes? The complete{' '}
             <Link href="/face-shape-guide" className="text-studio-link underline hover:text-studio-link">face shape guide</Link>{' '}
             compares all six side by side with identification checks and styling direction for each.
+            Still unsure after measuring? The{' '}
+            <Link href="/guides/face-shape-quiz" className="text-studio-link underline hover:text-studio-link">face shape quiz</Link>{' '}
+            turns the same checks into a short question-based test.
           </p>
         </div>
 
