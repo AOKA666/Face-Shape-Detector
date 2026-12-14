@@ -35,9 +35,9 @@ export function FAQMen() {
     <section className="relative isolate overflow-hidden py-20 bg-studio-wash">
       <div className="mx-auto max-w-4xl px-4">
         <div className="text-center mb-12">
-          <h2 className="text-3xl font-bold text-studio-ink sm:text-4xl">Frequently Asked Questions</h2>
+          <h2 className="text-3xl font-bold text-studio-ink sm:text-4xl">常见问题 · Frequently Asked Questions</h2>
           <p className="mt-4 text-lg text-studio-muted">
-            Common questions about face shape analysis for men
+            Common questions about the face types men detector, photo accuracy, and men&apos;s styling results
           </p>
         </div>
         <div className="max-w-3xl mx-auto">
