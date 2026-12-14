@@ -11,18 +11,18 @@ export const dynamic = "force-static"
 const PAGE_URL = "https://www.yourface.online/what-is-my-face-shape"
 
 export const metadata: Metadata = {
-  title: "What Is My Face Shape? Measure It in 3 Steps at Home",
+  title: "What Is My Face Shape? Photo Check or 4-Step Self-Test",
   description:
-    "Find out what face shape you have in three steps at home: measure forehead, cheekbones, jaw and face length, match them to the six shapes, then confirm with the free in-browser detector.",
+    "Use the photo detector or a 4-step self-test to find your face shape, then see what oval, round, square and heart mean for your style.",
   alternates: {
     canonical: PAGE_URL,
   },
   openGraph: {
     type: "article",
     url: PAGE_URL,
-    title: "What Is My Face Shape? Measure It in 3 Steps at Home",
+    title: "What Is My Face Shape? Photo Check or 4-Step Self-Test",
     description:
-      "Find out what face shape you have in three steps at home: measure forehead, cheekbones, jaw and face length, match them to the six shapes, then confirm with the free in-browser detector.",
+      "Use the photo detector or a 4-step self-test to find your face shape, then see what oval, round, square and heart mean for your style.",
   },
 }
 
