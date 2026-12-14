@@ -1,8 +1,11 @@
 import { SiteHeader } from "@/components/site-header"
 import { HeroMen } from "./_components/hero-men"
 import { CommonMaleFaceShapes } from "./_components/common-male-face-shapes"
+import { PhotoTipsMen } from "./_components/photo-tips-men"
 import { HairstylesByFaceShapeMen } from "./_components/hairstyles-by-face-shape-men"
 import { WhyFaceShapeMattersMen } from "./_components/why-face-shape-matters-men"
+import { RealExamplesMen } from "./_components/real-examples-men"
+import { MisjudgmentsMen } from "./_components/misjudgments-men"
 import { InternalLinksMen } from "./_components/internal-links-men"
 import { FAQMen } from "./_components/faq-men"
 import { AppverseFooter } from "@/components/appverse-footer"
@@ -16,7 +19,7 @@ export const dynamic = "force-static"
 export const metadata: Metadata = {
   title: "Face Shape Detector for Men | Photo & Style Guide",
   description:
-    "Explore face shape detection for men from a photo, plus haircut, beard and glasses ideas based on your face shape.",
+    "Upload a photo to the face types men detector and identify your face shape instantly, plus haircut, beard and glasses ideas based on your result.",
   alternates: {
     canonical: "https://www.yourface.online/face-shape-detector-for-men",
   },
@@ -27,9 +30,9 @@ export default function MenPage() {
     "@context": "https://schema.org",
     "@type": "WebApplication",
     "@id": "https://www.yourface.online/face-shape-detector-for-men",
-    name: "Face Shape Detector for Men | Find the Best Cut & Style",
+    name: "Face Types Men Detector | Find the Best Cut & Style",
     description:
-      "Use our AI face shape detector for men for more accurate face shape analysis and discover better hairstyles, beard styles, and glasses choices.",
+      "Use our AI face types men detector from a photo for accurate face shape analysis and discover better hairstyles, beard styles, and glasses choices.",
     url: "https://www.yourface.online/face-shape-detector-for-men",
     applicationCategory: "UtilityApplication",
     operatingSystem: "Any",
@@ -75,14 +78,27 @@ export default function MenPage() {
     <>
       <main className="min-h-[100dvh] text-studio-ink">
         <SiteHeader />
+        {/* 1. 首屏：上传照片即测脸型 */}
         <HeroMen />
+        {/* 2. 八种男性脸型快速对照 */}
         <CommonMaleFaceShapes />
-        <HairstylesByFaceShapeMen />
+        {/* 3. 如何拍出准确照片 */}
+        <PhotoTipsMen />
+        {/* 4. 你的脸型适合的发型 */}
+        <HairstylesByFaceShapeMen mode="hair" />
+        {/* 5. 你的脸型适合的胡型 */}
+        <HairstylesByFaceShapeMen mode="beard" />
         <WhyFaceShapeMattersMen />
+        {/* 6. 真实示例：从照片到结果 */}
+        <RealExamplesMen />
+        {/* 7. 常见误判与修正 */}
+        <MisjudgmentsMen />
+        {/* 8. 常见问题 */}
+        <FAQMen />
         <section className="mx-auto max-w-6xl px-4">
           <FaceDetectorCTA
-            title="Upload a Photo to Detect Your Face Shape"
-            description="Use the AI face shape detector to choose better men's haircuts, beard shapes, and glasses with less guesswork."
+            title="Upload a Photo to the Face Types Men Detector"
+            description="Use the site's own AI face shape detector to choose better men's haircuts, beard shapes, and glasses with less guesswork."
             ctaText="Try the Face Shape Detector"
             href="/face-shape-detector-online"
           />
@@ -94,7 +110,6 @@ export default function MenPage() {
           />
         </section>
         <InternalLinksMen />
-        <FAQMen />
         <AppverseFooter hasDetector />
       </main>
 

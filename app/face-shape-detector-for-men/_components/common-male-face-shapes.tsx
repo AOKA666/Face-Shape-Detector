@@ -2,7 +2,7 @@
 
 
 import { ShapePortrait } from "@/components/face-shapes-explained"
-import { Square, Circle } from "lucide-react"
+import { Square, Circle, Heart, Diamond, Triangle } from "lucide-react"
 
 // Custom rectangle icon since Rectangle doesn't exist in lucide-react
 function RectangleIcon({ className }: { className?: string }) {
@@ -45,15 +45,50 @@ export function CommonMaleFaceShapes() {
       description: "Longer than wide with a strong forehead and jaw. Can handle volume and length.",
       tips: ["Add width with side volume", "Avoid extra height on top", "Crew cuts work well"],
     },
+    {
+      icon: <Circle className="h-6 w-6 text-studio-link" />,
+      name: "Round Face",
+      image: "round-face.png",
+      description: "Full cheeks with a soft, curved jaw and similar width and length.",
+      tips: ["Add height on top", "Keep the sides tighter", "Avoid widths at the cheeks"],
+    },
+    {
+      icon: <Heart className="h-6 w-6 text-studio-link" />,
+      name: "Heart Face",
+      image: "heart-face.png",
+      description: "Wide forehead tapering to a narrow chin. Medium length balances the taper.",
+      tips: ["Try medium-length side-swept styles", "Light beard fullness widens the chin", "Avoid tight high fades"],
+    },
+    {
+      icon: <Diamond className="h-6 w-6 text-studio-link" />,
+      name: "Diamond Face",
+      image: "diamond-face.png",
+      description: "Prominent cheekbones with a narrower forehead and jaw.",
+      tips: ["Add fringe to soften cheekbones", "Avoid extra width at the cheeks", "Texture on top works well"],
+    },
+    {
+      icon: <Triangle className="h-6 w-6 text-studio-link" />,
+      name: "Triangle Face",
+      image: "triangle-face.png",
+      description: "Jaw wider than the forehead. Volume on top lifts the upper face.",
+      tips: ["Add volume on top", "Keep the sides short", "Avoid heavy jaw-area bulk"],
+    },
+    {
+      icon: <Triangle className="h-6 w-6 rotate-180 text-studio-link" />,
+      name: "Inverted Triangle Face",
+      image: "inverted-triangle-face.png",
+      description: "Forehead wider than the jaw with a pointed lower face.",
+      tips: ["Keep the crown low", "Light beard fullness balances the chin", "Avoid tall pompadours"],
+    },
   ]
 
   return (
     <section className="relative isolate overflow-hidden py-20 bg-studio-wash">
       <div className="mx-auto max-w-4xl px-4">
         <div className="text-center mb-12">
-          <h2 className="text-3xl font-bold text-studio-ink sm:text-4xl">Common Male Face Shapes</h2>
+          <h2 className="text-3xl font-bold text-studio-ink sm:text-4xl">八种男性脸型快速对照 · The 8 Male Face Types at a Glance</h2>
           <p className="mt-4 text-lg text-studio-muted">
-            Understanding your face shape is key to finding perfect hairstyle
+            The face types men detector compares your photo against these eight male face types. Skim the quick reference below, then upload a photo to see which one matches you.
           </p>
         </div>
         <div className="grid gap-8 md:grid-cols-3">
