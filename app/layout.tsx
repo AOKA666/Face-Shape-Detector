@@ -111,7 +111,7 @@ export default function RootLayout({
           `}
         </Script>
 
-        {/* Analytics configured in lib/measurement-settings.ts load once via AnalyticsTags. */}
+        {/* Owner analytics tags from lib/site-config.json load once via AnalyticsTags (production builds only). */}
 
         {/* Ahrefs Analytics */}
         <Script src="https://analytics.ahrefs.com/analytics.js" data-key="cQRMVPCUPVxrqZP+upBo4w" strategy="lazyOnload" />
