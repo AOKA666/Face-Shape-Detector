@@ -1,12 +1,11 @@
 import { SiteHeader } from "@/components/site-header"
 import { HeroFromPhoto } from "./_components/hero-from-photo"
 import { PhotoRequirements } from "./_components/photo-requirements"
-import { PrivacySecurity } from "./_components/privacy-security"
-import { SupportedPhotos } from "./_components/supported-photos"
+import { ResultGuide } from "./_components/result-guide"
+import { MisjudgmentFixes } from "./_components/misjudgment-fixes"
 import { InternalLinksFromPhoto } from "./_components/internal-links-from-photo"
 import { FAQFromPhoto } from "./_components/faq-from-photo"
 import { PHOTO_FAQS } from "./_components/photo-faqs"
-import { ResultGuide } from "./_components/result-guide"
 import { AppverseFooter } from "@/components/appverse-footer"
 import { FaceDetectorCTA } from "@/components/face-detector-cta"
 import Script from "next/script"
@@ -16,9 +15,9 @@ import type { Metadata } from "next"
 export const dynamic = "force-static"
 
 export const metadata: Metadata = {
-  title: "Face Shape Detector From Photo | Free AI Analysis",
+  title: "Face Shape from Photo – Free Detector & Photo Guide | YourFace",
   description:
-    "Analyze a photo free in your browser. Prepare a selfie, compare six face shape results, and understand scores, privacy, and limits before choosing a style.",
+    "Upload a photo and get your face shape from a photo in seconds — local browser analysis, quick photo tips, and a clear guide to your result.",
   alternates: {
     canonical: "https://www.yourface.online/face-shape-detector-from-photo",
   },
@@ -29,9 +28,9 @@ export default function FromPhotoPage() {
     "@context": "https://schema.org",
     "@type": "WebApplication",
     "@id": "https://www.yourface.online/face-shape-detector-from-photo",
-    name: "Face Shape Detector from Photo - Free Browser Analysis",
+    name: "Face Shape from Photo - Free Browser Analysis",
     description:
-      "Free local photo face shape analysis with six shape categories, relative measurements, and styling suggestions. Learn photo preparation, result interpretation, privacy, and limitations.",
+      "Free local face shape from photo analysis with six shape categories, relative measurements, and styling suggestions. Brief photo guidance, result interpretation, and answers to common questions.",
     url: "https://www.yourface.online/face-shape-detector-from-photo",
     applicationCategory: "UtilityApplication",
     operatingSystem: "Any",
@@ -59,21 +58,26 @@ export default function FromPhotoPage() {
     <>
       <main className="min-h-[100dvh] text-studio-ink">
         <SiteHeader />
+        {/* 1. Tool first screen: upload a photo, get your face shape */}
         <HeroFromPhoto />
+        {/* 2. How to take an accurate photo */}
         <PhotoRequirements />
+        {/* 3. Reading your result: face shapes compared */}
         <ResultGuide />
-        <PrivacySecurity />
-        <SupportedPhotos />
+        {/* 4. Common misjudgments and fixes */}
+        <MisjudgmentFixes />
+        {/* 5. FAQ */}
+        <FAQFromPhoto />
+        {/* 6. Test another photo */}
         <section className="mx-auto max-w-6xl px-4">
           <FaceDetectorCTA
-            title="Find Your Face Shape Online"
-            description="Run online face shape analysis in seconds and compare your result with hairstyle and glasses guides."
-            ctaText="Try the Face Shape Detector"
-            href="/face-shape-detector-online"
+            title="Test another photo"
+            description="Got a better shot? Choose a new photo and run the analysis again — the detector scores every upload fresh, in your browser."
+            ctaText="Choose another photo"
+            href="/face-shape-detector-from-photo"
           />
         </section>
         <InternalLinksFromPhoto />
-        <FAQFromPhoto />
         <AppverseFooter hasDetector />
       </main>
 

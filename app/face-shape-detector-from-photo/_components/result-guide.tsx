@@ -14,12 +14,10 @@ export function ResultGuide() {
   return (
     <section aria-labelledby="photo-results-heading" className="bg-studio-wash py-16 sm:py-20">
       <div className="mx-auto max-w-4xl px-4">
-        <h2 id="photo-results-heading" className="text-3xl font-bold text-studio-ink sm:text-4xl">What will a photo analysis tell me?</h2>
+        <h2 id="photo-results-heading" className="text-3xl font-bold text-studio-ink sm:text-4xl">Reading your result: the face shapes compared</h2>
         <p className="mt-4 leading-relaxed text-studio-muted">
-          The free browser tool returns a closest face shape, scores across six categories, relative facial measurements,
-          and styling suggestions. This page helps you prepare a usable photo and interpret that output; the{' '}
-          <Link href="/face-shape-detector-online" className="text-studio-link underline underline-offset-4">general online detector guide</Link>{' '}
-          explains browser access and using the tool without an app.
+          A face shape from photo analysis returns a closest match, relative scores across the six categories the detector measures, and styling suggestions. The six categories below are exactly what the tool compares — use them to sanity-check your output. For browser access details, see the{' '}
+          <Link href="/face-shape-detector-online" className="text-studio-link underline underline-offset-4">online detector guide</Link>.
         </p>
         <div className="mt-8 grid gap-4 sm:grid-cols-2">
           {shapes.map((shape) => (
@@ -32,33 +30,14 @@ export function ResultGuide() {
         <div className="mt-8 space-y-4 leading-relaxed text-studio-muted">
           <h3 className="text-2xl font-bold text-studio-ink">If two results are close</h3>
           <p>
-            Treat both as possible styling references, not conflicting diagnoses. The displayed probabilities are the
-            classifier&apos;s relative scores for this photo, not a measured guarantee of accuracy. Natural faces often
-            combine traits from more than one category. Width measurements are relative proportions, not millimeters
-            or eyeglass frame sizes.
-          </p>
-          <p>
-            Retake one neutral, front-facing photo in even light and compare the length, widest area, and jaw outline.
-            Do not keep changing angles to chase a preferred label. For a manual comparison, use the{' '}
+            Close scores mean mixed features, not a broken tool — the labels are broad styling categories, not a measured guarantee or a beauty ranking. Retake one neutral, front-facing photo in even light and compare face length, the widest area, and the jaw outline; for a manual check, use the{' '}
             <Link href="/what-is-my-face-shape" className="text-studio-link underline underline-offset-4">face shape self-check</Link>.
-            Then use the{' '}
-            <Link href="/blog/best-glasses-for-your-face-shape" className="text-studio-link underline underline-offset-4">glasses guide</Link>{' '}
-            to explore frame styles, with a real fitting before buying.
-          </p>
-          <h3 className="text-2xl font-bold text-studio-ink">Limits of a photo face reader</h3>
-          <p>
-            Camera perspective, head tilt, shadows, hair, beards, filters, and landmark detection errors can change the
-            apparent outline. A single 2D photo cannot establish an exact anatomical shape. These six labels are broad
-            styling categories, not a beauty ranking. This tool does not provide fortune telling, personality readings,
-            health assessments, or medical diagnoses.
           </p>
           <p>
-            If no face is found, try a clear image of one person with the full forehead and jaw visible. If model loading
-            fails, check your connection and retry in a current browser. No result is preferable to treating a poor photo
-            as a reliable measurement.
+            Camera perspective, head tilt, shadows, hair, beards, and filters can all change the apparent outline, and a single 2D photo cannot establish an exact anatomical shape. If no face is found or the model fails to load, fix the photo or connection and retry — no result is better than trusting a poor photo. The tool reads proportions only, never personality or health.
           </p>
           <DetectButton className="inline-flex rounded-full bg-studio-forest px-6 py-3 font-semibold text-white transition hover:bg-studio-forest focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-studio-link">
-            Open the free photo detector
+            Analyze a photo now
           </DetectButton>
         </div>
       </div>
