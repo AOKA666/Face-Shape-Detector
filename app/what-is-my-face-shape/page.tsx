@@ -13,7 +13,14 @@ const PAGE_URL = "https://www.yourface.online/what-is-my-face-shape"
 export const metadata: Metadata = {
   title: "What Is My Face Shape? Measure It in 3 Steps at Home",
   description:
-    "Find out what face shape you have in three steps at home: measure forehead, cheekbones, jaw and face length, match them to the six shapes, then confirm with the free in-browser detector.",
+    "How to find out your face shape at home: measure face length, forehead, cheekbones and jaw in four steps, read the decision thresholds against the six shapes, then cross-check the manual measurement with the free in-browser detector.",
+  keywords: [
+    "how to find out your face shape",
+    "how to determine face shape",
+    "how can i find out my face shape",
+    "how to know my face shape",
+    "face shape manual measurement",
+  ],
   alternates: {
     canonical: PAGE_URL,
   },
@@ -321,6 +328,132 @@ export default function WhatIsMyFaceShapePage() {
               heading="Do not want to measure by hand?"
               copy="The free detector returns your forehead, cheekbone, and jaw ratios plus your length-to-width number in one pass — the same four numbers this guide walks you through."
             />
+          </div>
+        </section>
+
+        {/* Manual measurement: four steps with a tape */}
+        <section className="relative isolate overflow-hidden bg-studio-wash py-20">
+          <div className="mx-auto max-w-4xl px-4">
+            <h2 className="text-3xl font-bold text-studio-ink sm:text-4xl">手动测量四步：脸长、额头宽、颧骨宽、下颌宽</h2>
+            <p className="mt-4 text-studio-muted">
+              If you are searching for how to find out your face shape with nothing more than a
+              soft tape and a mirror, these four steps give you every number the detector itself
+              measures. Work from a hair-back, glasses-off baseline, keep the tape level, and
+              write each number down before moving to the next.
+            </p>
+            <ol className="mt-6 space-y-3">
+              {[
+                { title: "Step 1 · 脸长 (face length)", desc: "Measure straight down the middle of the face from the midpoint of your hairline to the tip of your chin. If bangs hide the hairline, press a finger where the hairline begins and measure from there. Keep your head level — tilting the chin up adds phantom length." },
+                { title: "Step 2 · 额头宽 (forehead width)", desc: "Measure across the widest part of your forehead, about a finger's width above the outer ends of your eyebrows. Keep the tape horizontal and glance in the mirror to confirm it is not sloping." },
+                { title: "Step 3 · 颧骨宽 (cheekbone width)", desc: "Measure across the two most prominent points of your cheekbones, usually the widest band of the whole face. Feel for the bone with your fingertips first so you measure the bone's span rather than the soft tissue in front of it." },
+                { title: "Step 4 · 下颌宽 (jaw width)", desc: "Measure across the two mandibular angles just below the ears where the jawline turns toward the chin. Note how the corners feel: a sharp, squared corner reads square or oblong, a soft continuous curve reads round or oval, and a narrow jaw tapering into a pointed chin reads heart or diamond." },
+              ].map((item, i) => (
+                <li key={item.title} className="flex items-start gap-3 rounded-xl border border-studio-rule bg-studio-wash px-4 py-3 text-sm text-studio-muted">
+                  <span className="mt-0.5 font-bold text-studio-link">{i + 1}.</span>
+                  <span><strong className="text-studio-ink">{item.title}:</strong> {item.desc}</span>
+                </li>
+              ))}
+            </ol>
+            <p className="mt-6 text-sm text-studio-muted">
+              Anyone asking “how can I find out my face shape” without uploading a photo can stop
+              here: those four numbers are the same features the detector extracts, so the manual
+              route and the photo route answer the same question two ways.
+            </p>
+          </div>
+        </section>
+
+        {/* Judging the numbers: reference table and thresholds */}
+        <section className="relative isolate overflow-hidden bg-studio-wash py-20">
+          <div className="mx-auto max-w-5xl px-4">
+            <h2 className="text-3xl font-bold text-studio-ink sm:text-4xl">量完怎么判断：对照表与判定阈值</h2>
+            <p className="mt-4 text-studio-muted">
+              How to determine face shape from four numbers: divide face length by the widest of
+              your three widths to get the length ratio, then look at which band is widest and how
+              the jaw tapers. Apply the thresholds in this order:
+            </p>
+            <ol className="mt-6 space-y-3">
+              {[
+                "Length ratio first. Face length ÷ widest width ≥ 1.20 puts you in the long family (oval, oblong, heart, diamond); ≤ 1.15 puts you in the short family (round, square); 1.15–1.20 is the borderline band, so let the jaw and chin break the tie.",
+                "Widest band second. Forehead clearly widest → heart. Cheekbones clearly widest with a narrower forehead and jaw → diamond. Cheekbones only marginally widest with even sides → round or oval. All three widths within about 5% of each other → square or oblong.",
+                "Jaw and chin third. Jaw width below roughly 80% of the widest band with a pointed chin → heart or diamond. Sharp corners with an even forehead-to-jaw line → square. A soft continuous curve → round or oval.",
+              ].map((rule, i) => (
+                <li key={i} className="flex items-start gap-3">
+                  <span className="mt-0.5 font-bold text-studio-link">{i + 1}.</span>
+                  <span className="text-studio-muted">{rule}</span>
+                </li>
+              ))}
+            </ol>
+            <div className="mt-8 overflow-x-auto">
+              <table className="w-full border-collapse text-sm">
+                <thead>
+                  <tr className="border-b border-studio-rule">
+                    <th className="whitespace-nowrap px-3 py-3 text-left font-semibold text-studio-link">Shape</th>
+                    <th className="whitespace-nowrap px-3 py-3 text-left font-semibold text-studio-link">Typical length ÷ widest width</th>
+                    <th className="whitespace-nowrap px-3 py-3 text-left font-semibold text-studio-link">Deciding feature</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {[
+                    ["Oval", "≈ 1.20–1.22", "Cheekbones widest or near-widest, jaw gently rounded"],
+                    ["Round", "≈ 1.10–1.15", "Length and width nearly equal, soft curve through cheeks and jaw"],
+                    ["Square", "≈ 1.16–1.20", "Even widths with sharp jaw corners and a squared chin"],
+                    ["Heart", "≈ 1.22–1.25", "Forehead clearly widest, narrow jaw, pointed chin"],
+                    ["Diamond", "≈ 1.20–1.24", "Cheekbones clearly widest with narrower forehead and jaw"],
+                    ["Oblong", "≈ 1.22–1.28", "Visibly long with even forehead, cheekbone and jaw widths"],
+                  ].map(([shape, ratio, feature]) => (
+                    <tr key={shape} className="border-b border-studio-rule hover:bg-studio-wash">
+                      <td className="whitespace-nowrap px-3 py-3 font-semibold text-studio-link">{shape}</td>
+                      <td className="px-3 py-3 text-studio-muted">{ratio}</td>
+                      <td className="px-3 py-3 text-studio-muted">{feature}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <p className="mt-4 text-xs text-studio-muted">
+              The typical ranges above mirror the calibrated profiles behind the detector's
+              classifier, so a manual read and a photo-based read land on the same scale.
+            </p>
+          </div>
+        </section>
+
+        {/* The two most common measurement mistakes */}
+        <section className="relative isolate overflow-hidden bg-studio-wash py-20">
+          <div className="mx-auto max-w-4xl px-4">
+            <h2 className="text-3xl font-bold text-studio-ink sm:text-4xl">最常测错的两种情况</h2>
+            <div className="mt-6 grid gap-6 md:grid-cols-2">
+              {[
+                { title: "Measuring from a tilted or close-up selfie", desc: "A camera held above eye level stretches the forehead and compresses the jaw, and a close lens exaggerates the center of the face. Both push the length ratio upward, so a round face reads as oblong. Always measure from an eye-level, straight-on photo or a level mirror reflection." },
+                { title: "Letting hair cover the hairline", desc: "Bangs or swept side hair hide where the forehead really starts, so forehead width comes out too narrow and the face reads as diamond or heart. Pull all hair back — or pin it — before you take the forehead and length measurements." },
+              ].map((item) => (
+                <div key={item.title} className="rounded-2xl border border-studio-rule bg-studio-wash p-6">
+                  <h3 className="text-lg font-bold text-studio-ink">{item.title}</h3>
+                  <p className="mt-2 text-sm text-studio-muted">{item.desc}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* Skip the tape: photo-based detector cross-check */}
+        <section className="relative isolate overflow-hidden bg-studio-wash py-20">
+          <div className="mx-auto max-w-4xl px-4">
+            <h2 className="text-3xl font-bold text-studio-ink sm:text-4xl">不想量尺：拍照用检测器直接测</h2>
+            <p className="mt-4 text-studio-muted">
+              If a tape is not handy and your real question is “how to know my face shape” without
+              measuring anything, open the free detector: it locates your facial landmarks,
+              measures face length, forehead width, cheekbone width and jaw width from one photo,
+              and returns a six-shape result with relative scores. Because it reads the same four
+              numbers as the manual steps above, the photo result is the fastest way to cross-check
+              what you measured by hand — when both agree, you can trust the answer for haircut and
+              glasses decisions.
+            </p>
+            <DetectButton className="mt-6 inline-flex items-center gap-2 rounded-full bg-studio-forest px-6 py-2.5 text-sm font-semibold text-white transition hover:bg-studio-forest">
+              Open the Detector and Cross-Check My Measurements <span aria-hidden="true">&rarr;</span>
+            </DetectButton>
+            <p className="mt-3 text-xs text-studio-muted">
+              Runs entirely in your browser — the photo is analyzed on your device and never uploaded.
+            </p>
           </div>
         </section>
 
