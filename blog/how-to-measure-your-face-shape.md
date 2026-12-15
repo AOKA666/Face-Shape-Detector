@@ -13,163 +13,138 @@ tags:
 
 If you want a more accurate answer than pure guesswork, you need to measure your face shape.
 
-A lot of people misclassify themselves because they rely on vibes, hairstyle, or one flattering selfie. The better method is to compare a few visible proportions: forehead width, cheekbone width, jawline width, and face length.
+A lot of people misclassify themselves because they rely on vibes, hairstyle, or one flattering selfie. The better method is to compare a few visible proportions: face length, forehead width, cheekbone width, and jawline width. This guide walks you through those numbers in order, then shows you how to turn them into a face shape verdict — and how to double-check the result with a photo before you change your haircut.
 
-## Why Measuring Helps
+## 先给结论：四个数字定脸型
 
-Face shape is not about one feature alone. It comes from proportion.
+Face shape is not about one feature alone. It comes from proportion, and four numbers are enough to classify it:
 
-Measuring helps you:
+- **Face length** — hairline to chin. The single most important signal.
+- **Forehead width** — the widest part of your forehead.
+- **Cheekbone width** — highest point to highest point.
+- **Jawline width** — measured across the jaw, below the ears.
 
-- Separate round from oval
-- Separate heart from diamond
-- Understand whether your face is balanced or elongated
-- Choose better hairstyles, glasses, beard shapes, and styling decisions
+The short version of the verdict:
 
-If you are stuck between two categories, measurement usually clears it up.
+- Face clearly **longer than it is wide**, with similar widths at forehead, cheekbones, and jaw → likely **oblong**
+- Length and width **close**, soft jawline → likely **round**
+- All three widths **similar**, strong angular jaw, length and width close → likely **square**
+- Length the **longest** number, forehead slightly wider than jawline, softer jaw → likely **oval**
+- **Forehead clearly wider** than jawline, chin narrow or pointed → likely **heart**
+- **Cheekbones the widest** number, forehead and jawline narrower → likely **diamond**
 
-## What You Need
+If you are stuck between two categories, measurement usually clears it up. Measuring helps you separate round from oval, separate heart from diamond, and understand whether your face is balanced or elongated — which is exactly what decides whether a given haircut, glasses shape, or beard style will work for you.
 
-You can measure your face shape with:
+## 准备：软尺或一张银行卡
 
-- A soft measuring tape
+You need very little to measure your face shape:
+
+- A soft measuring tape (tailor's tape) — the easiest option
+- Or a rigid card, like a bank card, used as a straight edge plus a ruler
 - A mirror
-- Hair pulled back from your face
-- Or a clear front-facing photo
+- Hair pulled back from your face, or a clear front-facing photo
 
-If you want a faster check, you can also use a [face shape detector online](/face-shape-detector-online) to compare your manual result with AI output.
+If you use the bank-card method: hold the card flat against your forehead, cheekbones, or jaw, mark the width with your fingers, then measure that span against a ruler. It is slightly slower than a soft tape but just as accurate for comparing proportions.
 
-## The 4 Main Measurements
+You do not need perfect millimeters. What matters is the **relative** size of the four numbers, not their absolute values.
 
-## 1. Face Length
+## 第1步 量脸长
 
-Measure from the center of your hairline to the bottom of your chin.
+Measure from the center of your hairline straight down to the bottom of your chin. Keep the tape vertical and do not follow the curve of your face.
 
 This is the most important length signal.
-
-### What it tells you
 
 - If your face is much longer than it is wide, oval or oblong becomes more likely
 - If length and width are close, round or square becomes more likely
 
-## 2. Forehead Width
+Write the number down as your first of four values, or remember it as your baseline: every width comparison below is measured against face length.
 
-Measure across the widest part of your forehead, usually halfway between your eyebrows and hairline.
+## 第2步 量额头、颧骨、下颌宽
 
-### What it tells you
+Take the three width measurements in order, keeping the tape level each time.
+
+**Forehead width.** Measure across the widest part of your forehead, usually halfway between your eyebrows and hairline.
 
 - A wider forehead often points toward heart shape
 - If forehead width is close to cheekbone and jawline width, square or oval may be more likely
 
-## 3. Cheekbone Width
-
-Measure from the highest point of one cheekbone to the highest point of the other.
-
-### What it tells you
+**Cheekbone width.** Measure from the highest point of one cheekbone to the highest point of the other. Use the highest visible point, not the fullest cheek area.
 
 - If cheekbones are the widest part, diamond or oval may be more likely
-- Prominent cheekbones often create stronger facial contrast
 
-## 4. Jawline Width
-
-Measure from the base of your jaw below one ear to the middle of your chin, then double it.
-
-### What it tells you
+**Jawline width.** Measure from the base of your jaw below one ear to the middle of your chin, then double it.
 
 - A strong wide jawline often points toward square face shape
 - A narrower jawline compared with the forehead can indicate heart shape
 
-## How to Compare the Results
+## 对照表：数字→脸型
 
-Once you have the measurements, do not obsess over exact millimeters. Look at the pattern.
+Once you have the four numbers, do not obsess over exact millimeters. Look at the pattern.
 
-## Common patterns
-
-### Oval
+**Oval**
 
 - Face length is the longest measurement
 - Forehead slightly wider than jawline
 - Jawline softer than square
 
-### Round
+**Round**
 
 - Face length and width are similar
 - Cheekbones are often wide
 - Jawline is soft
 
-### Square
+**Square**
 
 - Forehead, cheekbones, and jawline are similar in width
 - Jawline is strong and angular
 - Face length and width are fairly close
 
-### Heart
+**Heart**
 
 - Forehead is wider than jawline
 - Chin is narrower or pointed
 - Face tapers downward
 
-### Diamond
+**Diamond**
 
 - Cheekbones are the widest point
 - Forehead and jawline are narrower
 - Chin may look pointed
 
-### Oblong
+**Oblong**
 
 - Face length is clearly greater than width
 - Forehead, cheekbones, and jawline can be fairly similar
 - Face appears longer and straighter overall
 
-## How to Measure Face Shape From a Photo
+If your pattern lands on oblong, take the numbers with you to [best haircuts for oblong face male](/blog/best-haircuts-for-oblong-face-male), which picks hairstyles specifically for a longer face; if it lands closer to oval or round, the same measurement logic tells you which of those guides to read instead.
 
-If you do not want to use a tape measure, you can use a photo.
+## 量不准的两种情况
 
-### Best setup
+Two situations account for most bad measurements. Check both before trusting your numbers.
 
-- Face the camera directly
-- Use neutral expression
-- Pull your hair away from the face
-- Avoid wide-angle distortion
-- Use even lighting
+**Hair is changing the outline.** Bangs and volume distort the true forehead width, and a low hairline reading can quietly shrink face length. Pull hair fully back off the forehead before you measure — otherwise your forehead width and face length are both wrong in the same direction.
 
-Then compare forehead, cheekbones, jawline, and total face length visually.
+**The angle is tilted.** Angled selfies change how wide the jaw and forehead appear, and an upward or downward tilt stretches or compresses face length. Measure facing a mirror straight on, or use a straight-on photo taken at eye level with even lighting and a neutral expression. Also avoid over-focusing on the chin alone: face shape is not just about whether your chin looks pointy.
 
-If you want help validating what you see, check [what face shape do I have](/what-face-shape-do-i-have) or use our [face shape detector from photo](/face-shape-detector-from-photo).
+If you measure twice and still get a borderline result — for example, length only slightly greater than width — treat it as a signal to confirm with a photo-based check instead of re-measuring a fifth time.
 
-## Common Measuring Mistakes
+## 用检测器核对
 
-### Letting hair change the outline
+Manual measurement is great if you want a more objective process, and AI detection is a fast second opinion on borderline cases. The smartest move is to use both.
 
-Bangs and volume distort the true forehead width.
+Here is the recommended sequence:
 
-### Measuring the wrong cheekbone area
+1. Finish the four measurements above and pick the closest pattern from the comparison table.
+2. Upload one clear, front-facing photo to our [face shape detector from photo](/face-shape-detector-from-photo) and let it analyze your proportions in the browser.
+3. Compare the detector's verdict with your manual result. If both say oblong — or both say oval — you can trust the answer and choose a hairstyle with confidence.
 
-Use the highest visible point, not the fullest cheek area.
+The photo detector needs no sign-up and works from a single selfie, as long as you face the camera directly, use a neutral expression, pull hair away from the face, and avoid wide-angle distortion.
 
-### Over-focusing on the chin only
-
-Face shape is not just about whether your chin looks pointy.
-
-### Using angled selfies
-
-Tilt changes how wide the jaw and forehead appear.
-
-## Manual Measurement vs AI Detection
-
-Manual measurement is great if you want a more objective process.
-
-AI tools help when you want:
-
-- Faster comparison
-- Facial landmark detection
-- Less self-bias
-- A second opinion on borderline cases
-
-The smartest move is to use both.
+Once your shape is confirmed, act on it: long faces should start with [best haircuts for oblong face male](/blog/best-haircuts-for-oblong-face-male), while a faster online check is available via our [face shape detector online](/face-shape-detector-online) and a guided walkthrough via [what face shape do I have](/what-face-shape-do-i-have).
 
 ## Final Takeaway
 
 If you want to measure your face shape properly, focus on four dimensions: face length, forehead width, cheekbone width, and jawline width. Once you compare those measurements as a pattern, your face shape becomes much easier to classify.
 
-Use manual measurement first, then confirm with a [face shape detector online](/face-shape-detector-online) if you want a faster second check.
+Use manual measurement first, then confirm with the [face shape detector from photo](/face-shape-detector-from-photo) so your next haircut starts from a shape you have actually verified.
