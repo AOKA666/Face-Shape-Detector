@@ -1,7 +1,11 @@
 export { analyzeFaceImage, type FaceImageInput } from "./detect"
 export { FaceShapeEngine, getSharedFaceEngine, type FaceEngineSource } from "./engine"
 export { FaceDetectError, type FaceDetectErrorCode } from "./errors"
-export { classifyFaceShape, type FaceShapeClassification } from "./classifier"
+export {
+  classifyFaceShape,
+  normalizeConfidencePercentages,
+  type FaceShapeClassification,
+} from "./classifier"
 export {
   computeFaceMeasurements,
   LANDMARK_INDICES,
@@ -15,5 +19,6 @@ export {
   type FaceAnalysisResult,
   type FaceMeasurements,
   type FaceRecommendations,
+  type FaceShapeConfidences,
   type FaceShapeKey,
 } from "./types"

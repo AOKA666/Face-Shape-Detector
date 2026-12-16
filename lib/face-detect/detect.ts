@@ -50,11 +50,13 @@ export async function analyzeFaceImage(input: FaceImageInput): Promise<FaceAnaly
       width: image.naturalWidth,
       height: image.naturalHeight,
     })
-    const { faceShape, probabilities } = classifyFaceShape(measurements)
+    const { faceShape, probabilities, confidences } = classifyFaceShape(measurements)
 
     return {
       shape: { faceShape },
       probabilities,
+      confidences,
+      confidence: confidences[faceShape],
       measurements,
       recommendations: getFaceRecommendations(faceShape),
     }

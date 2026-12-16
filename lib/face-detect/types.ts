@@ -42,11 +42,21 @@ export interface FaceRecommendations {
   glasses: string[]
 }
 
+/**
+ * Confidence percentages (0-100) for the six shapes. Values are whole numbers
+ * that sum to 100 so a UI can render them directly as "87%".
+ */
+export type FaceShapeConfidences = Record<FaceShapeKey, number>
+
 export interface FaceAnalysisResult {
   /** `shape.faceShape` matches the contract consumed by useResultView. */
   shape: { faceShape: FaceShapeKey }
   /** Probability distribution over the six face shapes; values sum to 1. */
   probabilities: Record<FaceShapeKey, number>
+  /** Confidence percentage (0-100) per shape; the six values sum to 100. */
+  confidences: FaceShapeConfidences
+  /** Confidence percentage of the primary shape (`shape.faceShape`). */
+  confidence: number
   measurements: FaceMeasurements
   recommendations: FaceRecommendations
 }

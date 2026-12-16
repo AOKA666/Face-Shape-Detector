@@ -1,8 +1,15 @@
-import { FACE_SHAPE_KEYS, type FaceMeasurements, type FaceShapeKey } from "./types"
+import {
+  FACE_SHAPE_KEYS,
+  type FaceMeasurements,
+  type FaceShapeConfidences,
+  type FaceShapeKey,
+} from "./types"
 
 export interface FaceShapeClassification {
   faceShape: FaceShapeKey
   probabilities: Record<FaceShapeKey, number>
+  /** Whole-number percentages (0-100) per shape; the six values sum to 100. */
+  confidences: FaceShapeConfidences
 }
 
 type ClassifierFeature = Exclude<keyof FaceMeasurements, "cheekboneWidthRatio">
@@ -138,9 +145,48 @@ function standardizedDistance(
 }
 
 /**
+ * Converts a probability distribution (values in [0, 1] summing to 1) into
+ * whole-number confidence percentages (0-100) that sum to exactly 100.
+ * Largest-remainder rounding keeps the total pinned at 100 after rounding;
+ * ties are broken in the canonical FACE_SHAPE_KEYS order so output stays
+ * deterministic.
+ */
+export function normalizeConfidencePercentages(
+  probabilities: Record<FaceShapeKey, number>,
+): FaceShapeConfidences {
+  const exact = FACE_SHAPE_KEYS.map((key) => ({
+    key,
+    value: Math.max(0, Math.min(1, probabilities[key] ?? 0)) * 100,
+  }))
+
+  const confidences = {} as FaceShapeConfidences
+  let pointsLeft = 100
+
+  for (const { key, value } of exact) {
+    const floored = Math.floor(value)
+    confidences[key] = floored
+    pointsLeft -= floored
+  }
+
+  const byLargestRemainder = [...exact].sort(
+    (a, b) =>
+      b.value - Math.floor(b.value) - (a.value - Math.floor(a.value)) ||
+      FACE_SHAPE_KEYS.indexOf(a.key) - FACE_SHAPE_KEYS.indexOf(b.key),
+  )
+  for (const { key } of byLargestRemainder) {
+    if (pointsLeft <= 0) break
+    confidences[key] += 1
+    pointsLeft -= 1
+  }
+
+  return confidences
+}
+
+/**
  * Pure, deterministic classifier. Each shape receives the similarity of its
  * nearest MediaPipe-calibrated profile, then the similarities are normalized
- * into a relative probability distribution.
+ * into a relative probability distribution (sum = 1) plus whole-number
+ * confidence percentages (0-100, sum = 100).
  */
 export function classifyFaceShape(measurements: FaceMeasurements): FaceShapeClassification {
   const entries = FACE_SHAPE_KEYS.map((key) => {
@@ -165,5 +211,5 @@ export function classifyFaceShape(measurements: FaceMeasurements): FaceShapeClas
     }
   }
 
-  return { faceShape, probabilities }
+  return { faceShape, probabilities, confidences: normalizeConfidencePercentages(probabilities) }
 }
