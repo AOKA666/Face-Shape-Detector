@@ -20,18 +20,18 @@ export const dynamic = "force-static"
 const PAGE_URL = "https://www.yourface.online/guides/face-shape-quiz/"
 
 export const metadata: Metadata = {
-  title: "Face Shape Quiz — Free Face Shape Test for Men and Women",
+  title: "Face Shape Quiz & Test: Find Yours in 4 Steps",
   description:
-    "Take this free face shape quiz and face shape test for men and women. Use the online detector or follow a four-step measurement guide to compare six face shapes.",
+    "Take the face shape quiz and face shape test for men and women. Compare six shapes with a 4-step measurement guide, then confirm with the in-browser detector.",
   alternates: {
     canonical: PAGE_URL,
   },
   openGraph: {
     type: "article",
     url: PAGE_URL,
-    title: "Face Shape Quiz — Free Face Shape Test for Men and Women",
+    title: "Face Shape Quiz & Test: Find Yours in 4 Steps",
     description:
-      "A free face shape quiz with instant online detection and a practical four-step self-test for oval, round, square, oblong, heart, and diamond faces.",
+      "Take the face shape quiz and face shape test for men and women. Compare six shapes with a 4-step measurement guide, then confirm with the in-browser detector.",
   },
 }
 
