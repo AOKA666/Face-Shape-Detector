@@ -53,7 +53,7 @@ const faqs = [
   {
     question: "Is this self-test as accurate as the AI face shape detector?",
     answer:
-      "The self-test and the detector read the same four features, but the detector measures 478 facial landmarks and corrects for image proportions, so it is more consistent. Use the self-test to form a hypothesis and the detector to verify it — when both agree, you can trust the result for haircut, beard, and glasses decisions.",
+      "The self-test and the detector read the same four features, but the detector measures 478 facial landmarks and corrects for image proportions, so it is more consistent — it reports all six shapes as confidence percentages that sum to 100, with the best match highlighted. Use the self-test to form a hypothesis and the detector to verify it — when both agree, you can trust the result for haircut, beard, and glasses decisions.",
   },
   {
     question: "Does my face shape change over time?",
@@ -137,7 +137,8 @@ export function HomeSelfTest() {
         </div>
         <p className="mt-6 text-sm text-studio-muted">
           Ready for a measured result? Scroll back to the detector at the top of the page — it runs
-          entirely in your browser and never uploads your photo.
+          entirely in your browser, never uploads your photo, and on mobile you can shoot a fresh
+          picture straight from the camera button.
         </p>
       </div>
     </section>
