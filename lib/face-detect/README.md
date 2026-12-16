@@ -17,7 +17,7 @@ Everything runs inside the user's browser tab:
 | `types.ts` | Public data contracts (`FaceShapeKey`, `FaceAnalysisResult`, ...). |
 | `errors.ts` | `FaceDetectError` with stable machine-readable codes. |
 | `measurements.ts` | Aspect-ratio-corrected landmark measurements from the 478 landmarks. |
-| `classifier.ts` | Pure six-shape classifier producing probabilities (sum = 1). |
+| `classifier.ts` | Pure six-shape classifier producing probabilities (sum = 1) and percent confidences (sum = 100). |
 | `recommendations.ts` | Haircut / beard / glasses suggestions per shape. |
 | `engine.ts` | FaceLandmarker wrapper: asset loading, delegate fallback, shared singleton. |
 | `detect.ts` | `analyzeFaceImage(input)` end-to-end entry point. |
@@ -32,6 +32,8 @@ const result = await analyzeFaceImage(file)
 
 result.shape.faceShape // "oval" | "round" | "square" | "heart" | "diamond" | "oblong"
 result.probabilities   // Record over the six shapes, values sum to 1
+result.confidences     // Record of whole-number percentages (0-100), the six values sum to 100
+result.confidence      // confidence percentage of result.shape.faceShape
 result.measurements    // faceLengthRatio / foreheadWidthRatio / cheekboneWidthRatio / jawWidthRatio
 result.recommendations // { haircuts, beards, glasses }
 ```
