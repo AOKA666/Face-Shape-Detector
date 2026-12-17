@@ -219,7 +219,9 @@ function FindMyFaceShapeContent() {
             <Link href="/blog#glasses" className="text-studio-link underline hover:text-studio-link">glasses guide</Link>{' '}
             for frame choices. Torn between two shapes? The complete{' '}
             <Link href="/face-shape-guide" className="text-studio-link underline hover:text-studio-link">face shape guide</Link>{' '}
-            compares all six side by side with identification checks and styling direction for each.
+            compares all six side by side with identification checks and styling direction for each. For a
+            photo-first walkthrough of detection and style picks, see the{' '}
+            <Link href="/face-shape-detector-for-men" className="text-studio-link underline hover:text-studio-link">face types detector for men</Link>.
           </p>
         </div>
 
