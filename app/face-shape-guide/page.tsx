@@ -274,7 +274,12 @@ export default function FaceShapeGuidePage() {
             <Link href="/what-is-my-face-shape" className="text-studio-link underline hover:text-studio-link">
               what is my face shape guide
             </Link>{" "}
-            walks through mirror checks, photo tracing, and a four-feature comparison table.
+            walks through mirror checks, photo tracing, and a four-feature comparison table. You can also
+            open the{' '}
+            <Link href="/face-shape-detector-for-men" className="text-studio-link underline hover:text-studio-link">
+              face types detector for men
+            </Link>{' '}
+            for the men-focused detector and style guide.
           </p>
         </div>
       </section>
