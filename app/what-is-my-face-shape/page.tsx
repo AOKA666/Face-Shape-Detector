@@ -451,6 +451,13 @@ export default function WhatIsMyFaceShapePage() {
               <li>• Near-ties are reported as probabilities, not a single forced label.</li>
               <li>• If the tool and your self-check disagree, retry with a level, evenly lit photo before choosing styling advice.</li>
             </ul>
+            <p className="mt-6 text-sm text-studio-muted">
+              Prefer a dedicated tool page? It gives a direct answer to{" "}
+              <Link href="/face-shape-detector-online" className="text-studio-link underline hover:text-studio-link">
+                what is my face shape
+              </Link>{" "}
+              — six-shape probabilities and your length-to-width ratio from one photo, analyzed entirely in your browser.
+            </p>
           </div>
         </section>
 

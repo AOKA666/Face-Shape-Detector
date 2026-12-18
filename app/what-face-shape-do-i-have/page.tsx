@@ -43,6 +43,13 @@ export default function WhatFaceShapeDoIHavePage() {
           </Link>
           .
         </p>
+        <p className="mt-3 text-sm text-studio-muted">
+          Or skip the questions: the in-browser detector answers{" "}
+          <Link href="/face-shape-detector-online" className="text-studio-link underline hover:text-studio-link">
+            what is my face shape
+          </Link>{" "}
+          from one photo, with nothing uploaded or stored.
+        </p>
         <script
           dangerouslySetInnerHTML={{
             __html: `window.location.replace(${JSON.stringify(DESTINATION_URL)})`,
