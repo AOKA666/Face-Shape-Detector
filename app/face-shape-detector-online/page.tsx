@@ -6,6 +6,7 @@ import { UseCases } from "./_components/use-cases"
 import { InternalLinks } from "./_components/internal-links"
 import { FAQOnline } from "./_components/faq-online"
 import { DetectorTopSection } from "./_components/detector-top-section"
+import { WhatIsMyFaceShapeSections } from "./_components/mirror-self-test-sections"
 import { PhotoTips } from "./_components/photo-tips-section"
 import { ResultsGuide } from "./_components/results-guide-section"
 import { NextSteps } from "./_components/next-steps-section"
@@ -80,6 +81,7 @@ export default function OnlinePage() {
       <main className="min-h-[100dvh] text-studio-ink">
         <SiteHeader />
         <HeroOnline />
+        <WhatIsMyFaceShapeSections />
         <DetectorTopSection />
         <WhyOnlineMatters />
         <ComparisonSection />
