@@ -173,7 +173,7 @@ function FindMyFaceShapeContent() {
           </ul>
         </div>
 
-        <div>
+        <div id="misjudgments">
           <h2 className="text-2xl font-bold text-studio-ink sm:text-3xl">
             Common misjudgments: how hair, angles, and shooting distance interfere
           </h2>
