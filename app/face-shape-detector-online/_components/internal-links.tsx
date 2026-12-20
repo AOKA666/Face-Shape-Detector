@@ -47,6 +47,12 @@ export function InternalLinks() {
       icon: <Glasses className="h-6 w-6 text-studio-muted group-hover:text-studio-link transition-colors" />,
       href: "/blog/best-glasses-for-your-face-shape",
     },
+    {
+      title: "Best Sunglasses for Your Face Shape",
+      description: "Pick sunglasses that flatter your face shape and match its proportions.",
+      icon: <Glasses className="h-6 w-6 text-studio-muted group-hover:text-studio-link transition-colors" />,
+      href: "/blog/best-sunglasses-for-your-face-shape",
+    },
   ]
 
   return (
