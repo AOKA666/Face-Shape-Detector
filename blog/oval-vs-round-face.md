@@ -1,6 +1,6 @@
 ---
-title: "Oval vs Round Face: How to Tell the Difference"
-description: "Learn the key differences between oval and round face shapes, including length, width, jawline, and cheekbone proportion."
+title: "Oval vs Round Face: How to Tell Which One You Have"
+description: "Compare face length, jaw and cheek width to tell an oval face from a round one, with a quick photo check."
 slug: "oval-vs-round-face"
 date: "2026-03-30"
 tags:
