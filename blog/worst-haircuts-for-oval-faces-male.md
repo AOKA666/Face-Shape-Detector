@@ -1,6 +1,6 @@
 ---
-title: "Worst Haircuts for Oval Faces (Male): 7 Styles to Avoid"
-description: "Which men's haircuts make an oval face look worse, why they fail, and what to get instead – with photos to compare."
+title: "Worst Haircuts for Oval Faces (Male) & Better Alternatives"
+description: "Which men's haircuts make an oval face look worse, and which cut to ask for instead. Compare 7 failing styles side by side."
 slug: "worst-haircuts-for-oval-faces-male"
 date: "2026-04-10"
 tags:
