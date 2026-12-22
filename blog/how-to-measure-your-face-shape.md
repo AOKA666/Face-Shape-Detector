@@ -128,6 +128,8 @@ Most wrong self-classifications come from one of these five errors:
 
 If you are stuck between two categories after measuring, compare your numbers against the borderline pairs directly: [oval vs round face](/blog/oval-vs-round-face) covers the most common confusion.
 
+Or skip the tape debate and upload one straight photo to [what is my face shape](/face-shape-detector-online) to see the six-shape probabilities for yourself.
+
 ## FAQ
 
 ### Do I need exact measurements to know my face shape?

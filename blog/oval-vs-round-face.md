@@ -164,3 +164,5 @@ You can also run a quick check using our [face shape detector online](/face-shap
 Oval vs round face comes down to one key difference: **oval faces are longer than they are wide, while round faces are much closer in width and length**.
 
 If your features look soft but your face clearly has more vertical length, it is probably oval. If your cheeks dominate and your face looks more circular overall, round is more likely.
+
+If the answer still feels unclear after the four checks, upload a straight-on photo to [what is my face shape](/face-shape-detector-online) and let the detector score your face against all six shapes.

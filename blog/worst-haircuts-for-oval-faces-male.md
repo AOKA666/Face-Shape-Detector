@@ -209,6 +209,8 @@ Do not over-elongate it. Do not make it too narrow. Do not let trend-chasing bul
 
 For most men with oval faces, the best move is controlled volume, natural texture, and balanced sides.
 
+Not completely sure your face is actually oval? Check [what is my face shape](/face-shape-detector-online) before committing to your next cut.
+
 ## Related Tools and Guides
 
 - Start with our [face shape detector for men](/face-shape-detector-for-men) to confirm whether your face is oval or actually oblong.
