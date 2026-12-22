@@ -201,7 +201,9 @@ function FindMyFaceShapeContent() {
             settled with numbers instead of impressions. When your manual ratios and the detector&apos;s
             top shape agree, you can trust the result enough to act on it. When they disagree, re-check
             the measurement that separates the two candidate shapes — usually face length or the widest
-            band — and re-shoot the photo under better conditions.
+            band — and re-shoot the photo under better conditions. The same photo check is available on the{' '}
+            <Link href="/face-shape-detector-online" className="text-studio-link underline hover:text-studio-link">what is my face shape</Link>{' '}
+            detector page, so you can confirm the call from its own URL.
           </p>
         </div>
 
