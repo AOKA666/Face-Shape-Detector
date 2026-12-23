@@ -143,9 +143,17 @@ export class FaceShapeEngine {
       if (error instanceof FaceDetectError) throw error
 
       if (this.delegate !== "GPU") {
-        throw new FaceDetectError("detection-failed", "Face landmark inference failed.", { cause: error })
+        console.error("[face-detect] CPU inference failed:", error)
+        // Drop the potentially corrupted WASM/graph instance so the next upload starts fresh.
+        this.dispose()
+        throw new FaceDetectError(
+          "detection-failed",
+          `Face landmark inference failed (${describeError(error)}).`,
+          { cause: error },
+        )
       }
 
+      console.warn("[face-detect] GPU inference failed, retrying on CPU:", error)
       // Some devices fail on the first WebGL inference even though creation
       // succeeded; rebuild once with the CPU delegate before giving up.
       this.dispose()
@@ -155,9 +163,11 @@ export class FaceShapeEngine {
         return this.extractFirstFace(cpuLandmarker.detect(image))
       } catch (retryError) {
         if (retryError instanceof FaceDetectError) throw retryError
+        console.error("[face-detect] CPU retry failed:", retryError)
+        this.dispose()
         throw new FaceDetectError(
           "detection-failed",
-          "Face landmark inference failed on both the WebGL and CPU delegates.",
+          `Face landmark inference failed on both WebGL and CPU (${describeError(retryError)}).`,
           { cause: retryError },
         )
       }

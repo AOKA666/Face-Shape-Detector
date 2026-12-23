@@ -43,13 +43,17 @@ export async function analyzeFaceImage(input: FaceImageInput): Promise<FaceAnaly
   try {
     await loadImageElement(image, typeof input === "string" ? input : (objectUrl as string))
 
-    const engine = getSharedFaceEngine()
-    const landmarks = await engine.detectLandmarks(image)
+    // Wait for full pixel decoding and rasterize onto a bounded 2D canvas so
+    // MediaPipe's WebGL/WASM delegates always receive a clean, decoded pixel buffer.
+    if (typeof image.decode === "function") {
+      await image.decode().catch(() => undefined)
+    }
+    const { source, width, height } = rasterizeImageForDetection(image)
 
-    const measurements = computeFaceMeasurements(landmarks, {
-      width: image.naturalWidth,
-      height: image.naturalHeight,
-    })
+    const engine = getSharedFaceEngine()
+    const landmarks = await engine.detectLandmarks(source)
+
+    const measurements = computeFaceMeasurements(landmarks, { width, height })
     const { faceShape, probabilities } = classifyFaceShape(measurements)
 
     return {
@@ -64,6 +68,38 @@ export async function analyzeFaceImage(input: FaceImageInput): Promise<FaceAnaly
     }
     image.onload = null
     image.onerror = null
+  }
+}
+
+const MAX_DETECTION_DIMENSION = 1280
+
+function rasterizeImageForDetection(image: HTMLImageElement): {
+  source: HTMLImageElement | HTMLCanvasElement
+  width: number
+  height: number
+} {
+  const naturalWidth = image.naturalWidth
+  const naturalHeight = image.naturalHeight
+  if (!(naturalWidth > 0) || !(naturalHeight > 0)) {
+    throw new FaceDetectError("detection-failed", "The selected file has invalid image dimensions.")
+  }
+
+  const scale = Math.min(1, MAX_DETECTION_DIMENSION / Math.max(naturalWidth, naturalHeight))
+  const width = Math.max(1, Math.round(naturalWidth * scale))
+  const height = Math.max(1, Math.round(naturalHeight * scale))
+
+  try {
+    const canvas = document.createElement("canvas")
+    canvas.width = width
+    canvas.height = height
+    const ctx = canvas.getContext("2d", { willReadFrequently: true })
+    if (!ctx) {
+      return { source: image, width: naturalWidth, height: naturalHeight }
+    }
+    ctx.drawImage(image, 0, 0, width, height)
+    return { source: canvas, width, height }
+  } catch {
+    return { source: image, width: naturalWidth, height: naturalHeight }
   }
 }
 
