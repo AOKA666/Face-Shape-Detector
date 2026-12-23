@@ -165,6 +165,17 @@ export default function Page() {
               </p>
               <span className="mt-4 inline-block text-sm font-medium text-lime-300">Browse face shapes &rarr;</span>
             </Link>
+            <Link
+              href="/whats-my-face-shape"
+              className="liquid-glass rounded-2xl border border-white/20 p-6 transition-all duration-300 hover:border-lime-300/50 hover:shadow-[0_0_20px_rgba(163,230,53,0.1)] md:col-span-2"
+            >
+              <p className="text-xs uppercase tracking-wider text-lime-300">Quick answer</p>
+              <p className="mt-2 text-xl font-semibold text-white">What&apos;s My Face Shape?</p>
+              <p className="mt-2 text-sm leading-6 text-neutral-300">
+                Get a direct answer with a four-step mirror self-test and find your face shape in minutes.
+              </p>
+              <span className="mt-4 inline-block text-sm font-medium text-lime-300">Find out now &rarr;</span>
+            </Link>
           </div>
         </section>
         <LearnMore />
