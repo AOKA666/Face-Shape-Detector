@@ -184,7 +184,7 @@ A decent trim can improve your look faster than a new skincare routine and with 
 
 The best beard styles for your face shape are the ones that make your face look more balanced, not more extreme. Use the beard to adjust proportion: add length where needed, reduce width where needed, and do not blindly copy someone whose bone structure is doing half the work.
 
-If you are not sure what your face shape is, use a face shape detector first. That gives you a much better starting point than random beard optimism.
+If you are not sure [what's my face shape](/whats-my-face-shape), a quick four-step self-test will tell you directly, then you can pick the right beard style. For a deeper analysis, use a face shape detector first. That gives you a much better starting point than random beard optimism.
 
 ## Related Tools and Guides
 

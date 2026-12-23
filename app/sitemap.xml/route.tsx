@@ -17,6 +17,7 @@ const URLS = [
   { url: "/guides/face-shape-quiz", priority: "0.8", changefreq: "weekly" },
   { url: "/what-face-shape-do-i-have", priority: "0.8", changefreq: "weekly" },
   { url: "/what-is-my-face-shape", priority: "0.8", changefreq: "weekly" },
+  { url: "/whats-my-face-shape", priority: "0.8", changefreq: "weekly" },
   ...BLOG_POSTS.map((post) => ({
     url: `/blog/${post.slug}`,
     priority: "0.5",
