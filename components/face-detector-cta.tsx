@@ -3,6 +3,7 @@
 import Link from "next/link"
 import { useCallback, useEffect, useRef, useState } from "react"
 import { AlertCircle, Loader2, RotateCcw, ShieldCheck, Upload } from "lucide-react"
+import { DetectButton } from "@/components/detect-button"
 
 import {
   analyzeFaceImage,
@@ -22,17 +23,34 @@ type FaceDetectorCTAProps = {
   href: string
 }
 
+const DETECTOR_HREFS = new Set([
+  "/#hero",
+  "/#detector",
+  "/face-shape-detector-online",
+  "/face-shape-detector-for-men",
+  "/face-shape-detector-for-women",
+  "/face-shape-detector-from-photo",
+])
+
 export function FaceDetectorCTA({ title, description, ctaText, href }: FaceDetectorCTAProps) {
+  const normalizedHref = href.replace(/\/$/, "") || "/"
+  const triggersInlineDetector = DETECTOR_HREFS.has(normalizedHref)
+  const ctaClassName =
+    "mt-5 inline-flex items-center rounded-full bg-lime-400 px-5 py-2 text-sm font-semibold text-black transition hover:bg-lime-300"
+
   return (
     <section className="mt-10 rounded-3xl border border-lime-300/20 bg-gradient-to-br from-lime-400/10 via-emerald-400/5 to-transparent p-6 sm:p-8">
       <h2 className="text-2xl font-bold text-white">{title}</h2>
       <p className="mt-2 text-sm text-neutral-300 sm:text-base">{description}</p>
-      <Link
-        href={href}
-        className="mt-5 inline-flex items-center rounded-full bg-lime-400 px-5 py-2 text-sm font-semibold text-black transition hover:bg-lime-300"
-      >
-        {ctaText}
-      </Link>
+      {triggersInlineDetector ? (
+        <DetectButton fallbackHref={href} className={ctaClassName}>
+          {ctaText}
+        </DetectButton>
+      ) : (
+        <Link href={href} className={ctaClassName}>
+          {ctaText}
+        </Link>
+      )}
     </section>
   )
 }

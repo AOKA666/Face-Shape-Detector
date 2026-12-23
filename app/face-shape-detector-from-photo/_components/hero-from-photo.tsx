@@ -1,5 +1,6 @@
 import Link from "next/link"
 import { Button } from "@/components/ui/button"
+import { DetectButton } from "@/components/detect-button"
 import { Image as ImageIcon } from "lucide-react"
 
 export function HeroFromPhoto() {
@@ -15,14 +16,13 @@ export function HeroFromPhoto() {
             Get a closest match across six face shapes, relative measurements, and styling suggestions. Choose a photo in the existing free browser tool: analysis runs locally, with no account or payment required. This is a proportion check, not a personality or fortune reading.
           </p>
           <div className="mt-8 flex flex-wrap justify-center gap-4">
-            <Button
-              asChild
-              className="bg-lime-400 text-black font-medium rounded-lg px-8 py-3
+            <DetectButton
+              className="inline-flex items-center justify-center bg-lime-400 text-black text-sm font-medium rounded-lg px-8 py-3
                          hover:bg-lime-300 hover:shadow-md hover:scale-[1.02]
                          transition-all"
             >
-              <Link href="/#hero">Analyze a Photo Free</Link>
-            </Button>
+              Analyze a Photo Free
+            </DetectButton>
             <Button asChild variant="outline" className="border-white/20 bg-black/20 text-white hover:bg-white/10 hover:text-lime-300">
               <Link href="/what-is-my-face-shape">Compare Shapes Manually</Link>
             </Button>

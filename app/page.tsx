@@ -8,6 +8,7 @@ import { FaceShapesExplained } from "@/components/face-shapes-explained"
 import { StylingByUseCase } from "@/components/styling-by-use-case"
 import { FAQSection } from "@/components/faq-section"
 import { AppverseFooter } from "@/components/appverse-footer"
+import { DetectButton } from "@/components/detect-button"
 import type { Metadata } from "next"
 
 // Force static generation for low TTFB
@@ -125,13 +126,13 @@ export default function Page() {
               If your goal is choosing better men&apos;s haircuts, beard styles, and glasses, go
               straight to the dedicated men&apos;s detector and styling hubs.
             </p>
-            <Link
-              href="/face-shape-detector-for-men"
+            <DetectButton
+              fallbackHref="/face-shape-detector-for-men"
               className="mt-6 inline-flex items-center gap-2 rounded-full bg-lime-400 px-6 py-2.5 text-sm font-semibold text-black transition hover:bg-lime-300"
             >
               Open Face Shape Detector for Men
               <span aria-hidden="true">&rarr;</span>
-            </Link>
+            </DetectButton>
           </div>
         </section>
         <section className="mx-auto max-w-6xl px-4 py-12 sm:py-16">
@@ -169,7 +170,7 @@ export default function Page() {
         <LearnMore />
         <StylingByUseCase />
         <FAQSection />
-        <AppverseFooter />
+        <AppverseFooter hasDetector />
       </main>
 
       <script

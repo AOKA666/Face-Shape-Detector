@@ -4,6 +4,9 @@ import Link from "next/link"
 import { Button } from "@/components/ui/button"
 import { Card } from "@/components/ui/card"
 import { Twitter, Youtube, Instagram, Scan, ArrowRight, BookOpen, Sparkles, Users } from "lucide-react"
+import { DetectButton } from "@/components/detect-button"
+import { FaceDetectorWidget } from "@/components/face-detector-widget"
+import type { RecommendationAudience } from "@/lib/face-detect"
 
 const categoryIconMap = {
   Guide: BookOpen,
@@ -62,18 +65,30 @@ const footerBlogPosts = [
   },
 ]
 
-export function AppverseFooter({ showLatestArticles = true }: { showLatestArticles?: boolean }) {
+export function AppverseFooter({
+  showLatestArticles = true,
+  hasDetector = false,
+  audience = "men",
+}: {
+  showLatestArticles?: boolean
+  hasDetector?: boolean
+  audience?: RecommendationAudience
+}) {
   return (
     <section className="text-white">
+      {!hasDetector && (
+        <FaceDetectorWidget variant="inline" inputId="inline-photo-input" audience={audience} />
+      )}
+
       {/* Contact CTA */}
       <div className="container mx-auto px-4 pt-12 sm:pt-16">
         <div className="flex justify-center">
-          <Button
-            asChild
-            className="rounded-full bg-lime-400 px-6 py-2 text-sm font-medium text-black shadow-[0_0_20px_rgba(163,230,53,0.35)] hover:bg-lime-300"
+          <DetectButton
+            fallbackHref="/face-shape-detector-for-men"
+            className="inline-flex items-center justify-center rounded-full bg-lime-400 px-6 py-2 text-sm font-medium text-black shadow-[0_0_20px_rgba(163,230,53,0.35)] transition hover:bg-lime-300"
           >
-            <Link href="/face-shape-detector-for-men">Try Face Detection for Men</Link>
-          </Button>
+            Try Face Detection for Men
+          </DetectButton>
         </div>
       </div>
 

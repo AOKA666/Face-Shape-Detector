@@ -8,7 +8,11 @@ export {
   type ImageDimensions,
   type LandmarkPoint,
 } from "./measurements"
-export { getFaceRecommendations, getFaceShapeLabel } from "./recommendations"
+export {
+  getFaceRecommendations,
+  getFaceShapeLabel,
+  type RecommendationAudience,
+} from "./recommendations"
 export {
   FACE_SHAPE_KEYS,
   FACE_SHAPE_LABELS,

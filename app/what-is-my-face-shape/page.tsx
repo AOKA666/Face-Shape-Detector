@@ -2,6 +2,7 @@ import Link from "next/link"
 import type { Metadata } from "next"
 import { SiteHeader } from "@/components/site-header"
 import { AppverseFooter } from "@/components/appverse-footer"
+import { DetectButton } from "@/components/detect-button"
 
 // Force static generation for low TTFB (static export compatible)
 export const dynamic = "force-static"
@@ -137,13 +138,12 @@ function SectionCTA({ heading, copy }: { heading: string; copy: string }) {
     <div className="mt-8 rounded-2xl border border-lime-300/20 bg-gradient-to-br from-lime-400/10 via-emerald-400/5 to-transparent p-6">
       <h3 className="text-lg font-bold text-white">{heading}</h3>
       <p className="mt-2 text-sm text-neutral-300">{copy}</p>
-      <Link
-        href="/#hero"
+      <DetectButton
         className="mt-4 inline-flex items-center gap-2 rounded-full bg-lime-400 px-5 py-2 text-sm font-semibold text-black transition hover:bg-lime-300"
       >
         Open the Free Detector
         <span aria-hidden="true">&rarr;</span>
-      </Link>
+      </DetectButton>
       <p className="mt-3 text-xs text-neutral-400">
         Free, no account, no paywall — the photo is analyzed on your device and never uploaded.
       </p>
@@ -193,9 +193,9 @@ export default function WhatIsMyFaceShapePage() {
               </p>
               <p className="mt-4 text-sm text-white/50">
                 Want to skip straight to a measurement?{" "}
-                <Link href="/#hero" className="text-lime-300 underline hover:text-lime-200">
+                <DetectButton className="inline text-lime-300 underline hover:text-lime-200">
                   Run the free detector on the homepage
-                </Link>{" "}
+                </DetectButton>{" "}
                 — it works in your browser and never uploads your photo.
               </p>
             </div>
@@ -247,12 +247,11 @@ export default function WhatIsMyFaceShapePage() {
                 same page.
               </p>
               <div className="mt-5">
-                <Link
-                  href="/#hero"
+                <DetectButton
                   className="inline-flex items-center gap-2 rounded-full bg-lime-400 px-6 py-2.5 text-sm font-semibold text-black transition hover:bg-lime-300"
                 >
                   Open the detector and get my result <span aria-hidden="true">&rarr;</span>
-                </Link>
+                </DetectButton>
               </div>
             </div>
           </div>
@@ -463,9 +462,9 @@ export default function WhatIsMyFaceShapePage() {
           <div className="mx-auto max-w-4xl px-4">
             <h2 className="text-3xl font-bold text-white sm:text-4xl">Verify Your Result With the Face Shape Detector</h2>
             <p className="mt-4 text-white/60">Use one clear, front-facing photo. The in-browser detector measures the same landmarks and returns a result you can compare with your self-test.</p>
-            <Link href="/#hero" className="mt-6 inline-flex items-center gap-2 rounded-full bg-lime-400 px-6 py-2.5 text-sm font-semibold text-black transition hover:bg-lime-300">
+            <DetectButton className="mt-6 inline-flex items-center gap-2 rounded-full bg-lime-400 px-6 py-2.5 text-sm font-semibold text-black transition hover:bg-lime-300">
               Open the Detector and Get My Result <span aria-hidden="true">&rarr;</span>
-            </Link>
+            </DetectButton>
             <p className="mt-3 text-xs text-neutral-400">The photo is analyzed on your device and is never uploaded.</p>
           </div>
         </section>
@@ -530,7 +529,7 @@ export default function WhatIsMyFaceShapePage() {
             <div className="rounded-3xl border border-lime-300/20 bg-gradient-to-br from-lime-400/10 via-emerald-400/5 to-transparent p-8">
               <h2 className="text-2xl font-bold text-white sm:text-3xl">Confirm what your face shape is — free, in your browser</h2>
               <p className="mt-3 text-sm text-neutral-300 sm:text-base">Open the free detector on the homepage: it identifies your face shape among oval, round, square, heart, diamond, and oblong, then suggests haircuts, beards, and glasses that fit your proportions. 100% in-browser — the photo is analyzed on your device and nothing is uploaded or stored. The shape result itself is always free; styling upgrades are entirely optional.</p>
-              <Link href="/#hero" className="mt-6 inline-flex items-center gap-2 rounded-full bg-lime-400 px-6 py-2.5 text-sm font-semibold text-black transition hover:bg-lime-300">Detect My Face Shape Now <span aria-hidden="true">&rarr;</span></Link>
+              <DetectButton className="mt-6 inline-flex items-center gap-2 rounded-full bg-lime-400 px-6 py-2.5 text-sm font-semibold text-black transition hover:bg-lime-300">Detect My Face Shape Now <span aria-hidden="true">&rarr;</span></DetectButton>
               <p className="mt-3 text-xs text-neutral-400">No upload, no account, no paywall on this guide.</p>
             </div>
             <div className="mt-16">

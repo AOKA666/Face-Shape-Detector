@@ -4,6 +4,7 @@ import Script from "next/script"
 import { SiteHeader } from "@/components/site-header"
 import { AppverseFooter } from "@/components/appverse-footer"
 import { FaceDetectorCTA } from "@/components/face-detector-cta"
+import { DetectButton } from "@/components/detect-button"
 
 export const dynamic = "force-static"
 
@@ -87,7 +88,7 @@ export default function MensHairstylesByFaceShapePage() {
               Use your face shape as the starting point for haircut decisions. The goal is not to copy trends blindly. It is to choose cuts that keep your proportions balanced, your features sharper, and your daily styling easier.
             </p>
             <div className="mt-6 flex flex-wrap gap-3 text-sm text-neutral-300">
-              <Link href="/face-shape-detector-for-men" className="rounded-full border border-lime-300/30 bg-lime-300/10 px-4 py-2 text-lime-300 hover:bg-lime-300/15">Check your face shape first</Link>
+              <DetectButton fallbackHref="/face-shape-detector-for-men" className="rounded-full border border-lime-300/30 bg-lime-300/10 px-4 py-2 text-lime-300 hover:bg-lime-300/15">Check your face shape first</DetectButton>
               <Link href="/beard-styles-by-face-shape" className="rounded-full border border-white/15 px-4 py-2 hover:border-lime-300/40 hover:text-lime-300">See beard styles by face shape</Link>
             </div>
           </header>

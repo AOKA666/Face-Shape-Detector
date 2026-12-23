@@ -6,6 +6,7 @@ import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet"
 import { Menu, Info, Scan, ChevronDown, BookOpen } from "lucide-react"
 import { useState } from "react"
 import { usePathname } from "next/navigation"
+import { DetectButton } from "@/components/detect-button"
 
 export function SiteHeader() {
   const [guidesDropdownOpen, setGuidesDropdownOpen] = useState(false)
@@ -100,14 +101,14 @@ export function SiteHeader() {
 
           {/* Desktop CTA */}
           <div className="hidden md:flex">
-            <Button
-              asChild
-              className="bg-lime-400 text-black font-medium rounded-lg px-6 py-2.5
+            <DetectButton
+              fallbackHref="/face-shape-detector-for-men"
+              className="inline-flex items-center justify-center bg-lime-400 text-black text-sm font-medium rounded-lg px-6 py-2.5
                          hover:bg-lime-300 hover:shadow-md hover:scale-[1.02]
                          transition-all"
             >
-              <Link href="/face-shape-detector-for-men">Try for Men</Link>
-            </Button>
+              Try for Men
+            </DetectButton>
           </div>
 
           {/* Mobile Nav */}
@@ -167,14 +168,14 @@ export function SiteHeader() {
 
                 {/* CTA Button at Bottom */}
                 <div className="mt-auto border-t border-gray-800 p-4">
-                  <Button
-                    asChild
-                    className="w-full bg-lime-400 text-black font-medium rounded-lg px-6 py-2.5
+                  <DetectButton
+                    fallbackHref="/face-shape-detector-for-men"
+                    className="inline-flex w-full items-center justify-center bg-lime-400 text-black text-sm font-medium rounded-lg px-6 py-2.5
                                hover:bg-lime-300 hover:shadow-md hover:scale-[1.02]
                                transition-all"
                   >
-                    <Link href="/face-shape-detector-for-men">Try for Men</Link>
-                  </Button>
+                    Try for Men
+                  </DetectButton>
                 </div>
               </SheetContent>
             </Sheet>

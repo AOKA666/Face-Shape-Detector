@@ -4,6 +4,7 @@ import type { Metadata } from "next"
 
 import { AppverseFooter } from "@/components/appverse-footer"
 import { FaceDetectorCTA } from "@/components/face-detector-cta"
+import { DetectButton } from "@/components/detect-button"
 import { SiteHeader } from "@/components/site-header"
 import { Button } from "@/components/ui/button"
 import {
@@ -135,12 +136,12 @@ export default function FaceShapeQuizPage() {
               manual test.
             </p>
             <div className="mt-8 flex flex-wrap justify-center gap-4">
-              <Button
-                asChild
-                className="rounded-lg bg-lime-400 px-8 py-3 font-medium text-black transition-all hover:bg-lime-300"
+              <DetectButton
+                fallbackHref="/face-shape-detector-online"
+                className="inline-flex items-center justify-center rounded-lg bg-lime-400 px-8 py-3 text-sm font-medium text-black transition-all hover:bg-lime-300"
               >
-                <Link href="/face-shape-detector-online">Start Online Face Shape Test</Link>
-              </Button>
+                Start Online Face Shape Test
+              </DetectButton>
               <Button
                 asChild
                 variant="outline"
@@ -148,13 +149,11 @@ export default function FaceShapeQuizPage() {
               >
                 <Link href="/face-shape-detector-for-men">Use the Men&apos;s Detector</Link>
               </Button>
-              <Button
-                asChild
-                variant="outline"
-                className="border-white/20 bg-black/20 px-8 py-3 text-white hover:bg-white/10 hover:text-lime-300"
+              <DetectButton
+                className="inline-flex items-center justify-center rounded-lg border border-white/20 bg-black/20 px-8 py-3 text-sm font-medium text-white transition-all hover:bg-white/10 hover:text-lime-300"
               >
-                <Link href="/#hero">Open Homepage Detector</Link>
-              </Button>
+                Open Homepage Detector
+              </DetectButton>
             </div>
             <p className="mt-5 text-xs text-neutral-400">
               Free to use · no account · browser-local photo analysis
@@ -239,12 +238,11 @@ export default function FaceShapeQuizPage() {
                 Start at the homepage detector, then use your result to continue to hairstyle, beard,
                 glasses, and optional report guidance.
               </p>
-              <Link
-                href="/#hero"
+              <DetectButton
                 className="mt-5 inline-flex items-center rounded-full bg-lime-400 px-5 py-2 text-sm font-semibold text-black transition hover:bg-lime-300"
               >
                 Detect My Face Shape on the Homepage
-              </Link>
+              </DetectButton>
             </div>
           </div>
         </section>

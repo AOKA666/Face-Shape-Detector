@@ -87,7 +87,7 @@ export default function WomenPage() {
         </section>
         <InternalLinksWomen />
         <FAQWomen />
-        <AppverseFooter />
+        <AppverseFooter audience="women" />
       </main>
 
       {/* JSON-LD structured data */}

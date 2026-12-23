@@ -1,4 +1,5 @@
 import Link from "next/link"
+import { DetectButton } from "@/components/detect-button"
 
 const shapes = [
   { name: "Oval", detail: "Length is moderately greater than width, with a gently rounded jaw and balanced proportions." },
@@ -56,9 +57,9 @@ export function ResultGuide() {
             fails, check your connection and retry in a current browser. No result is preferable to treating a poor photo
             as a reliable measurement.
           </p>
-          <Link href="/#hero" className="inline-flex rounded-full bg-lime-400 px-6 py-3 font-semibold text-black transition hover:bg-lime-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-lime-300">
+          <DetectButton className="inline-flex rounded-full bg-lime-400 px-6 py-3 font-semibold text-black transition hover:bg-lime-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-lime-300">
             Open the free photo detector
-          </Link>
+          </DetectButton>
         </div>
       </div>
     </section>

@@ -1,6 +1,7 @@
 import Link from "next/link"
 import Image from "next/image"
 import { Button } from "@/components/ui/button"
+import { DetectButton } from "@/components/detect-button"
 import { Scan } from "lucide-react"
 
 export function HeroOnline() {
@@ -25,14 +26,13 @@ export function HeroOnline() {
             Use directly in your browser with no downloads or setup. Upload a clear photo for more accurate face shape analysis, then move to our male-first haircut, beard, and glasses guides.
           </p>
           <div className="mt-8 flex flex-wrap justify-center gap-4">
-            <Button
-              asChild
-              className="bg-lime-400 text-black font-medium rounded-lg px-8 py-3
+            <DetectButton
+              className="inline-flex items-center justify-center bg-lime-400 text-black text-sm font-medium rounded-lg px-8 py-3
                        hover:bg-lime-300 hover:shadow-md hover:scale-[1.02]
                        transition-all"
             >
-              <Link href="/#hero">Try Online Now</Link>
-            </Button>
+              Try Online Now
+            </DetectButton>
             <Button asChild variant="outline" className="border-white/20 bg-black/20 text-white hover:bg-white/10 hover:text-lime-300">
               <Link href="/face-shape-detector-for-men">Go to Face Shape Detector for Men</Link>
             </Button>

@@ -1,6 +1,7 @@
 import Image from "next/image"
 import Link from "next/link"
 import { Button } from "@/components/ui/button"
+import { DetectButton } from "@/components/detect-button"
 
 export function HeroMen() {
   return (
@@ -25,14 +26,13 @@ export function HeroMen() {
             Upload a clear photo for more accurate face shape detection, then use that result to choose better men's haircuts, beard styles, and frame shapes without guessing.
           </p>
           <div className="mt-8 flex flex-wrap justify-center gap-4">
-            <Button
-              asChild
-              className="bg-lime-400 text-black font-medium rounded-lg px-8 py-3
+            <DetectButton
+              className="inline-flex items-center justify-center bg-lime-400 text-black text-sm font-medium rounded-lg px-8 py-3
                          hover:bg-lime-300 hover:shadow-md hover:scale-[1.02]
                          transition-all"
             >
-              <Link href="/#hero">Upload Your Photo</Link>
-            </Button>
+              Upload Your Photo
+            </DetectButton>
             <Button asChild variant="outline" className="border-white/20 bg-black/20 text-white hover:bg-white/10 hover:text-lime-300">
               <Link href="/mens-hairstyles-by-face-shape">Explore Men&apos;s Haircuts</Link>
             </Button>

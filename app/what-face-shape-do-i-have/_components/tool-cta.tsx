@@ -1,5 +1,6 @@
 import Link from "next/link"
 import { Button } from "@/components/ui/button"
+import { DetectButton } from "@/components/detect-button"
 import { Scan } from "lucide-react"
 
 export function ToolCTA() {
@@ -15,14 +16,13 @@ export function ToolCTA() {
             Get instant, accurate face shape analysis with our AI-powered tool. If you are making men&apos;s haircut or beard decisions, use the male-first path after you get your result.
           </p>
           <div className="mt-8 flex flex-wrap justify-center gap-4">
-            <Button
-              asChild
-              className="bg-lime-400 text-black font-medium rounded-lg px-8 py-3
+            <DetectButton
+              className="inline-flex items-center justify-center bg-lime-400 text-black text-sm font-medium rounded-lg px-8 py-3
                          hover:bg-lime-300 hover:shadow-md hover:scale-[1.02]
                          transition-all"
             >
-              <Link href="/#hero">Detect Face Shape Now</Link>
-            </Button>
+              Detect Face Shape Now
+            </DetectButton>
             <Button asChild variant="outline" className="border-white/20 bg-black/20 text-white hover:bg-white/10 hover:text-lime-300">
               <Link href="/face-shape-detector-for-men">Use the Men&apos;s Version</Link>
             </Button>

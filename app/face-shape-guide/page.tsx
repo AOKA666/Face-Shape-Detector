@@ -1,4 +1,5 @@
 import Link from "next/link"
+import { DetectButton } from "@/components/detect-button"
 import type { Metadata } from "next"
 import { SiteHeader } from "@/components/site-header"
 import { AppverseFooter } from "@/components/appverse-footer"
@@ -158,9 +159,9 @@ export default function FaceShapeGuidePage() {
               guided face shape self-test
             </Link>{" "}
             to compare your proportions and separate lookalike shapes, or{" "}
-            <Link href="/#hero" className="text-lime-300 underline hover:text-lime-200">
+            <DetectButton className="inline text-lime-300 underline hover:text-lime-200">
               choose a photo in the homepage detector
-            </Link>{" "}
+            </DetectButton>{" "}
             for a browser-local result.
           </p>
         </div>

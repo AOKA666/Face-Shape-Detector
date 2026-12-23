@@ -1,6 +1,5 @@
 import Image from "next/image"
-import Link from "next/link"
-import { Button } from "@/components/ui/button"
+import { DetectButton } from "@/components/detect-button"
 
 export function HeroWomen() {
   return (
@@ -25,14 +24,13 @@ export function HeroWomen() {
             Discover your face shape for makeup & hairstyles that enhance your natural beauty
           </p>
           <div className="mt-8 flex justify-center gap-4">
-            <Button
-              asChild
-              className="bg-lime-400 text-black font-medium rounded-lg px-8 py-3
+            <DetectButton
+              className="inline-flex items-center justify-center bg-lime-400 text-black text-sm font-medium rounded-lg px-8 py-3
                          hover:bg-lime-300 hover:shadow-md hover:scale-[1.02]
                          transition-all"
             >
-              <Link href="/#hero">Upload Your Photo</Link>
-            </Button>
+              Upload Your Photo
+            </DetectButton>
           </div>
         </div>
       </div>
