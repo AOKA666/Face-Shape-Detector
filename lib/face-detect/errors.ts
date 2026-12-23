@@ -20,8 +20,12 @@ const CODE_HINTS: Record<FaceDetectErrorCode, string> = {
 export class FaceDetectError extends Error {
   readonly code: FaceDetectErrorCode
 
-  constructor(code: FaceDetectErrorCode, message: string, options?: { cause?: unknown }) {
-    super(`${message} ${CODE_HINTS[code]}`, { cause: options?.cause })
+  constructor(
+    code: FaceDetectErrorCode,
+    message: string,
+    options?: { cause?: unknown; omitHint?: boolean },
+  ) {
+    super(options?.omitHint ? message : `${message} ${CODE_HINTS[code]}`, { cause: options?.cause })
     this.name = "FaceDetectError"
     this.code = code
   }

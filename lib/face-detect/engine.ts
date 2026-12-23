@@ -95,6 +95,47 @@ function describeError(error: unknown): string {
   return error instanceof Error ? error.message : String(error)
 }
 
+interface GlCanvasProbe {
+  canvas: HTMLCanvasElement
+  hasWebGL2: boolean
+  hasWebGL: boolean
+}
+
+/**
+ * Creates a fresh DOM <canvas> (instead of letting MediaPipe create a 1x1
+ * OffscreenCanvas, whose WebGL context is null or lost in several browsers)
+ * and probes whether WebGL2 / WebGL is actually available on this device.
+ */
+function createGlCanvasProbe(): GlCanvasProbe | null {
+  if (typeof document === "undefined") return null
+  const canvas = document.createElement("canvas")
+  canvas.width = 1
+  canvas.height = 1
+
+  try {
+    if (canvas.getContext("webgl2")) {
+      return { canvas, hasWebGL2: true, hasWebGL: true }
+    }
+  } catch {
+    // Fall through to WebGL1 probe.
+  }
+
+  try {
+    if (canvas.getContext("webgl")) {
+      return { canvas, hasWebGL2: false, hasWebGL: true }
+    }
+  } catch {
+    // No WebGL available.
+  }
+
+  return { canvas, hasWebGL2: false, hasWebGL: false }
+}
+
+function isWebGlContextError(error: unknown): boolean {
+  const text = describeError(error)
+  return /activeTexture|GLctx|webgl|context lost|No OpenGL canvas/i.test(text)
+}
+
 async function importVisionBundle(baseUrl: string): Promise<VisionBundleLike> {
   if (typeof window === "undefined") {
     throw new FaceDetectError(
@@ -146,6 +187,13 @@ export class FaceShapeEngine {
         console.error("[face-detect] CPU inference failed:", error)
         // Drop the potentially corrupted WASM/graph instance so the next upload starts fresh.
         this.dispose()
+        if (isWebGlContextError(error)) {
+          throw new FaceDetectError(
+            "detection-failed",
+            "WebGL could not be initialized in this browser, which MediaPipe requires even in CPU mode. Enable graphics/hardware acceleration in your browser settings or try another browser or device.",
+            { cause: error, omitHint: true },
+          )
+        }
         throw new FaceDetectError(
           "detection-failed",
           `Face landmark inference failed (${describeError(error)}).`,
@@ -155,7 +203,7 @@ export class FaceShapeEngine {
 
       console.warn("[face-detect] GPU inference failed, retrying on CPU:", error)
       // Some devices fail on the first WebGL inference even though creation
-      // succeeded; rebuild once with the CPU delegate before giving up.
+      // succeeded; rebuild once with a fresh DOM canvas and the CPU delegate.
       this.dispose()
       this.delegate = "CPU"
       try {
@@ -165,6 +213,13 @@ export class FaceShapeEngine {
         if (retryError instanceof FaceDetectError) throw retryError
         console.error("[face-detect] CPU retry failed:", retryError)
         this.dispose()
+        if (isWebGlContextError(retryError)) {
+          throw new FaceDetectError(
+            "detection-failed",
+            "WebGL could not be initialized in this browser, which MediaPipe requires even in CPU mode. Enable graphics/hardware acceleration in your browser settings or try another browser or device.",
+            { cause: retryError, omitHint: true },
+          )
+        }
         throw new FaceDetectError(
           "detection-failed",
           `Face landmark inference failed on both WebGL and CPU (${describeError(retryError)}).`,
@@ -208,7 +263,10 @@ export class FaceShapeEngine {
         this.landmarker = landmarker
         return landmarker
       } catch (error) {
-        if (error instanceof FaceDetectError && error.code === "unsupported-environment") {
+        if (
+          error instanceof FaceDetectError &&
+          (error.code === "unsupported-environment" || error.code === "detection-failed")
+        ) {
           throw error
         }
         failures.push(`[${plan.id}] ${describeError(error)}`)
@@ -226,13 +284,28 @@ export class FaceShapeEngine {
     fileset: WasmFilesetLike,
     modelUrl: string,
   ): Promise<FaceLandmarkerLike> {
-    const delegates: Delegate[] = this.delegate === "GPU" ? ["GPU", "CPU"] : ["CPU"]
+    const initialProbe = createGlCanvasProbe()
+    if (initialProbe && !initialProbe.hasWebGL) {
+      throw new FaceDetectError(
+        "detection-failed",
+        "WebGL is unavailable in this browser, which MediaPipe requires for face detection. Enable graphics/hardware acceleration in your browser settings or try another browser or device.",
+        { omitHint: true },
+      )
+    }
+
+    // Prefer GPU only when WebGL2 is available; otherwise go straight to CPU
+    // with a fresh DOM canvas so GPU init failures do not corrupt shared GL state.
+    const preferGpu = this.delegate === "GPU" && (initialProbe?.hasWebGL2 ?? true)
+    const delegates: Delegate[] = preferGpu ? ["GPU", "CPU"] : ["CPU"]
     const failures: string[] = []
 
-    for (const delegate of delegates) {
+    for (let i = 0; i < delegates.length; i++) {
+      const delegate = delegates[i]
+      const probe = i === 0 ? initialProbe : createGlCanvasProbe()
       try {
         const landmarker = await vision.FaceLandmarker.createFromOptions(fileset, {
           baseOptions: { modelAssetPath: modelUrl, delegate },
+          ...(probe?.hasWebGL ? { canvas: probe.canvas } : {}),
           runningMode: "IMAGE",
           numFaces: 1,
           outputFaceBlendshapes: false,
@@ -241,6 +314,11 @@ export class FaceShapeEngine {
         this.delegate = delegate
         return landmarker
       } catch (error) {
+        console.warn(`[face-detect] createFromOptions failed for ${delegate}:`, {
+          error,
+          hasWebGL2: probe?.hasWebGL2,
+          hasWebGL: probe?.hasWebGL,
+        })
         failures.push(`${delegate}: ${describeError(error)}`)
       }
     }
