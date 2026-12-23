@@ -54,7 +54,7 @@ export function Hero() {
   })
 
   useEffect(() => {
-    if (phase === "done") {
+    if (phase !== "idle") {
       resultAnchorRef.current?.scrollIntoView({ behavior: "smooth", block: "start" })
     }
   }, [phase])
@@ -74,7 +74,18 @@ export function Hero() {
     event.target.value = ""
     if (!file) return
 
-    const nextAnalysisId = crypto.randomUUID()
+    if (!file.type.startsWith("image/") || file.size > 10 * 1024 * 1024) {
+      setAnalysisId(null)
+      setPreviewUrl((previous) => {
+        if (previous) URL.revokeObjectURL(previous)
+        return null
+      })
+      setResult(null)
+      setError("Choose an image up to 10 MB.")
+      setPhase("done")
+      return
+    }
+    const nextAnalysisId = crypto.randomUUID?.() ?? crypto.getRandomValues(new Uint32Array(4)).join("-")
     const startedAt = Date.now()
     const useEventKey = `use:${nextAnalysisId}`
 
@@ -86,7 +97,7 @@ export function Hero() {
     track("task_start", { attempt_id: nextAnalysisId })
 
     if (!trackedActionsRef.current.has(useEventKey)) {
-      track("fun:use", {
+      track("fun_use", {
         site: "yourface.online",
         tool: "face_shape",
         analysis_id: nextAnalysisId,
@@ -107,7 +118,7 @@ export function Hero() {
       const resultEventKey = `result:${nextAnalysisId}`
 
       if (!trackedActionsRef.current.has(resultEventKey)) {
-        track("fun:result", {
+        track("fun_result", {
           site: "yourface.online",
           tool: "face_shape",
           analysis_id: nextAnalysisId,
@@ -209,6 +220,7 @@ export function Hero() {
                   id="hero-photo-input"
                   type="file"
                   accept="image/*"
+                  disabled={phase === "analyzing"}
                   onChange={handleFileChange}
                   className="hidden"
                 />
