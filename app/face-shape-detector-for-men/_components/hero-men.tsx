@@ -11,10 +11,10 @@ export function HeroMen() {
           src="/images/for-man/hero-man.png"
           alt="Stylish man looking toward the camera, highlighting masculine grooming"
           fill
-          className="object-cover"
+          className="object-cover object-[50%_20%]"
           priority
         />
-        <div className="absolute inset-0 bg-gradient-to-b from-black/80 via-black/70 to-neutral-900/70" />
+        <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(253,253,250,0.72)_0%,rgba(253,253,250,0.62)_55%,rgba(243,246,242,0.88)_100%)]" />
       </div>
       <div className="container mx-auto px-4 py-20 relative z-10">
         <div className="text-center">

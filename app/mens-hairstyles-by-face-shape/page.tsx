@@ -1,3 +1,4 @@
+import Image from "next/image";
 import type { Metadata } from "next"
 import Link from "next/link"
 import Script from "next/script"
@@ -96,6 +97,14 @@ export default function MensHairstylesByFaceShapePage() {
           <section className="mt-10 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
             {faceShapeCards.map((shape) => (
               <article key={shape.name} className="rounded-3xl border border-white/10 bg-white/[0.04] p-6">
+                <Image
+                  src={`/images/hair-style/${shape.name.toLowerCase()}-face-hair.webp`}
+                  alt={`Hairstyle example for a ${shape.name.toLowerCase()} face`}
+                  width={500}
+                  height={500}
+                  sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
+                  className="mb-5 aspect-square w-full rounded-2xl object-cover"
+                />
                 <h2 className="text-2xl font-semibold text-white">{shape.name} Face Shape</h2>
                 <p className="mt-3 text-sm leading-7 text-neutral-300">{shape.summary}</p>
 

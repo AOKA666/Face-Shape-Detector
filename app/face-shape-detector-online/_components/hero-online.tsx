@@ -11,11 +11,11 @@ export function HeroOnline() {
         src="/images/online/hero.png"
         alt="Online face shape detector preview in browser"
         fill
-        className="object-cover opacity-80"
+        className="object-cover"
         sizes="100vw"
         priority
       />
-      <div className="absolute inset-0 bg-gradient-to-b from-black/50 via-black/45 to-black/60" />
+      <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(253,253,250,0.72)_0%,rgba(253,253,250,0.62)_55%,rgba(243,246,242,0.88)_100%)]" />
       <div className="container relative mx-auto px-4 py-20">
         <div className="max-w-3xl mx-auto text-center">
           <p className="text-sm font-semibold uppercase tracking-[0.3em] text-lime-300">Face Shape Detector Online</p>
