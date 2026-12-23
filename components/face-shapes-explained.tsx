@@ -44,7 +44,7 @@ export function FaceShapesExplained() {
 
       <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
         {faceShapes.map((shape, index) => (
-          <Card key={index} className="liquid-glass border border-white/20">
+          <Card key={index} className="liquid-glass border border-[#dce5de] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#9dc9b4]">
             <CardHeader>
               <CardTitle className="flex items-center gap-3 text-xl text-white">
                 <span className="flex h-10 w-10 items-center justify-center rounded-full bg-lime-300 text-sm font-bold text-black">
@@ -54,7 +54,7 @@ export function FaceShapesExplained() {
               </CardTitle>
             </CardHeader>
             <CardContent>
-              <div className="mb-4 overflow-hidden rounded-2xl bg-white/10">
+              <div className="mb-4 overflow-hidden rounded-2xl border border-[#e3ebe5] bg-[#f3f6f2]">
                   <div className="relative aspect-square w-full">
                     <Image
                       src={`/images/faces-shape/${shape.slug}.webp`}

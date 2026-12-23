@@ -241,12 +241,12 @@ export function ScrollProgressIndicator() {
       />
       <div
         onPointerDown={handleThumbPointerDown}
-        className="absolute right-[6px] w-[8px] cursor-ns-resize rounded-full bg-lime-400 shadow-[0_0_12px_rgba(163,230,53,0.7)] transition-opacity duration-75"
+        className="studio-scroll-thumb absolute right-[6px] w-[7px] cursor-ns-resize rounded-full transition-opacity duration-75"
         style={{
           top: "16px",
           height: `${thumbHeight}px`,
           transform: `translateY(${thumbTop}px)`,
-          opacity: active ? 1 : 0.55,
+          opacity: active ? 0.92 : 0.4,
         }}
       />
     </div>

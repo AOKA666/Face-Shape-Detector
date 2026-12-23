@@ -57,7 +57,7 @@ export function BackToTopControl() {
   }
 
   return (
-    <div className="fixed bottom-6 right-4 z-[70] flex items-center gap-2 rounded-full border border-white/20 bg-black/60 px-3 py-2 backdrop-blur-md">
+    <div className="fixed bottom-6 right-4 z-[70] flex items-center gap-2 rounded-full border border-[#dce5de] bg-[#fdfdfa]/92 px-3 py-2 shadow-[0_6px_22px_rgba(23,47,42,0.08)] backdrop-blur-md">
       <Slider
         value={[progress]}
         min={0}
@@ -71,8 +71,8 @@ export function BackToTopControl() {
         type="button"
         onClick={scrollToTop}
         aria-label="Back to top"
-        className={`inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/20 bg-white/10 text-white transition-all hover:bg-white/20 ${
-          showButton ? "opacity-100" : "opacity-60"
+        className={`inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#dce5de] bg-[#e2efe7] text-[#184c3e] transition-all hover:bg-[#184c3e] hover:text-white ${
+          showButton ? "opacity-100" : "opacity-75"
         }`}
       >
         <ChevronUp className="h-4 w-4" />

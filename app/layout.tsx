@@ -1,5 +1,6 @@
 import type React from "react"
 import "./globals.css"
+import "./studio-theme.css"
 import type { Metadata } from "next"
 import { Inter } from "next/font/google"
 import Script from "next/script"
@@ -114,7 +115,7 @@ export default function RootLayout({
         {/* Ahrefs Analytics */}
         <Script src="https://analytics.ahrefs.com/analytics.js" data-key="cQRMVPCUPVxrqZP+upBo4w" strategy="lazyOnload" />
       </head>
-      <body>
+      <body className="studio-theme">
         <Script
           id="organization-structured-data"
           type="application/ld+json"
@@ -131,10 +132,8 @@ export default function RootLayout({
           }}
         />
         <Suspense fallback={null}>
-          <div className="fixed inset-0 z-0 bg-black overflow-hidden">
-            <div className="absolute inset-0 opacity-70 blur-3xl">
-              <div className="absolute inset-0 bg-[radial-gradient(circle_at_20%_20%,#4c1d95_0,#0b0b0f_35%),radial-gradient(circle_at_80%_0%,#312e81_0,#0b0b0f_30%),radial-gradient(circle_at_50%_80%,#0f172a_0,#0b0b0f_28%)]" />
-            </div>
+          <div className="fixed inset-0 z-0 bg-[#fdfdfa] overflow-hidden" aria-hidden="true">
+            <div className="absolute inset-0 bg-[radial-gradient(ellipse_70%_50%_at_15%_0%,rgba(226,239,231,0.85),transparent_70%),radial-gradient(ellipse_60%_45%_at_85%_5%,rgba(239,245,239,0.9),transparent_65%),radial-gradient(ellipse_80%_40%_at_50%_100%,rgba(243,246,242,0.8),transparent_70%)]" />
           </div>
           <div className="relative z-10">{children}</div>
           <ScrollProgressIndicator />

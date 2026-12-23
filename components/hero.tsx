@@ -221,9 +221,14 @@ export function Hero() {
             {!isIdle && (
               <div className="flex flex-col gap-6">
                 {previewUrl && (
-                  <div className="relative mx-auto h-48 w-48 overflow-hidden rounded-2xl border border-white/10 sm:h-64 sm:w-64">
+                  <div className="scan-photo">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={previewUrl} alt="Uploaded photo preview" className="h-full w-full object-cover" />
+                    <img src={previewUrl} alt="Uploaded photo preview" />
+                    {phase === "analyzing" && (
+                      <span aria-hidden="true" className="scan-frame">
+                        <span className="scan-line" />
+                      </span>
+                    )}
                   </div>
                 )}
 

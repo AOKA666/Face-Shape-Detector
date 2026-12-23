@@ -3,9 +3,9 @@ import type { ReactNode } from "react"
 type BlogCalloutVariant = "callout" | "tip" | "warning"
 
 const variantStyles: Record<BlogCalloutVariant, string> = {
-  callout: "border-lime-300/45 bg-lime-300/10 text-neutral-100",
-  tip: "border-emerald-300/45 bg-emerald-300/10 text-neutral-100",
-  warning: "border-amber-300/55 bg-amber-300/10 text-neutral-100",
+  callout: "border-[#bdd6c7] bg-[#eff5ef] text-[#172f2a]",
+  tip: "border-[#b5d6c5] bg-[#e7f3ec] text-[#172f2a]",
+  warning: "border-[#e4c98e] bg-[#fbf4e3] text-[#4c3711]",
 }
 
 const variantLabel: Record<BlogCalloutVariant, string> = {
