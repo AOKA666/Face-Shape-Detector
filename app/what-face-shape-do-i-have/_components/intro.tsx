@@ -27,6 +27,26 @@ export function Intro() {
           <p className="mt-4 text-lg text-white/60">
             Understanding your face shape is the first step to choosing better haircuts, beard styles, glasses, and overall styling direction.
           </p>
+          <div className="mt-10 rounded-2xl border border-lime-300/20 bg-neutral-900/50 p-6 text-left sm:p-8">
+            <h2 className="text-xl font-bold text-white sm:text-2xl">What Is My Face Shape? The Direct Answer</h2>
+            <p className="mt-3 text-sm leading-7 text-white/70">
+              You cannot tell your face shape from a glance — you measure it. Your shape comes from four comparisons: face length against face width, forehead width, cheekbone width, and jaw width. Compare the longest and widest values, then match the resulting outline to oval, round, square, heart, diamond, or oblong.
+            </p>
+            <h3 className="mt-6 text-lg font-bold text-white">Four-Step Face Shape Self-Test</h3>
+            <ol className="mt-4 space-y-3">
+              {[
+                "Take a front-facing photo (or face a mirror) with your hair pulled back so the full outline — hairline, cheekbones, jaw — is visible.",
+                "Measure four values: face length from mid-hairline to chin tip, plus the widths of your forehead, cheekbones, and jaw.",
+                "Compare which value is longest and which band is widest, then match the proportions to oval, round, square, heart, diamond, or oblong.",
+                "Verify your result by running a clear, front-facing photo through the free AI face shape detector on this site.",
+              ].map((step, i) => (
+                <li key={i} className="flex items-start gap-3 rounded-xl border border-white/5 bg-white/5 px-4 py-3 text-sm text-white/80">
+                  <span className="mt-0.5 font-bold text-lime-300">{i + 1}.</span>
+                  <span>{step}</span>
+                </li>
+              ))}
+            </ol>
+          </div>
         </div>
         <div className="flex justify-center mb-8">
           <a
