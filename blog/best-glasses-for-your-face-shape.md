@@ -136,6 +136,8 @@ Heart-shaped faces are wider at the forehead and narrower at the chin. The goal 
 - Very top-heavy frames
 - Extra-bold browline styles that exaggerate upper-face width
 
+Once the frame balance is right, finish the look with our guide to the [best hairstyles for heart face shape](/blog/best-hairstyles-for-heart-face-shape).
+
 ## Best Glasses for Diamond Face Shape
 
 Diamond faces are widest at the cheekbones and narrower at the forehead and jawline.
