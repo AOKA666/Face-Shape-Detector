@@ -116,6 +116,8 @@ Diamond-shaped faces often benefit from:
 - Layering that softens the cheekbone area
 - Chin-length or shoulder-length balance
 
+For heart-shaped faces, see our full guide on the [best hairstyles for heart face shape](/blog/best-hairstyles-for-heart-face-shape).
+
 If you want a full styling guide, compare with [face shape types explained](/blog/face-shape-types-explained).
 
 ## Glasses Differences

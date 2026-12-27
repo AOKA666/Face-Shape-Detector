@@ -131,7 +131,7 @@ Neither is better. They just respond differently.
 - Long layers
 - Cuts that reduce side width
 
-If you classify a round face as oval, you may choose styles that make the face look wider.
+If you classify a round face as oval, you may choose styles that make the face look wider. If your face actually tapers to a narrower chin, you may be heart-shaped instead — in that case the [best hairstyles for heart face shape](/blog/best-hairstyles-for-heart-face-shape) give more fitting direction.
 
 ## Which Glasses Work Best?
 
