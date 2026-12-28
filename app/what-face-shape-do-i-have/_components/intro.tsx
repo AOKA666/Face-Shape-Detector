@@ -9,13 +9,13 @@ export function Intro() {
       title: "What's Face Shape?",
       description:
         "Face shape refers to the overall outline and proportions of your face. It's determined by your bone structure, including your jawline, forehead, cheekbones, and chin. Understanding your face shape helps you choose hairstyles, makeup, and accessories that flatter your features.",
-      image: { src: "what-is-face-shape.png", alt: "Illustration explaining what face shape means" },
+      image: { src: "what-is-face-shape.webp", alt: "Illustration explaining what face shape means" },
     },
     {
       title: "Why Many People Don't Know",
       description:
         "Most people struggle to identify their face shape because it requires looking at the face objectively, which can be challenging. Hair styling, makeup techniques, and even head tilting in mirrors can distort perception. Many people are unsure what they're looking for or how to measure facial proportions accurately.",
-      image: { src: "why-do-not-know.png", alt: "Confused person wondering about their face shape" },
+      image: { src: "why-do-not-know.webp", alt: "Confused person wondering about their face shape" },
     },
   ]
 

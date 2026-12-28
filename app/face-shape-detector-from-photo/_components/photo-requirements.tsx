@@ -9,18 +9,18 @@ export function PhotoRequirements() {
       title: "Clear Face",
       description: "Your face should be clearly visible without obstructions like hands, hair, or accessories covering key features.",
       tips: [
-        { text: "Remove glasses if possible", image: { src: "remove-glasses.png", alt: "Removing glasses to keep face unobstructed" } },
-        { text: "Pull hair back from face", image: { src: "pull-hair-back.png", alt: "Hair pulled back to reveal the full face" } },
-        { text: "No hands covering face", image: { src: "no-hands-over.png", alt: "Hands kept away from the face for clarity" } },
+        { text: "Remove glasses if possible", image: { src: "remove-glasses.webp", alt: "Removing glasses to keep face unobstructed" } },
+        { text: "Pull hair back from face", image: { src: "pull-hair-back.webp", alt: "Hair pulled back to reveal the full face" } },
+        { text: "No hands covering face", image: { src: "no-hands-over.webp", alt: "Hands kept away from the face for clarity" } },
       ],
     },
     {
       title: "Front-Facing",
       description: "For the most accurate analysis, use a photo taken from the front with your head level and looking directly at the camera.",
       tips: [
-        { text: "Look straight at camera", image: { src: "look-straight.png", alt: "Looking straight at the camera for alignment" } },
-        { text: "Keep head level", image: { src: "head-level.png", alt: "Keeping head level and centered" } },
-        { text: "Avoid extreme angles", image: { src: "extreme-angles.png", alt: "Avoiding tilted or extreme photo angles" } },
+        { text: "Look straight at camera", image: { src: "look-straight.webp", alt: "Looking straight at the camera for alignment" } },
+        { text: "Keep head level", image: { src: "head-level.webp", alt: "Keeping head level and centered" } },
+        { text: "Avoid extreme angles", image: { src: "extreme-angles.webp", alt: "Avoiding tilted or extreme photo angles" } },
       ],
     },
   ]

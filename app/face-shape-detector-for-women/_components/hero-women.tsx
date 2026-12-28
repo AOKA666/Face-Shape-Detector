@@ -6,10 +6,11 @@ export function HeroWomen() {
     <section className="relative isolate overflow-hidden">
       <div className="absolute inset-0">
         <Image
-          src="/images/for-woman/hero-woman.png"
+          src="/images/for-woman/hero-woman.webp"
           alt="Elegant woman looking toward the camera, emphasizing feminine style"
           fill
           className="object-cover object-top"
+          sizes="100vw"
           priority
         />
         <div className="absolute inset-0 bg-gradient-to-b from-black/80 via-black/70 to-neutral-900/70" />

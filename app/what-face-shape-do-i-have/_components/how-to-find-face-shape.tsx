@@ -16,27 +16,27 @@ export function HowToFindFaceShape() {
       steps: [
         {
           text: "Pull all hair back tightly to expose the entire hairline and facial contour without any obstruction.",
-          image: { src: "step1.png", alt: "Hair pulled back to fully expose hairline" },
+          image: { src: "step1.webp", alt: "Hair pulled back to fully expose hairline" },
         },
         {
           text: "Measure the forehead width: the straight distance between the widest points on both sides of the forehead (above the brow bones).",
-          image: { src: "step2.png", alt: "Measuring forehead width at widest points" },
+          image: { src: "step2.webp", alt: "Measuring forehead width at widest points" },
         },
         {
           text: "Measure the cheekbone width: the straight distance between the two most prominent points of the cheekbones (the widest part of most faces).",
-          image: { src: "step3.png", alt: "Measuring cheekbone width at the most prominent points" },
+          image: { src: "step3.webp", alt: "Measuring cheekbone width at the most prominent points" },
         },
         {
           text: "Measure the jawline width: the straight distance between the outer endpoints of the mandibular angles below both ears.",
-          image: { src: "step4.png", alt: "Measuring jawline width between mandibular angles" },
+          image: { src: "step4.webp", alt: "Measuring jawline width between mandibular angles" },
         },
         {
           text: "Measure the total face length: the vertical straight distance from the midpoint of the hairline to the tip of the chin.",
-          image: { src: "step5.png", alt: "Measuring total face length from hairline to chin" },
+          image: { src: "step5.webp", alt: "Measuring total face length from hairline to chin" },
         },
         {
           text: "Compare the ratios of the maximum facial width to the total face length, and combine the contour of the jaw/chin to judge the face shape.",
-          image: { src: "step6.png", alt: "Comparing facial width-to-length ratios with jaw contour" },
+          image: { src: "step6.webp", alt: "Comparing facial width-to-length ratios with jaw contour" },
         },
       ],
     },
@@ -98,7 +98,6 @@ export function HowToFindFaceShape() {
                             fill
                             className="object-contain"
                             sizes="(max-width: 768px) 90vw, 288px"
-                            priority={i === 0}
                           />
                         </div>
                       </div>

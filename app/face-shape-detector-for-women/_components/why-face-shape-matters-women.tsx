@@ -9,7 +9,7 @@ export function WhyFaceShapeMattersWomen() {
       icon: <Scissors className="h-6 w-6 text-lime-300" />,
       title: "Hairstyles",
       image: {
-        src: "hairstyles (2).png",
+        src: "hairstyles-framing.webp",
         alt: "Side profile of a woman with layered hair highlighting face framing",
       },
       description: "The right hairstyle can frame your face beautifully, enhance your best features, and express your personal style.",
@@ -24,7 +24,7 @@ export function WhyFaceShapeMattersWomen() {
       icon: <Sparkles className="h-6 w-6 text-lime-300" />,
       title: "Makeup & Accessories",
       image: {
-        src: "makeup-accessories.png",
+        src: "makeup-accessories.webp",
         alt: "Makeup palette, brushes, and earrings arranged for feminine styling",
       },
       description: "Knowing your face shape helps you choose makeup techniques and accessories that highlight your unique features.",

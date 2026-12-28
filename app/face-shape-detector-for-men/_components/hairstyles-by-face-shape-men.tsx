@@ -36,12 +36,12 @@ export function HairstylesByFaceShapeMen() {
 
   const illustrations = [
     {
-      src: "buzz cut.png",
+      src: "buzz-cut.webp",
       alt: "Man with a textured buzz cut paired with clean skin",
       label: "Haircut fit depends on face shape",
     },
     {
-      src: "beard.png",
+      src: "beard.webp",
       alt: "Bearded male profile showing how stubble reshapes the jawline",
       label: "Beards change facial balance too",
     },

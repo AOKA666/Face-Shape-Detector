@@ -401,7 +401,7 @@ export function FaceDetectorWidget({
           {isIdle && (
             <div className="relative hidden min-h-[420px] overflow-hidden lg:block">
               <Image
-                src="/display.png"
+                src="/display.webp"
                 alt="Face shape detector preview"
                 fill
                 className="object-contain"

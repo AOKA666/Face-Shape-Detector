@@ -9,7 +9,7 @@ export function StyleTipsByFaceShapeWomen() {
       icon: <Scissors className="h-6 w-6 text-lime-300" />,
       title: "Hairstyles",
       image: {
-        src: "hairstyles.png",
+        src: "hairstyles.webp",
         alt: "Woman with soft waves showing a flattering hairstyle for oval face shapes",
       },
       items: [
@@ -24,7 +24,7 @@ export function StyleTipsByFaceShapeWomen() {
       icon: <Sparkles className="h-6 w-6 text-lime-300" />,
       title: "Bangs & Layers",
       image: {
-        src: "bangs-layers.png",
+        src: "bangs-layers.webp",
         alt: "Woman with curtain bangs and layered cut that frames her cheeks",
       },
       items: [
@@ -39,7 +39,7 @@ export function StyleTipsByFaceShapeWomen() {
       icon: <Sparkles className="h-6 w-6 text-lime-300" />,
       title: "Accessories",
       image: {
-        src: "accessories.png",
+        src: "accessories.webp",
         alt: "Curated hair accessories including clips and headbands for styling",
       },
       items: [

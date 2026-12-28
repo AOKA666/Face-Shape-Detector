@@ -9,14 +9,14 @@ export function SupportedPhotos() {
       icon: <Camera className="h-6 w-6 text-lime-300" />,
       title: "Selfies",
       description: "Selfies work perfectly for face shape analysis. Just ensure good lighting and your face is clearly visible in the frame.",
-      image: { src: "selfie.png", alt: "Selfie example suitable for face shape analysis" },
+      image: { src: "selfie.webp", alt: "Selfie example suitable for face shape analysis" },
       features: ["Quick and convenient", "Works with front camera", "Natural expression"],
     },
     {
       icon: <User className="h-6 w-6 text-lime-300" />,
       title: "Portraits",
       description: "Professional or casual portraits provide excellent results. Clear, high-quality images give the most accurate analysis.",
-      image: { src: "portrait.png", alt: "Portrait photo example for face shape detection" },
+      image: { src: "portrait.webp", alt: "Portrait photo example for face shape detection" },
       features: ["High-quality results", "Professional lighting", "Detailed analysis"],
     },
   ]

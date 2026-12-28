@@ -8,7 +8,7 @@ export function HeroOnline() {
   return (
     <section className="relative isolate overflow-hidden bg-black">
       <Image
-        src="/images/online/hero.png"
+        src="/images/online/hero.webp"
         alt="Online face shape detector preview in browser"
         fill
         className="object-cover"

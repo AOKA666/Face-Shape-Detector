@@ -8,10 +8,11 @@ export function HeroMen() {
     <section className="relative isolate overflow-hidden">
       <div className="absolute inset-0">
         <Image
-          src="/images/for-man/hero-man.png"
+          src="/images/for-man/hero-man.webp"
           alt="Stylish man looking toward the camera, highlighting masculine grooming"
           fill
           className="object-cover object-[50%_20%]"
+          sizes="100vw"
           priority
         />
         <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(253,253,250,0.72)_0%,rgba(253,253,250,0.62)_55%,rgba(243,246,242,0.88)_100%)]" />
