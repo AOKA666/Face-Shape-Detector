@@ -3,7 +3,7 @@
 import Link from "next/link"
 import { Button } from "@/components/ui/button"
 import { Card } from "@/components/ui/card"
-import { Twitter, Youtube, Instagram, Scan, ArrowRight, BookOpen, Sparkles, Users } from "lucide-react"
+import { Scan, ArrowRight, BookOpen, Sparkles, Users } from "lucide-react"
 import { DetectButton } from "@/components/detect-button"
 import { FaceDetectorWidget } from "@/components/face-detector-widget"
 import type { RecommendationAudience } from "@/lib/face-detect"
@@ -157,7 +157,7 @@ export function AppverseFooter({
       {/* Footer */}
       <footer className="border-t border-white/10 pb-20 md:pb-10">
         <div className="container mx-auto px-4 py-10">
-          <div className="grid gap-8 md:grid-cols-[1.2fr_1fr_1fr]">
+          <div className="grid gap-8 md:grid-cols-2">
             <div className="space-y-3">
               <div className="flex items-center gap-1.5">
                 <Scan className="h-6 w-6 text-lime-400" />
@@ -168,7 +168,7 @@ export function AppverseFooter({
               </p>
             </div>
 
-            <div className="grid grid-cols-2 gap-6 sm:grid-cols-3 md:grid-cols-2">
+            <div className="grid grid-cols-2 gap-6">
               <div>
                 <h5 className="mb-2 text-xs font-semibold uppercase tracking-widest text-neutral-400">Navigation</h5>
                 <ul className="space-y-2 text-sm text-neutral-300">
@@ -195,26 +195,10 @@ export function AppverseFooter({
                 </ul>
               </div>
               <div>
-                <h5 className="mb-2 text-xs font-semibold uppercase tracking-widest text-neutral-400">Social media</h5>
+                <h5 className="mb-2 text-xs font-semibold uppercase tracking-widest text-neutral-400">YourFace Online</h5>
                 <ul className="space-y-2 text-sm text-neutral-300">
-                  <li className="flex items-center gap-2">
-                    <Twitter className="h-4 w-4 text-neutral-400" />
-                    <a href="#" className="hover:text-lime-300" aria-label="Follow FaceDetector on Twitter">
-                      X/Twitter
-                    </a>
-                  </li>
-                  <li className="flex items-center gap-2">
-                    <Youtube className="h-4 w-4 text-neutral-400" />
-                    <a href="#" className="hover:text-lime-300" aria-label="Subscribe to FaceDetector on YouTube">
-                      YouTube
-                    </a>
-                  </li>
-                  <li className="flex items-center gap-2">
-                    <Instagram className="h-4 w-4 text-neutral-400" />
-                    <a href="#" className="hover:text-lime-300" aria-label="Follow FaceDetector on Instagram">
-                      Instagram
-                    </a>
-                  </li>
+                  <li><Link href="/about" className="hover:text-lime-300">About us</Link></li>
+                  <li><Link href="/faq" className="hover:text-lime-300">FAQ</Link></li>
                 </ul>
               </div>
             </div>
@@ -223,7 +207,7 @@ export function AppverseFooter({
           <div className="mt-8 flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-6 text-xs text-neutral-500 sm:flex-row">
             <p>© {new Date().getFullYear()} FaceDetector. All rights reserved.</p>
             <div className="flex items-center gap-6">
-              <Link href="/t&c" className="hover:text-lime-300">
+              <Link href="/privacy" className="hover:text-lime-300">
                 Privacy Policy
               </Link>
               <Link href="/t&c" className="hover:text-lime-300">

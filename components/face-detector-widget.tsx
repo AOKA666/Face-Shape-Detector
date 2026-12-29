@@ -184,7 +184,7 @@ export function FaceDetectorWidget({
       {previewUrl && (
         <div className="scan-photo">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={previewUrl} alt="Uploaded photo preview" />
+          <img data-clarity-mask="true" src={previewUrl} alt="Uploaded photo preview" />
           {phase === "analyzing" && (
             <span aria-hidden="true" className="scan-frame">
               <span className="scan-line" />

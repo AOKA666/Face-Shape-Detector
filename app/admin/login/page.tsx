@@ -139,14 +139,6 @@ export default function AdminLogin() {
             </Button>
           </form>
 
-          <div className="mt-8 text-center">
-            <p className="text-neutral-400 text-sm">
-              Need help? Contact{" "}
-              <a href="mailto:support@theskitbit.com" className="text-[#C6FF3A] hover:underline">
-                support@theskitbit.com
-              </a>
-            </p>
-          </div>
         </div>
       </div>
     </div>
