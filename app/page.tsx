@@ -165,6 +165,17 @@ export default function Page() {
               </p>
               <span className="mt-4 inline-block text-sm font-medium text-lime-300">Browse face shapes &rarr;</span>
             </Link>
+            <Link
+              href="/how-to-determine-face-shape"
+              className="liquid-glass rounded-2xl border border-white/20 p-6 transition-all duration-300 hover:border-lime-300/50 hover:shadow-[0_0_20px_rgba(163,230,53,0.1)]"
+            >
+              <p className="text-xs uppercase tracking-wider text-lime-300">Tape measure method</p>
+              <p className="mt-2 text-xl font-semibold text-white">How to Determine Your Face Shape</p>
+              <p className="mt-2 text-sm leading-6 text-neutral-300">
+                Wondering how to determine face shape? Use a tape measure in four steps to compare length and widths against all six shapes, then confirm the result with the free online detector.
+              </p>
+              <span className="mt-4 inline-block text-sm font-medium text-lime-300">Read the measurement guide &rarr;</span>
+            </Link>
           </div>
         </section>
         <LearnMore />
