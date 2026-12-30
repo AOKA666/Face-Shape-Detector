@@ -142,6 +142,16 @@ export default function Page() {
           <p className="mx-auto mt-4 max-w-2xl text-center text-base text-neutral-300">
             Work through the guided self-check first, then confirm the result with the AI detector above.
           </p>
+          <p className="mx-auto mt-3 max-w-2xl text-center text-sm text-neutral-300">
+            Prefer measuring by hand? Learn{" "}
+            <Link
+              href="/how-to-determine-face-shape"
+              className="font-medium text-lime-300 transition-colors hover:text-lime-200"
+            >
+              how to determine face shape
+            </Link>{" "}
+            in four steps with a tape measure, then compare your numbers against all six face shapes.
+          </p>
           <div className="mt-8 grid gap-6 md:grid-cols-2">
             <Link
               href="/what-is-my-face-shape"
