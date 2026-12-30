@@ -186,6 +186,8 @@ The best beard styles for your face shape are the ones that make your face look 
 
 If you are not sure what your face shape is, use a face shape detector first. That gives you a much better starting point than random beard optimism.
 
+If you want to understand the method behind it, read [how to determine face shape](/how-to-determine-face-shape) for a simple four-step tape-measure check and a side-by-side comparison of the six face shapes.
+
 ## Related Tools and Guides
 
 - Start with [face shape detector for men](/face-shape-detector-for-men) to map your jawline and beard-friendly proportions.
