@@ -97,7 +97,7 @@ Oblong faces generally need width and reduced vertical emphasis.
 4. Check whether jawline is soft, angular, or narrow
 5. Match the closest category, then validate with AI
 
-For a full walk-through, read [What Face Shape Do I Have? A Simple Step-by-Step Guide](/blog/what-face-shape-do-i-have-a-simple-step-by-step-guide) and [How to Tell Your Face Shape From a Selfie](/blog/how-to-tell-your-face-shape-from-a-selfie).
+For a full walk-through, read [What Face Shape Do I Have? A Simple Step-by-Step Guide](/blog/what-face-shape-do-i-have-a-simple-step-by-step-guide), [How to Tell Your Face Shape From a Selfie](/blog/how-to-tell-your-face-shape-from-a-selfie), or [measure your face shape step by step](/what-is-my-face-shape).
 
 ## Common Misclassification Pairs
 
