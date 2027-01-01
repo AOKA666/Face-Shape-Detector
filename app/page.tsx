@@ -166,6 +166,11 @@ export default function Page() {
               <span className="mt-4 inline-block text-sm font-medium text-lime-300">Browse face shapes &rarr;</span>
             </Link>
           </div>
+          <p className="mt-6 text-center text-sm text-neutral-300">\            Prefer to measure it yourself? Follow{' '}
+            <Link href="/how-to-determine-face-shape" className="font-medium text-lime-300 underline underline-offset-4 hover:text-lime-200">\              how to determine face shape
+            </Link>{' '}
+            with a tape measure, then confirm the result with the AI detector above.
+          </p>
         </section>
         <LearnMore />
         <StylingByUseCase />
