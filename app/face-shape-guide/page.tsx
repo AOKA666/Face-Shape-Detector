@@ -159,6 +159,10 @@ export default function FaceShapeGuidePage() {
               guided face shape self-test
             </Link>{" "}
             to compare your proportions and separate lookalike shapes, or{" "}
+            <Link href="/what-is-my-face-shape" className="text-lime-300 underline hover:text-lime-200">
+              measure your face shape step by step
+            </Link>{" "}
+            with the mirror and photo-tracing checks, or{" "}
             <DetectButton className="inline text-lime-300 underline hover:text-lime-200">
               choose a photo in the homepage detector
             </DetectButton>{" "}
