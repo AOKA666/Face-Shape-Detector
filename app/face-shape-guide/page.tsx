@@ -164,6 +164,13 @@ export default function FaceShapeGuidePage() {
             </DetectButton>{" "}
             for a browser-local result.
           </p>
+          <p className="mx-auto mt-3 max-w-2xl text-sm text-white/50">
+            If you would rather run the checks yourself, the{" "}
+            <Link href="/what-is-my-face-shape" className="text-lime-300 underline hover:text-lime-200">
+              what is my face shape
+            </Link>{" "}
+            self-test measures your forehead, cheekbones, jaw, and face length step by step before you apply any styling advice.
+          </p>
         </div>
       </section>
 

@@ -15,6 +15,8 @@ If you are unsure whether your face is oval, round, square, heart, diamond, or o
 
 Face shape is not about perfection. It is about proportions: width, length, forehead line, cheekbone prominence, and jawline angle.
 
+If you keep landing on different answers, the [what is my face shape](/what-is-my-face-shape) self-test walks you through each check in order so you can confirm a type with confidence.
+
 ## Why Face Shape Types Matter
 
 Knowing your face shape helps you choose:
