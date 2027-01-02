@@ -6,7 +6,9 @@
  *
  * Every id and domain is read from measurementSettings.analyticsTags, so changing a
  * tag never needs a code change. No vendor bootstrap is written as script
- * text: each one is ordinary code inside the effect.
+ * text: each one is ordinary code inside the effect. Clarity is the one
+ * exception: its public id is also held below as a fallback so the static
+ * export always loads it.
  */
 
 import { useEffect } from "react"
@@ -41,6 +43,12 @@ const GA4_SRC = "https://www.googletagmanager.com/gtag/js?id="
 const GTM_SRC = "https://www.googletagmanager.com/gtm.js?id="
 const CLARITY_SRC = "https://www.clarity.ms/tag/"
 const CLOUDFLARE_SRC = "https://static.cloudflareinsights.com/beacon.min.js"
+
+// Public Clarity project id (Shipsite analyticsTags.clarity). A public tag id
+// may live in static code: it names the project but grants no access. Used as
+// a fallback when the measurement settings carry no clarity tag, so the
+// static export loads Clarity with no API or database dependency.
+const PUBLIC_CLARITY_ID = "zo7lmplr5o"
 
 const MARKER = "data-shipsite-analytics"
 
@@ -94,8 +102,10 @@ export default function AnalyticsTags(): null {
       appendTag("ga4", GA4_SRC + encodeURIComponent(ga4), "async")
     }
 
-    // Microsoft Clarity
-    if (tags.clarity) {
+    // Microsoft Clarity. The public id above is the fallback when the
+    // measurement settings omit it; an id from the settings always wins.
+    const clarityId = tags.clarity || PUBLIC_CLARITY_ID
+    if (clarityId) {
       if (typeof window.clarity !== "function") {
         const clarityQueue: ClarityQueue = (...args: unknown[]): void => {
           clarityQueue.q = clarityQueue.q || []
@@ -103,7 +113,7 @@ export default function AnalyticsTags(): null {
         }
         window.clarity = clarityQueue
       }
-      appendTag("clarity", CLARITY_SRC + encodeURIComponent(tags.clarity), "async")
+      appendTag("clarity", CLARITY_SRC + encodeURIComponent(clarityId), "async")
     }
 
     // Google Tag Manager
