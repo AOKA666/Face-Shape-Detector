@@ -155,7 +155,7 @@ If you are still not sure, do this:
 2. Take a straight-on photo
 3. Compare total face length with cheekbone width
 4. Check whether the face looks elongated or circular
-5. Validate with [what face shape do I have](/what-face-shape-do-i-have)
+5. Validate with [what face shape do I have](/what-is-my-face-shape)
 
 You can also run a quick check using our [face shape detector online](/face-shape-detector-online).
 

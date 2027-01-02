@@ -105,7 +105,7 @@ For a full walk-through, read [What Face Shape Do I Have? A Simple Step-by-Step 
 - Square vs Oblong
 - Heart vs Diamond
 
-If you keep switching between categories, compare manual checks with the [what face shape do I have](/what-face-shape-do-i-have) tool page and a clean upload to [face shape detector from photo](/face-shape-detector-from-photo).
+If you keep switching between categories, compare manual checks with the [what face shape do I have](/what-is-my-face-shape) tool page and a clean upload to [face shape detector from photo](/face-shape-detector-from-photo).
 
 ## Final Takeaway
 
@@ -116,6 +116,6 @@ Use one method manually, then confirm with AI. That combo is usually the most re
 ## Related Tools and Guides
 
 - Confirm your type with the [AI face shape detector](/face-shape-detector-online).
-- Run the workflow-first version at [what face shape do I have](/what-face-shape-do-i-have).
+- Run the workflow-first version at [what face shape do I have](/what-is-my-face-shape).
 - Continue with [Best Glasses for Your Face Shape](/blog/best-glasses-for-your-face-shape).
 - Then map haircut direction with [Best Hairstyles for Round Face Shape](/blog/best-hairstyles-for-round-face-shape).

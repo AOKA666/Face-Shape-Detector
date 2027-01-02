@@ -43,11 +43,6 @@ export default function Page() {
     "@id": "https://www.yourface.online/#website",
     url: "https://www.yourface.online/",
     name: "YourFace Online",
-    potentialAction: {
-      "@type": "SearchAction",
-      target: "https://www.yourface.online/blog?query={search_term_string}",
-      "query-input": "required name=search_term_string",
-    },
   }
 
   const webPageStructuredData = {

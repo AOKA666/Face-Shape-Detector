@@ -137,7 +137,7 @@ Oblong faces usually benefit from hats that reduce visual length.
 - Softer shapes usually soften angles
 - Structured shapes usually add definition
 
-If you are not sure what your face shape is, start with [what face shape do I have](/what-face-shape-do-i-have) or run a quick test with our [face shape detector from photo](/face-shape-detector-from-photo).
+If you are not sure what your face shape is, start with [what face shape do I have](/what-is-my-face-shape) or run a quick test with our [face shape detector from photo](/face-shape-detector-from-photo).
 
 ## Final Takeaway
 

@@ -18,7 +18,7 @@ import {
 
 export const dynamic = "force-static"
 
-const PAGE_URL = "https://www.yourface.online/guides/face-shape-quiz/"
+const PAGE_URL = "https://www.yourface.online/guides/face-shape-quiz"
 
 export const metadata: Metadata = {
   title: "Face Shape Quiz — Free Face Shape Test for Men and Women",
@@ -69,11 +69,6 @@ const shapeRows = [
 ]
 
 const relatedLinks = [
-  [
-    "What Face Shape Do I Have?",
-    "Use a visual self-check to narrow down your shape.",
-    "/what-face-shape-do-i-have",
-  ],
   [
     "What Is My Face Shape?",
     "Compare mirror, photo-tracing, and four-feature methods.",

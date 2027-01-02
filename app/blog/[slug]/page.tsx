@@ -43,7 +43,7 @@ const DEFAULT_CTA: CtaConfig = {
 
 const CTA_BY_SLUG: Record<string, CtaConfig> = {
   "how-to-measure-your-face-shape": {
-    href: "/what-face-shape-do-i-have",
+    href: "/what-is-my-face-shape",
     ctaText: "Measure and Confirm Your Face Shape",
     title: "Need a More Accurate Face Shape Check?",
     description: "Use our guided face shape page and AI support to validate your proportions before making styling decisions.",
@@ -67,13 +67,13 @@ const CTA_BY_SLUG: Record<string, CtaConfig> = {
     description: "Use a clean photo and let our AI face shape analysis classify your proportions in seconds.",
   },
   "what-face-shape-do-i-have-a-simple-step-by-step-guide": {
-    href: "/what-face-shape-do-i-have",
+    href: "/what-is-my-face-shape",
     ctaText: "Find Your Face Shape Online",
     title: "Still Asking What Face Shape You Have?",
     description: "Jump to our dedicated tool page to identify your face shape with guided checks and AI support.",
   },
   "face-shape-types-explained": {
-    href: "/what-face-shape-do-i-have",
+    href: "/what-is-my-face-shape",
     ctaText: "Check Your Face Shape Step by Step",
     title: "Need a Structured Face Shape Check?",
     description: "Use our guided tool page to compare proportions and confirm your face shape with AI support.",
@@ -228,7 +228,7 @@ const FAQ_BY_SLUG: Partial<Record<string, FaqItem[]>> = {
     {
       question: "How can I check whether I am oval or round?",
       answer:
-        "Compare face length with cheekbone width, then confirm with [what face shape do I have](/what-face-shape-do-i-have) or [face shape detector online](/face-shape-detector-online).",
+        "Compare face length with cheekbone width, then confirm with [what face shape do I have](/what-is-my-face-shape) or [face shape detector online](/face-shape-detector-online).",
     },
   ],
   "heart-vs-diamond-face-shape": [
@@ -328,7 +328,7 @@ function getFaqItems(postSlug: string): FaqItem[] {
       {
         question: "Can I verify these recommendations with an AI tool?",
         answer:
-          "Yes. Use [face shape detector online](/face-shape-detector-online) or [what face shape do I have](/what-face-shape-do-i-have) to confirm before making style changes.",
+          "Yes. Use [face shape detector online](/face-shape-detector-online) or [what face shape do I have](/what-is-my-face-shape) to confirm before making style changes.",
       },
       {
         question: "What should I read next after this article?",

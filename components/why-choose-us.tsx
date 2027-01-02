@@ -10,7 +10,7 @@ const features = [
   {
     icon: Shield,
     title: "Privacy-First Face Shape Analysis (No Image Stored)",
-    description: "Your photos are processed locally and never stored on our servers.",
+    description: "Your photos are processed locally in your browser and never leave your device.",
   },
   {
     icon: Camera,

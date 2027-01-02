@@ -135,7 +135,7 @@ If you do not want to use a tape measure, you can use a photo.
 
 Then compare forehead, cheekbones, jawline, and total face length visually.
 
-If you want help validating what you see, check [what face shape do I have](/what-face-shape-do-i-have) or use our [face shape detector from photo](/face-shape-detector-from-photo).
+If you want help validating what you see, check [what face shape do I have](/what-is-my-face-shape) or use our [face shape detector from photo](/face-shape-detector-from-photo).
 
 ## Common Measuring Mistakes
 

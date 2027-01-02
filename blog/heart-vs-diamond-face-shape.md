@@ -138,7 +138,7 @@ Do this in a straight-on photo:
 2. Compare your forehead width with cheekbone width
 3. See whether the widest point is at the top or in the middle
 4. Check how strongly your face narrows to the chin
-5. Validate with [what face shape do I have](/what-face-shape-do-i-have)
+5. Validate with [what face shape do I have](/what-is-my-face-shape)
 
 You can also run a quick comparison with our [face shape detector online](/face-shape-detector-online).
 
