@@ -135,7 +135,11 @@ export default function Page() {
             Not Sure What Your Face Shape Is?
           </h2>
           <p className="mx-auto mt-4 max-w-2xl text-center text-base text-neutral-300">
-            Work through the guided self-check first, then confirm the result with the AI detector above.
+            Work through the guided self-check first, then confirm the result with the AI detector above. If you are starting from an existing picture, the dedicated{" "}
+            <Link href="/face-shape-detector-from-photo" className="text-lime-300 underline hover:text-lime-200">
+              face shape detector from photo
+            </Link>{" "}
+            page explains how to prepare a selfie and read the result.
           </p>
           <div className="mt-8 grid gap-6 md:grid-cols-2">
             <Link
