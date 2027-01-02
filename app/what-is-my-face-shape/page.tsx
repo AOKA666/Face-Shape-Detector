@@ -538,9 +538,11 @@ export default function WhatIsMyFaceShapePage() {
                 {[
                   { title: "Face Shape Guide: All Six Shapes Explained", description: "Compare every face shape with men's and women's hairstyle and glasses suggestions, then come back here to confirm your own proportions.", href: "/face-shape-guide" },
                   { title: "Face Shape Detector Online", description: "Open the in-browser detector page and go straight to a photo-based reading.", href: "/face-shape-detector-online" },
+                  { title: "Face Shape Detector from Photo", description: "See how the detector works from a photo, with tips for choosing a clear front-facing picture.", href: "/face-shape-detector-from-photo" },
                   { title: "Face Shape Detector for Men", description: "Male-first path for haircut, beard, and glasses decisions once your shape is confirmed.", href: "/face-shape-detector-for-men" },
                   { title: "Face Shape Types Explained", description: "Review all six face shape categories and key differences in one place.", href: "/blog/face-shape-types-explained" },
                   { title: "How to Tell Your Face Shape From a Selfie", description: "Quick selfie-based method to validate your first face shape guess.", href: "/blog/how-to-tell-your-face-shape-from-a-selfie" },
+                  { title: "Face shape detector from photo", description: "A closer look at getting your shape directly from a single photo in the browser.", href: "/face-shape-detector-from-photo" },
                 ].map((link) => (
                   <Link key={link.href} href={link.href} className="group rounded-2xl border border-white/10 bg-neutral-900/50 p-8 transition-all hover:border-lime-400/50 hover:bg-lime-400/5">
                     <h3 className="mb-2 text-xl font-semibold text-white transition-colors group-hover:text-lime-300">{link.title}</h3>
