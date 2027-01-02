@@ -310,7 +310,16 @@ export default function FaceShapeGuidePage() {
         </div>
       </section>
 
-      <AppverseFooter />
+      <div className="mx-auto mt-12 max-w-4xl">
+          <p className="text-sm text-neutral-300">
+            Want a photo-first path instead? Try the{" "}
+            <Link href="/face-shape-detector-from-photo" className="text-lime-300 underline hover:text-lime-200">
+              face shape detector from photo
+            </Link>
+            .
+          </p>
+        </div>
+        <AppverseFooter />
     </main>
   )
 }
