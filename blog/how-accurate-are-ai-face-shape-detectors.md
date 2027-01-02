@@ -118,6 +118,8 @@ If you want the best possible output, use these rules:
 
 That last step matters. AI should assist judgment, not replace it completely.
 
+For the manual side of that comparison, the [what is my face shape](/what-is-my-face-shape) self-test gives you a structured four-feature check to run alongside the AI result.
+
 ## Should You Trust the Result?
 
 Trust it as a styling tool, not as a scientific identity label.

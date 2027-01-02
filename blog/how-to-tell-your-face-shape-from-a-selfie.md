@@ -166,6 +166,8 @@ But if you want a faster answer, an AI face shape detector can help by:
 
 It is especially useful if you are stuck between oval vs round, or square vs oblong.
 
+If you prefer to measure each feature yourself first, the [what is my face shape](/what-is-my-face-shape) guide breaks the process into mirror, tracing, and comparison steps.
+
 ## What to Do After You Know Your Face Shape
 
 Once you know your shape, use it for:
